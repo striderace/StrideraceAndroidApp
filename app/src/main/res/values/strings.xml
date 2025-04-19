@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Danko</string>
+    <string name="app_name">Walk n Earn</string>
     <string name="hint_email_address">Email Address</string>
     <string name="connection_exception">No Internet connection. Please check your Internet connection and try again.</string>
     <string name="socket_time_out_exception">Connection timeout</string>
