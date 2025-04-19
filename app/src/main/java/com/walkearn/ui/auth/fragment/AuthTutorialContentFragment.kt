@@ -13,7 +13,7 @@ import dagger.hilt.android.AndroidEntryPoint
 class AuthTutorialContentFragment : BaseFragment<AuthTutorialContentFragmentBinding>() {
 
     private val getTutorialContentData by lazy {
-        arguments?.getParcelableArrayList<TutorialContent>("tutorialContent")
+        arguments?.getParcelable<TutorialContent>("tutorialContent")
     }
 
     override fun createViewBinding(
@@ -27,9 +27,9 @@ class AuthTutorialContentFragment : BaseFragment<AuthTutorialContentFragmentBind
     }
 
     private fun setUpData() = with(binding) {
-        imageViewTutorial.loadImageFromServerAny(getTutorialContentData?.getOrNull(0)?.image)
-        textViewTitle.text = getTutorialContentData?.getOrNull(0)?.tutorialTextTitle
-        textViewDetails.text = getTutorialContentData?.getOrNull(0)?.tutorialTextDetails
+        imageViewTutorial.loadImageFromServerAny(getTutorialContentData?.image)
+        textViewTitle.text = getTutorialContentData?.tutorialTextTitle
+        textViewDetails.text = getTutorialContentData?.tutorialTextDetails
     }
 
     override fun setUpToolbar() = with(toolbar) {

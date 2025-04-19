@@ -79,7 +79,7 @@ class AuthTutorialFragment : BaseFragment<AuthTutorialFragmentBinding>() {
     private fun setViewPager() = with(binding) {
         tabIndicatorAdapter = TabIndicatorTutorialAdapter(tutorialContentList)
         recyclerViewLineIndicator.adapter = tabIndicatorAdapter
-
+        tutorialContentList.clear()
         tutorialContentList.add(
             TutorialContent(
                 image = R.drawable.tutorial_logo,

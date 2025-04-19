@@ -16,7 +16,7 @@ class TutorialViewPagerAdapter(
     override fun createFragment(position: Int): Fragment {
         val tutorialContentFragment = AuthTutorialContentFragment()
         tutorialContentFragment.arguments = bundleOf(
-            "tutorialContent" to tutorialFragmentList
+            "tutorialContent" to tutorialFragmentList[position]
         )
         return tutorialContentFragment
     }
