@@ -1,0 +1,99 @@
+package com.walkearn.ui.auth.fragment
+
+import android.text.method.HideReturnsTransformationMethod
+import android.text.method.PasswordTransformationMethod
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Toast
+import androidx.appcompat.widget.AppCompatImageView
+import androidx.core.content.res.ResourcesCompat
+import com.walkearn.R
+import com.walkearn.databinding.AuthFragmentLoginBinding
+import com.walkearn.exception.ApplicationException
+import com.walkearn.ui.base.BaseFragment
+import com.walkearn.utils.extension.trimmedText
+import com.walkearn.utils.textdecorator.TextDecorator
+import dagger.hilt.android.AndroidEntryPoint
+
+@AndroidEntryPoint
+class LoginFragment : BaseFragment<AuthFragmentLoginBinding>() {
+
+    override fun createViewBinding(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        attachToRoot: Boolean,
+    ): AuthFragmentLoginBinding {
+        return AuthFragmentLoginBinding.inflate(inflater, container, attachToRoot)
+    }
+
+    override fun bindData() {
+        setUpTextDecorator()
+        setUpClickListener()
+    }
+
+    private fun setUpTextDecorator() = with(binding) {
+        TextDecorator.decorate(
+            textViewNotHaveAccount, textViewNotHaveAccount.trimmedText
+        ).setTextColor(R.color.colorAccent, getString(R.string.label_sign_up)).setTypeface(
+            ResourcesCompat.getFont(requireContext(), R.font.golos_bold),
+            getString(R.string.label_sign_up)
+        ).makeTextClickable(
+            false, getString(R.string.label_sign_up)
+        ) { _, _ ->
+            Toast.makeText(requireContext(), "Sign Up", Toast.LENGTH_SHORT).show()
+        }.setBackgroundColor(
+            android.R.color.black, getString(R.string.label_sign_up)
+        ).build()
+    }
+
+    private fun setUpClickListener() = with(binding) {
+        imageViewPassword.setOnClickListener {
+            showHidePassword(imageViewPassword)
+        }
+
+        buttonLogin.setOnClickListener {
+            validate()
+        }
+    }
+
+    private fun validate() = with(binding) {
+        try {
+            validator.submit(editTextEmail).checkEmpty()
+                .errorMessage(getString(R.string.validation_please_enter_email)).checkValidEmail()
+                .errorMessage(getString(R.string.validation_please_enter_valid_email)).check()
+
+            validator.submit(editTextPassword).checkEmpty()
+                .errorMessage(getString(R.string.validation_please_enter_password)).check()
+
+        } catch (exception: ApplicationException) {
+            showErrorMessage(exception.message)
+        }
+    }
+
+    private fun showHidePassword(view: View) = with(binding) {
+        if (view.id == R.id.imageViewPassword) {
+            if (editTextPassword.transformationMethod.equals(
+                    PasswordTransformationMethod.getInstance()
+                )
+            ) {
+                editTextPassword.transformationMethod =
+                    HideReturnsTransformationMethod.getInstance()
+                editTextPassword.setSelection(
+                    editTextPassword.text?.length ?: 0
+                )
+                (view as AppCompatImageView).setImageResource(R.drawable.ic_password_show)
+            } else {
+                (view as AppCompatImageView).setImageResource(R.drawable.ic_password_hide)
+                editTextPassword.transformationMethod = PasswordTransformationMethod.getInstance()
+                editTextPassword.setSelection(
+                    editTextPassword.text?.length ?: 0
+                )
+            }
+        }
+    }
+
+    override fun setUpToolbar() = with(toolbar) {
+        showToolbar(false).build()
+    }
+}

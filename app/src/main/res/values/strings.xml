@@ -1,0 +1,39 @@
+<resources>
+    <string name="app_name">Danko</string>
+    <string name="hint_email_address">Email Address</string>
+    <string name="connection_exception">No Internet connection. Please check your Internet connection and try again.</string>
+    <string name="socket_time_out_exception">Connection timeout</string>
+    <string name="other_exception">Something is wrong here</string>
+
+    <string name="title_more">More</string>
+    <string name="title_home">Home</string>
+    <string name="label_99_plus">99+</string>
+
+    <string name="label_camera">Camera</string>
+    <string name="label_gallery">Gallery</string>
+    <string name="label_take_photo">Take Photo</string>
+    <string name="label_select_photo">Select Photo</string>
+    <string name="label_take_video">Take Video</string>
+    <string name="label_select_video">Select Video</string>
+
+    <string name="btn_ok">Ok</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="label_by_clicking_you_agree_to_terms_of_services_amp_nprivacy_policy">By Clicking you agree to Terms of Services &amp;\nPrivacy Policy</string>
+    <string name="label_already_have_an_account_log_in">Already have an account? Log In</string>
+    <string name="label_log_in">Log In</string>
+    <string name="label_terms_service">Terms of Services</string>
+    <string name="label_privacy_policy">Privacy Policy</string>
+    <string name="btn_create_account">Create Account</string>
+    <string name="label_ready_to_nwalk_amp_earn">Ready to\nWalk &amp; Earn</string>
+    <string name="label_log_in_and_turn_your_steps_into_real_rewards">Log in and turn your steps into real rewards.</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="btn_log_in">Log In</string>
+    <string name="label_forgot_password">Forgot Password?</string>
+    <string name="label_don_t_have_an_account_sign_up">Don’t have an account? Sign Up</string>
+    <string name="label_sign_up">Sign Up</string>
+    <string name="validation_please_enter_email">Please enter email</string>
+    <string name="validation_please_enter_valid_email">Please enter valid email</string>
+    <string name="validation_please_enter_password">Please enter password</string>
+
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#29E337</color>
+    <color name="colorPrimaryDark">#FFFFFF</color>
+    <color name="colorAccent">#29E337</color>
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="whiteOpacity20">#33FFFFFF</color>
+    <color name="whiteOpacity52">#85FFFFFF</color>
+    <color name="lightBlue">#5852F2</color>
+    <color name="orange">#EA962A</color>
+    <color name="textColorPurple">#041159</color>
+    <color name="buttonColor">#5852F2</color>
+    <color name="lightGray">#D1D3D7</color>
+    <color name="textColorGray">#5F6575</color>
+    <color name="colorError">#FF5C5C</color>
+</resources>

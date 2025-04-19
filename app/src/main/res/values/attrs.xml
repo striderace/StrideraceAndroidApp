@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="CustomToolbar">
+        <attr name="title" format="string" />
+        <attr name="showBackButton" format="boolean" />
+        <attr name="backButtonIcon" format="reference" />
+        <attr name="hamburgerIcon" format="reference" />
+        <attr name="showHamburgerIcon" format="boolean" />
+        <attr name="firstOptionMenu" format="reference" />
+        <attr name="secondOptionMenu" format="reference" />
+        <attr name="thirdOptionMenu" format="reference" />
+        <attr name="toolbarColor" format="color" />
+        <attr name="toolbarTitleColor" format="color" />
+        <attr name="moreOptionIcon" format="reference" />
+        <attr name="maxItemAllowed" format="integer" />
+        <attr name="popupMenuElevation" format="dimension" />
+        <attr name="popupMenuCornerRadius" format="dimension" />
+        <attr name="popupMenuBackgroundColor" format="color" />
+        <attr name="showAppName" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="RoundedConstraintLayout">
+        <attr name="cornerLeftTop" format="dimension" />
+        <attr name="cornerRightTop" format="dimension" />
+        <attr name="cornerLeftBottom" format="dimension" />
+        <attr name="cornerRightBottom" format="dimension" />
+        <attr name="backgroundColor" format="color" />
+        <attr name="strokeLineWidth" format="dimension" />
+        <attr name="strokeLineColor" format="color" />
+        <attr name="dashLineWidth" format="dimension" />
+        <attr name="dashLineGap" format="dimension" />
+
+        <attr name="cornerLeftSide" format="dimension" />
+        <attr name="cornerRightSide" format="dimension" />
+
+        <attr name="cornerAll" format="dimension" />
+    </declare-styleable>
+</resources>
