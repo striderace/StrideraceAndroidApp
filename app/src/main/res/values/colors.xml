@@ -12,6 +12,8 @@
     <color name="textColorPurple">#041159</color>
     <color name="buttonColor">#5852F2</color>
     <color name="lightGray">#D1D3D7</color>
+    <color name="colorGray">#536269</color>
     <color name="textColorGray">#5F6575</color>
     <color name="colorError">#FF5C5C</color>
+    <color name="colorLighterGreen">#66CC00</color>
 </resources>

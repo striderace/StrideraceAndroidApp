@@ -97,4 +97,453 @@
         <item name="android:textColor">@color/white</item>
     </style>
 
+
+    <style name="regular">
+        <item name="fontFamily">@font/golos_regular</item>
+        <item name="android:fontFamily">@font/golos_regular</item>
+    </style>
+
+    <style name="medium">
+        <item name="fontFamily">@font/golos_medium</item>
+        <item name="android:fontFamily">@font/golos_medium</item>
+    </style>
+
+    <style name="medium.20">
+        <item name="android:textSize">@dimen/_20ssp</item>
+    </style>
+
+    <style name="medium.22">
+        <item name="android:textSize">@dimen/_22ssp</item>
+    </style>
+
+    <style name="medium.12">
+        <item name="android:textSize">@dimen/_12ssp</item>
+    </style>
+
+    <style name="medium.13">
+        <item name="android:textSize">@dimen/_13ssp</item>
+    </style>
+
+    <style name="medium.14">
+        <item name="android:textSize">@dimen/_14ssp</item>
+    </style>
+
+    <style name="medium.15">
+        <item name="android:textSize">@dimen/_15ssp</item>
+    </style>
+
+    <style name="medium.16">
+        <item name="android:textSize">@dimen/_16ssp</item>
+    </style>
+
+    <style name="medium.18">
+        <item name="android:textSize">@dimen/_18ssp</item>
+    </style>
+
+    <style name="regular.12">
+        <item name="android:textSize">@dimen/_12ssp</item>
+    </style>
+
+    <style name="regular.13">
+        <item name="android:textSize">@dimen/_13ssp</item>
+    </style>
+
+    <style name="regular.14">
+        <item name="android:textSize">@dimen/_14ssp</item>
+    </style>
+
+    <style name="regular.15">
+        <item name="android:textSize">@dimen/_15ssp</item>
+    </style>
+
+    <style name="regular.16">
+        <item name="android:textSize">@dimen/_16ssp</item>
+    </style>
+
+    <style name="regular.12.gray">
+        <item name="android:textColor">@color/lightGray</item>
+    </style>
+
+    <style name="regular.12.white">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="regular.16.white">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="regular.12.primary">
+        <item name="android:textColor">@color/colorPrimary</item>
+    </style>
+
+    <style name="regular.12.black">
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+    <style name="regular.13.black">
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+    <style name="regular.13.white">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="regular.14.gray">
+        <item name="android:textColor">@color/lightGray</item>
+    </style>
+
+    <style name="regular.14.primary">
+        <item name="android:textColor">@color/colorPrimary</item>
+    </style>
+
+    <style name="regular.14.white">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="regular.14.black">
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+    <style name="regular.15.gray">
+        <item name="android:textColor">@color/lightGray</item>
+    </style>
+
+    <style name="regular.15.white">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="regular.15.black">
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+    <style name="regular.15.primary">
+        <item name="android:textColor">@color/colorPrimary</item>
+    </style>
+
+    <style name="medium.12.gray">
+        <item name="android:textColor">@color/lightGray</item>
+    </style>
+
+    <style name="medium.12.white">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="medium.16.white">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="medium.20.white">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="medium.22.white">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="medium.18.white">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+
+    <style name="medium.12.primary">
+        <item name="android:textColor">@color/colorPrimary</item>
+    </style>
+
+    <style name="medium.12.black">
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+    <style name="medium.13.primary">
+        <item name="android:textColor">@color/colorPrimary</item>
+    </style>
+
+    <style name="medium.13.black">
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+    <style name="medium.14.gray">
+        <item name="android:textColor">@color/colorGray</item>
+    </style>
+
+    <style name="medium.14.primary">
+        <item name="android:textColor">@color/colorPrimary</item>
+    </style>
+
+    <style name="medium.14.white">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="medium.14.black">
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+    <style name="medium.15.gray">
+        <item name="android:textColor">@color/colorGray</item>
+    </style>
+
+    <style name="medium.15.white">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="medium.15.black">
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+    <style name="medium.15.primary">
+        <item name="android:textColor">@color/colorPrimary</item>
+    </style>
+
+    <style name="bold">
+        <item name="fontFamily">@font/golos_bold</item>
+        <item name="android:fontFamily">@font/golos_bold</item>
+    </style>
+
+    <style name="bold.10">
+        <item name="android:textSize">@dimen/_10ssp</item>
+    </style>
+
+    <style name="bold.12">
+        <item name="android:textSize">@dimen/_12ssp</item>
+    </style>
+
+    <style name="bold.26">
+        <item name="android:textSize">@dimen/_26ssp</item>
+    </style>
+
+    <style name="bold.26.white">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="bold.26.primary">
+        <item name="android:textColor">@color/colorPrimary</item>
+    </style>
+
+    <style name="bold.10.white">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="bold.10.gray">
+        <item name="android:textColor">@color/colorGray</item>
+    </style>
+
+    <style name="bold.12.primary">
+        <item name="android:textColor">@color/colorPrimary</item>
+    </style>
+
+    <style name="bold.10.black">
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+    <style name="bold.14">
+        <item name="android:textSize">@dimen/_14ssp</item>
+    </style>
+
+    <style name="bold.24">
+        <item name="android:textSize">@dimen/_24ssp</item>
+    </style>
+
+    <style name="bold.14.primary">
+        <item name="android:textColor">@color/colorPrimary</item>
+    </style>
+
+    <style name="bold.14.white">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="bold.24.white">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="bold.14.gray">
+        <item name="android:textColor">@color/colorGray</item>
+    </style>
+
+    <style name="bold.14.black">
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+    <style name="bold.16">
+        <item name="android:textSize">@dimen/_16ssp</item>
+    </style>
+
+    <style name="bold.16.white">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="bold.16.primary">
+        <item name="android:textColor">@color/colorPrimary</item>
+    </style>
+
+    <style name="bold.16.gray">
+        <item name="android:textColor">@color/colorGray</item>
+    </style>
+
+    <style name="bold.16.black">
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+    <style name="bold.18">
+        <item name="android:textSize">@dimen/_18ssp</item>
+    </style>
+
+    <style name="bold.18.white">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="bold.18.gray">
+        <item name="android:textColor">@color/colorGray</item>
+    </style>
+
+    <style name="bold.18.black">
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+    <style name="bold.20">
+        <item name="android:textSize">@dimen/_20ssp</item>
+    </style>
+
+    <style name="bold.22">
+        <item name="android:textSize">@dimen/_22ssp</item>
+    </style>
+
+    <style name="bold.20.white">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="bold.20.gray">
+        <item name="android:textColor">@color/colorGray</item>
+    </style>
+
+    <style name="bold.22.white">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="bold.22.gray">
+        <item name="android:textColor">@color/colorGray</item>
+    </style>
+
+    <style name="bold.22.black">
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+    <style name="semiBold">
+        <item name="fontFamily">@font/golos_semi_bold</item>
+        <item name="android:fontFamily">@font/golos_semi_bold</item>
+    </style>
+
+    <style name="semiBold.20">
+        <item name="android:textSize">@dimen/_20ssp</item>
+    </style>
+
+    <style name="semiBold.22">
+        <item name="android:textSize">@dimen/_22ssp</item>
+    </style>
+
+    <style name="semiBold.24">
+        <item name="android:textSize">@dimen/_24ssp</item>
+    </style>
+
+    <style name="semiBold.26">
+        <item name="android:textSize">@dimen/_26ssp</item>
+    </style>
+
+    <style name="semiBold.12">
+        <item name="android:textSize">@dimen/_12ssp</item>
+    </style>
+
+    <style name="semiBold.12.white">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="semiBold.12.black">
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+    <style name="semiBold.12.gray">
+        <item name="android:textColor">@color/colorGray</item>
+    </style>
+
+    <style name="semiBold.12.primary">
+        <item name="android:textColor">@color/colorPrimary</item>
+    </style>
+
+    <style name="semiBold.20.white">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="semiBold.22.white">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="semiBold.20.green">
+        <item name="android:textColor">@color/colorLighterGreen</item>
+    </style>
+
+    <style name="semiBold.20.black">
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+    <style name="semiBold.14">
+        <item name="android:textSize">@dimen/_14ssp</item>
+    </style>
+
+    <style name="semiBold.14.white">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="semiBold.26.white">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="semiBold.14.gray">
+        <item name="android:textColor">@color/colorGray</item>
+    </style>
+
+    <style name="semiBold.16">
+        <item name="android:textSize">@dimen/_16ssp</item>
+    </style>
+
+    <style name="semiBold.18">
+        <item name="android:textSize">@dimen/_18ssp</item>
+    </style>
+
+    <style name="semiBold.15">
+        <item name="android:textSize">@dimen/_15ssp</item>
+    </style>
+
+    <style name="semiBold.15.white">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="semiBold.18.white">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="semiBold.15.gray">
+        <item name="android:textColor">@color/colorGray</item>
+    </style>
+
+    <style name="semiBold.15.black">
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+    <style name="semiBold.24.black">
+        <item name="android:textColor">@color/black</item>
+    </style>
+
+    <style name="semiBold.24.white">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="semiBold.16.white">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="semiBold.16.lightGray">
+        <item name="android:textColor">@color/colorGray</item>
+    </style>
+
+    <style name="semiBold.24.primary">
+        <item name="android:textColor">@color/colorPrimary</item>
+    </style>
 </resources>

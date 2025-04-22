@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="min_password_length">6</integer>
+    <integer name="min_phone_number_length">8</integer>
+    <integer name="max_phone_number">11</integer>
+    <integer name="max_card_number">16</integer>
+    <integer name="min_card_number">15</integer>
+    <integer name="min_cvv_number">3</integer>
+    <integer name="max_cvv_number">4</integer>
+
+    <integer name="int_6">6</integer>
+    <integer name="int_4">4</integer>
+    <integer name="min_name">3</integer>
+    <integer name="min_name_2">2</integer>
+    <integer name="max_name">32</integer>
+</resources>

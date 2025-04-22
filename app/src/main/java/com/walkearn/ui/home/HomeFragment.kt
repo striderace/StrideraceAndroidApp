@@ -1,0 +1,65 @@
+package com.walkearn.ui.home
+
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import com.walkearn.R
+import com.walkearn.databinding.HomeFragmentBinding
+import com.walkearn.ui.base.BaseFragment
+import com.walkearn.utils.extension.getFont
+import com.walkearn.utils.textdecorator.TextDecorator
+
+class HomeFragment : BaseFragment<HomeFragmentBinding>() {
+
+    override fun createViewBinding(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        attachToRoot: Boolean
+    ): HomeFragmentBinding {
+        return HomeFragmentBinding.inflate(layoutInflater)
+    }
+
+    override fun bindData() {
+        setTextDecoration()
+    }
+
+    private fun setTextDecoration() = with(binding) {
+        TextDecorator.decorate(
+            textViewUserGreetings, textViewUserGreetings.text.toString()
+        ).setTextColor(
+            R.color.white, "Hello!"
+        ).setTypeface(
+            getFont(R.font.golos_regular, requireContext()),
+            "Hello!"
+        ).build()
+
+        TextDecorator.decorate(
+            textViewTotalSteps, textViewTotalSteps.text.toString()
+        ).setTextColor(
+            R.color.colorGray, "Total Steps"
+        ).setTypeface(
+            getFont(
+                R.font.golos_regular,
+                requireContext()
+            ), "Total Steps"
+        ).setAbsoluteSize(
+            resources.getDimensionPixelSize(R.dimen._12ssp), "Total Steps"
+        ).build()
+
+        TextDecorator.decorate(
+            textViewTotalBalance, textViewTotalBalance.text.toString()
+        ).setTextColor(
+            R.color.colorGray, "Total Balance"
+        ).setTypeface(
+            getFont(
+                R.font.golos_regular,
+                requireContext()
+            ), "Total Balance"
+        ).setAbsoluteSize(
+            resources.getDimensionPixelSize(R.dimen._12ssp), "Total Balance"
+        ).build()
+    }
+
+    override fun setUpToolbar() = with(toolbar) {
+        showToolbar(false).build()
+    }
+}

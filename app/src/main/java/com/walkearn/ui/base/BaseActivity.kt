@@ -24,7 +24,6 @@ import com.walkearn.ui.manager.ActivityStarter
 import com.walkearn.ui.manager.FragmentActionPerformer
 import com.walkearn.ui.manager.FragmentNavigationFactory
 import com.walkearn.ui.manager.Navigator
-import com.walkearn.utils.fileselector.MediaSelectHelper
 import com.walkearn.utils.hideView
 import com.walkearn.utils.showView
 import com.walkearn.utils.textdecorator.TextDecorator
@@ -41,9 +40,6 @@ abstract class BaseActivity : AppCompatActivity(), HasToolbar, Navigator {
 
     @Inject
     lateinit var activityStarter: ActivityStarter
-
-    @Inject
-    lateinit var mediaSelectHelper: MediaSelectHelper
 
     @Inject
     lateinit var appSession: Session

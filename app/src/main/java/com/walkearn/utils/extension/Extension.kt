@@ -1,6 +1,7 @@
 package com.walkearn.utils.extension
 
 import android.app.Activity
+import android.content.Context
 import android.content.res.Resources
 import android.graphics.LinearGradient
 import android.graphics.Shader
@@ -14,6 +15,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
+import androidx.annotation.FontRes
 import androidx.appcompat.widget.AppCompatEditText
 import androidx.appcompat.widget.AppCompatTextView
 import androidx.core.content.res.ResourcesCompat
@@ -35,6 +37,8 @@ fun View.isVisible(isVisible: Boolean) {
         this.visibility = View.GONE
     }
 }
+
+fun getFont(@FontRes resId: Int, context: Context) = ResourcesCompat.getFont(context, resId)
 
 fun View.show() {
     this.visibility = View.VISIBLE
