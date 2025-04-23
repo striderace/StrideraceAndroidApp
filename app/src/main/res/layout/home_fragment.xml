@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/home_bg">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideLineStart"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.05" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideLineEnd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.95" />
+
+    <com.makeramen.roundedimageview.RoundedImageView
+        android:id="@+id/imageViewUserIcon"
+        android:layout_width="@dimen/_37sdp"
+        android:layout_height="@dimen/_37sdp"
+        android:layout_marginTop="@dimen/_15sdp"
+        android:src="@drawable/image_app_logo"
+        app:layout_constraintEnd_toStartOf="@id/imageViewCenterTitle"
+        app:layout_constraintHorizontal_chainStyle="spread_inside"
+        app:layout_constraintStart_toStartOf="@id/guideLineStart"
+        app:layout_constraintTop_toTopOf="parent"
+        app:riv_corner_radius="@dimen/_50sdp" />
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/imageViewCenterTitle"
+        android:layout_width="@dimen/_112sdp"
+        android:layout_height="@dimen/_34sdp"
+        app:layout_constraintBottom_toBottomOf="@id/imageViewUserIcon"
+        app:layout_constraintEnd_toStartOf="@id/imageViewNotification"
+        app:layout_constraintStart_toEndOf="@id/imageViewUserIcon"
+        app:layout_constraintTop_toTopOf="@id/imageViewUserIcon"
+        app:srcCompat="@drawable/home_title" />
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/imageViewNotification"
+        android:layout_width="wrap_content"
+        android:layout_height="0dp"
+        android:paddingHorizontal="@dimen/_5sdp"
+        app:layout_constraintBottom_toBottomOf="@id/imageViewUserIcon"
+        app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
+        app:layout_constraintStart_toEndOf="@id/imageViewCenterTitle"
+        app:layout_constraintTop_toTopOf="@id/imageViewUserIcon"
+        app:srcCompat="@drawable/ic_notification" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layoutStepCounter"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_20sdp"
+        android:background="@drawable/ic_bg_home_center"
+        android:paddingVertical="@dimen/_37sdp"
+        app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
+        app:layout_constraintStart_toStartOf="@id/guideLineStart"
+        app:layout_constraintTop_toBottomOf="@id/imageViewUserIcon">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/textViewUserGreetings"
+            style="@style/semiBold.20.green"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:text="Hello! John"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <View
+            android:id="@+id/viewDivider"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_1sdp"
+            android:layout_marginHorizontal="@dimen/_22sdp"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:background="@color/colorLighterGreen"
+            app:layout_constraintEnd_toEndOf="@id/textViewUserGreetings"
+            app:layout_constraintStart_toStartOf="@id/textViewUserGreetings"
+            app:layout_constraintTop_toBottomOf="@id/textViewUserGreetings" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/textViewTitle"
+            style="@style/semiBold.22.white"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:maxLines="1"
+            android:text="Walk, Earn, and Win"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/viewDivider" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/textViewSubTitle"
+            style="@style/regular.14.gray"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:maxLines="1"
+            android:text="Your steps turn into real rewards!"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/textViewTitle" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_233sdp"
+            android:layout_marginTop="@dimen/_30sdp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/textViewSubTitle"
+            app:srcCompat="@drawable/dummy_home_center" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layoutFootStep"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:background="@drawable/ic_bg_total_steps"
+        android:paddingHorizontal="@dimen/_14sdp"
+        app:layout_constraintEnd_toStartOf="@id/layoutTotalBalance"
+        app:layout_constraintStart_toStartOf="@id/guideLineStart"
+        app:layout_constraintTop_toBottomOf="@id/layoutStepCounter">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/imageViewFootStep"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="@dimen/_21sdp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/ic_footstep" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/textViewTotalSteps"
+            style="@style/semiBold.26.white"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:background="@drawable/bg_general_home_white"
+            android:text="5000\nTotal Steps"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintBottom_toBottomOf="@id/imageViewFootStep"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/imageViewFootStep"
+            app:layout_constraintTop_toTopOf="@id/imageViewFootStep" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layoutTotalBalance"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:background="@drawable/ic_bg_total_steps"
+        android:paddingHorizontal="@dimen/_14sdp"
+        app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
+        app:layout_constraintStart_toEndOf="@id/layoutFootStep"
+        app:layout_constraintTop_toBottomOf="@id/layoutStepCounter">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/imageViewTotalBalance"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="@dimen/_21sdp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/ic_star" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/textViewTotalBalance"
+            style="@style/semiBold.26"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:background="@drawable/bg_general_home_white"
+            android:text="100\nTotal Balance"
+            android:textColor="@color/colorLighterGreen"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintBottom_toBottomOf="@id/imageViewTotalBalance"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/imageViewTotalBalance"
+            app:layout_constraintTop_toTopOf="@id/imageViewTotalBalance" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layoutLevel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:paddingVertical="@dimen/_18sdp"
+        android:paddingHorizontal="@dimen/_16sdp"
+        android:background="@drawable/ic_bg_level"
+        app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
+        app:layout_constraintStart_toStartOf="@id/guideLineStart"
+        app:layout_constraintTop_toBottomOf="@id/layoutFootStep">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/imageViewLevel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/ic_crown" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/textViewLevel"
+            style="@style/semiBold.16.white"
+            android:layout_width="wrap_content"
+            android:layout_marginStart="@dimen/_15sdp"
+            android:layout_height="wrap_content"
+            android:text="Bronze Level"
+            app:layout_constraintVertical_chainStyle="spread"
+            app:layout_constraintBottom_toTopOf="@id/textViewLevelSubTitle"
+            app:layout_constraintStart_toEndOf="@id/imageViewLevel"
+            app:layout_constraintTop_toTopOf="@id/imageViewLevel" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/regular.12.gray"
+            android:id="@+id/textViewLevelSubTitle"
+            android:layout_width="wrap_content"
+            android:layout_marginStart="@dimen/_15sdp"
+            android:layout_height="wrap_content"
+            android:text="Upgrade to earn more per step!"
+            app:layout_constraintStart_toEndOf="@id/imageViewLevel"
+            app:layout_constraintTop_toBottomOf="@id/textViewLevel"
+            app:layout_constraintBottom_toBottomOf="@id/imageViewLevel"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

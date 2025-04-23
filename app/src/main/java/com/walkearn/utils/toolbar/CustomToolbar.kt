@@ -508,14 +508,14 @@ class CustomToolbar(context: Context, attrs: AttributeSet?) : FrameLayout(contex
     }
 
     companion object {
-        const val DEFAULT_MAX_ITEM_ALLOWED = 3
-        const val DEFAULT_POPUP_MENU_ELEVATION = R.dimen._6sdp
-        const val DEFAULT_POPUP_MENU_CORNER_RADIUS = R.dimen._6sdp
-        const val DEFAULT_POPUP_MENU_BACKGROUND_COLOR = R.color.white
-        const val DEFAULT_TOOLBAR_COLOR = R.color.white
-        const val DEFAULT_TOOLBAR_TITLE_COLOR = R.color.black
-        const val DEFAULT_BACK_BUTTON_ICON = R.drawable.ic_back
-        const val DEFAULT_HAMBURGER_ICON = R.drawable.ic_side_menu
-        const val DEFAULT_MORE_OPTION_ICON = R.drawable.ic_more_vert
+         val DEFAULT_MAX_ITEM_ALLOWED = 3
+         val DEFAULT_POPUP_MENU_ELEVATION = R.dimen._6sdp
+         val DEFAULT_POPUP_MENU_CORNER_RADIUS = R.dimen._6sdp
+         val DEFAULT_POPUP_MENU_BACKGROUND_COLOR = R.color.white
+         val DEFAULT_TOOLBAR_COLOR = R.color.white
+         val DEFAULT_TOOLBAR_TITLE_COLOR = R.color.black
+         val DEFAULT_BACK_BUTTON_ICON = R.drawable.ic_back
+         val DEFAULT_HAMBURGER_ICON = R.drawable.ic_side_menu
+         val DEFAULT_MORE_OPTION_ICON = R.drawable.ic_more_vert
     }
 }

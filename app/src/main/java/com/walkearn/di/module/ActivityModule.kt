@@ -6,7 +6,6 @@ import com.walkearn.ui.base.BaseActivity
 import com.walkearn.ui.manager.FragmentHandler
 import com.walkearn.ui.manager.FragmentManager
 import com.walkearn.ui.manager.Navigator
-import com.walkearn.utils.fileselector.MediaSelectHelper
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -42,11 +41,5 @@ object ActivityModule {
     @Named(DiConstants.PLACEHOLDER)
     internal fun providePlaceHolder(baseActivity: BaseActivity): Int {
         return baseActivity.findFragmentPlaceHolder()
-    }
-
-    @Provides
-    @ActivityScoped
-    internal fun provideImagePicker(baseActivity: BaseActivity): MediaSelectHelper {
-        return MediaSelectHelper(baseActivity)
     }
 }
