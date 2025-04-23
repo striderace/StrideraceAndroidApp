@@ -44,7 +44,7 @@
         <item name="android:orientation">horizontal</item>
         <item name="android:layout_width">0dp</item>
         <item name="android:textSize">14sp</item>
-        <item name="android:padding">12dp</item>
+        <item name="android:padding">15dp</item>
         <item name="android:textColor">@color/white</item>
         <item name="android:textAlignment">gravity</item>
         <item name="android:textDirection">locale</item>
@@ -53,6 +53,24 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:paddingStart">@dimen/_10sdp</item>
         <item name="android:paddingEnd">@dimen/_10sdp</item>
+    </style>
+
+    <style name="OTPStyle">
+        <item name="android:fontFamily">@font/golos_medium</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:itemBackground">@drawable/bg_otp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:inputType">number</item>
+        <item name="android:textSize">@dimen/_14ssp</item>
+        <item name="OtpItemHeight">@dimen/_40sdp</item>
+        <item name="OtpItemWidth">@dimen/_40sdp</item>
+        <item name="OtpItemRadius">@dimen/_5sdp</item>
+        <item name="OtpItemSpacing">@dimen/_5sdp</item>
+        <item name="OtpCursorWidth">@dimen/_1sdp</item>
+        <item name="OtpState_filled">true</item>
+        <item name="OtpItemCount">6</item>
+        <item name="OtpViewType">rectangle</item>
+        <item name="OtpLineColor">@drawable/selector_otp_line</item>
     </style>
 
     <style name="newHeroBold16Purple">
@@ -65,35 +83,35 @@
     <style name="newHeroRegular14Gray">
         <item name="fontFamily">@font/golos_regular</item>
         <item name="android:fontFamily">@font/golos_regular</item>
-        <item name="android:textSize">@dimen/_12ssp</item>
+        <item name="android:textSize">@dimen/_14ssp</item>
         <item name="android:textColor">@color/textColorGray</item>
     </style>
 
-    <style name="golosSemiBold20White">
+    <style name="golosSemiBold22White">
         <item name="fontFamily">@font/golos_semi_bold</item>
         <item name="android:fontFamily">@font/golos_semi_bold</item>
-        <item name="android:textSize">@dimen/_20ssp</item>
+        <item name="android:textSize">@dimen/_22ssp</item>
         <item name="android:textColor">@color/white</item>
     </style>
 
     <style name="golosRegular14WhiteOpacity52">
         <item name="fontFamily">@font/golos_regular</item>
         <item name="android:fontFamily">@font/golos_regular</item>
-        <item name="android:textSize">@dimen/_12ssp</item>
+        <item name="android:textSize">@dimen/_14ssp</item>
         <item name="android:textColor">@color/whiteOpacity52</item>
     </style>
 
     <style name="golosRegular12White">
         <item name="fontFamily">@font/golos_regular</item>
         <item name="android:fontFamily">@font/golos_regular</item>
-        <item name="android:textSize">@dimen/_10ssp</item>
+        <item name="android:textSize">@dimen/_12ssp</item>
         <item name="android:textColor">@color/white</item>
     </style>
 
     <style name="golosRegular14White">
         <item name="fontFamily">@font/golos_regular</item>
         <item name="android:fontFamily">@font/golos_regular</item>
-        <item name="android:textSize">@dimen/_12ssp</item>
+        <item name="android:textSize">@dimen/_14ssp</item>
         <item name="android:textColor">@color/white</item>
     </style>
 

@@ -13,6 +13,7 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.annotation.StringRes
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.viewbinding.ViewBinding
 import com.google.android.material.snackbar.Snackbar
@@ -23,6 +24,7 @@ import com.walkearn.exception.AuthenticationException
 import com.walkearn.exception.ServerException
 import com.walkearn.ui.manager.Navigator
 import com.walkearn.utils.Validator
+import com.walkearn.utils.extension.changeStatusBarColor
 import java.net.ConnectException
 import java.net.SocketTimeoutException
 import javax.inject.Inject
@@ -246,4 +248,11 @@ abstract class BaseFragment<T : ViewBinding> : Fragment() {
     protected abstract fun bindData()
 
     protected abstract fun setUpToolbar()
+
+    override fun onResume() {
+        super.onResume()
+        requireActivity().changeStatusBarColor(
+            ContextCompat.getColor(requireContext(), R.color.black), false
+        )
+    }
 }

@@ -5,12 +5,12 @@ import android.text.method.PasswordTransformationMethod
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.appcompat.widget.AppCompatImageView
 import androidx.core.content.res.ResourcesCompat
 import com.walkearn.R
 import com.walkearn.databinding.AuthFragmentLoginBinding
 import com.walkearn.exception.ApplicationException
+import com.walkearn.ui.activity.HomeActivity
 import com.walkearn.ui.base.BaseFragment
 import com.walkearn.utils.extension.trimmedText
 import com.walkearn.utils.textdecorator.TextDecorator
@@ -41,7 +41,7 @@ class LoginFragment : BaseFragment<AuthFragmentLoginBinding>() {
         ).makeTextClickable(
             false, getString(R.string.label_sign_up)
         ) { _, _ ->
-            Toast.makeText(requireContext(), "Sign Up", Toast.LENGTH_SHORT).show()
+            navigator.load(SignUpFragment::class.java).replace(true)
         }.setBackgroundColor(
             android.R.color.black, getString(R.string.label_sign_up)
         ).build()
@@ -55,6 +55,10 @@ class LoginFragment : BaseFragment<AuthFragmentLoginBinding>() {
         buttonLogin.setOnClickListener {
             validate()
         }
+
+        textViewForgotPassword.setOnClickListener {
+            navigator.load(ForgotPasswordFragment::class.java).replace(true)
+        }
     }
 
     private fun validate() = with(binding) {
@@ -65,6 +69,9 @@ class LoginFragment : BaseFragment<AuthFragmentLoginBinding>() {
 
             validator.submit(editTextPassword).checkEmpty()
                 .errorMessage(getString(R.string.validation_please_enter_password)).check()
+
+            session.isLoggedIn = true
+            navigator.loadActivity(HomeActivity::class.java).byFinishingAll().start()
 
         } catch (exception: ApplicationException) {
             showErrorMessage(exception.message)

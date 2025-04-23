@@ -1,4 +1,4 @@
-package com.walkearn.ui.home
+package com.walkearn.ui.home.fragment
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -11,15 +11,21 @@ import com.walkearn.utils.textdecorator.TextDecorator
 class HomeFragment : BaseFragment<HomeFragmentBinding>() {
 
     override fun createViewBinding(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        attachToRoot: Boolean
+        inflater: LayoutInflater, container: ViewGroup?, attachToRoot: Boolean
     ): HomeFragmentBinding {
         return HomeFragmentBinding.inflate(layoutInflater)
     }
 
     override fun bindData() {
+        setUpData()
         setTextDecoration()
+    }
+
+    private fun setUpData() = with(binding) {
+        textViewUserGreetings.text = String.format("%s", "Hello! John")
+        textViewTotalSteps.text = String.format("%s", "5000\nTotal Steps")
+        textViewTotalBalance.text = String.format("%s", "100\nTotal Balance")
+        textViewLevel.text = String.format("%s", "Bronze Level")
     }
 
     private fun setTextDecoration() = with(binding) {
@@ -28,8 +34,7 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>() {
         ).setTextColor(
             R.color.white, "Hello!"
         ).setTypeface(
-            getFont(R.font.golos_regular, requireContext()),
-            "Hello!"
+            getFont(R.font.golos_regular, requireContext()), "Hello!"
         ).build()
 
         TextDecorator.decorate(
@@ -38,8 +43,7 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>() {
             R.color.colorGray, "Total Steps"
         ).setTypeface(
             getFont(
-                R.font.golos_regular,
-                requireContext()
+                R.font.golos_regular, requireContext()
             ), "Total Steps"
         ).setAbsoluteSize(
             resources.getDimensionPixelSize(R.dimen._12ssp), "Total Steps"
@@ -51,8 +55,7 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>() {
             R.color.colorGray, "Total Balance"
         ).setTypeface(
             getFont(
-                R.font.golos_regular,
-                requireContext()
+                R.font.golos_regular, requireContext()
             ), "Total Balance"
         ).setAbsoluteSize(
             resources.getDimensionPixelSize(R.dimen._12ssp), "Total Balance"

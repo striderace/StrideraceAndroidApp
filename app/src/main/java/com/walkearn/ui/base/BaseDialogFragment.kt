@@ -1,23 +1,25 @@
 package com.walkearn.ui.base
 
-import android.app.Dialog
 import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.appcompat.widget.AppCompatTextView
-import androidx.coordinatorlayout.widget.CoordinatorLayout
-import androidx.core.content.res.ResourcesCompat
+import android.view.WindowManager
+import android.widget.FrameLayout
+import android.widget.TextView
+import androidx.annotation.StringRes
 import androidx.fragment.app.DialogFragment
 import androidx.viewbinding.ViewBinding
 import com.google.android.material.snackbar.Snackbar
 import com.walkearn.R
-import com.walkearn.core.AppSession
+import com.walkearn.core.Session
 import com.walkearn.exception.ApplicationException
 import com.walkearn.exception.AuthenticationException
 import com.walkearn.exception.ServerException
+import com.walkearn.ui.activity.AuthActivity
 import com.walkearn.ui.manager.Navigator
 import java.net.ConnectException
 import java.net.SocketTimeoutException
@@ -29,21 +31,15 @@ abstract class BaseDialogFragment<T : ViewBinding> : DialogFragment() {
     lateinit var navigator: Navigator
 
     @Inject
-    lateinit var appSession: AppSession
+    lateinit var session: Session
 
     private var _binding: T? = null
 
     protected val binding: T
         get() = _binding!!
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-    }
-
     override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?,
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View? {
         _binding = createViewBinding(inflater, container, false)
         return binding.root
@@ -51,19 +47,70 @@ abstract class BaseDialogFragment<T : ViewBinding> : DialogFragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val parent = view.parent as? View
-        parent?.setBackgroundColor(Color.TRANSPARENT)
+        dialog?.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        dialog?.window?.setGravity(Gravity.BOTTOM)
+        dialog?.window?.let { window ->
+            val layoutParams = window.attributes
+            layoutParams.width = WindowManager.LayoutParams.MATCH_PARENT
+            layoutParams.height = WindowManager.LayoutParams.WRAP_CONTENT
+            window.attributes = layoutParams
+        }
         bindData()
     }
 
-    override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
-        return super.onCreateDialog(savedInstanceState).apply {
-            /*setOnShowListener {
-                val bottomSheet =
-                    findViewById<View>(com.google.android.material.R.id.design_bottom_sheet) as FrameLayout
-                bottomSheet.setBackgroundResource(android.R.color.transparent)
-            }*/
+    open fun onShow() {
+        //
+    }
+
+    fun showMessage(message: String) {
+        showSnackBar(message)
+    }
+
+    fun showMessage(@StringRes stringId: Int) {
+        showSnackBar(getString(stringId))
+    }
+
+    fun showMessage(applicationException: ApplicationException) {
+        showSnackBar(applicationException.message)
+    }
+
+
+    private fun showSnackBar(message: String) {
+        hideKeyBoard()
+        if (view != null) {
+            val snackbar = Snackbar.make(requireView(), message, Snackbar.LENGTH_LONG)
+            snackbar.duration = 2000
+            snackbar.setActionTextColor(Color.WHITE)
+            snackbar.setAction("OK") { snackbar.dismiss() }
+            val snackView = snackbar.view
+            val textView: TextView = snackView.findViewById(
+                com.google.android.material.R.id.snackbar_text
+            )
+            textView.maxLines = 4
+            val params = snackView.layoutParams as FrameLayout.LayoutParams
+            params.gravity = Gravity.TOP
+            snackView.layoutParams = params
+            snackView.setBackgroundColor(
+                requireActivity().resources.getColor(R.color.colorPrimary)
+            )
+            snackbar.show()
         }
+    }
+
+    private fun showSnackBar(message: String, viewSet: View) {
+        hideKeyBoard()
+        val snackbar = Snackbar.make(viewSet, message, Snackbar.LENGTH_LONG)
+        snackbar.duration = 2000
+        snackbar.setActionTextColor(Color.WHITE)
+        snackbar.setAction("OK") { snackbar.dismiss() }
+        val snackView = snackbar.view
+        val textView: TextView =
+            snackView.findViewById(com.google.android.material.R.id.snackbar_text)
+        textView.maxLines = 4
+        snackView.setBackgroundColor(
+            requireActivity().resources.getColor(R.color.colorPrimary)
+        )
+        snackbar.show()
     }
 
     fun hideKeyBoard() {
@@ -78,108 +125,49 @@ abstract class BaseDialogFragment<T : ViewBinding> : DialogFragment() {
         }
     }
 
-    fun getParentFragment(targetFragment: Class<T>): T? {
-        if (parentFragment == null) return null
-        try {
-            return targetFragment.cast(parentFragment)
-        } catch (e: ClassCastException) {
-            e.printStackTrace()
+    fun showLoader() {
+        if (activity is BaseActivity) {
+            (activity as BaseActivity).toggleLoader(true)
         }
-
-        return null
     }
 
-    open fun onBackActionPerform(): Boolean {
-        return true
-    }
-
-    open fun onViewClick(view: View) {
-
-    }
-
-    override fun onDestroyView() {
-        _binding = null
-        super.onDestroyView()
+    fun hideLoader() {
+        if (activity is BaseActivity) {
+            (activity as BaseActivity).toggleLoader(false)
+        }
     }
 
     fun onError(throwable: Throwable) {
         try {
             when (throwable) {
-                is ServerException -> {
-                    if (activity is BaseActivity) {
-                        (activity as BaseActivity).showToast(throwable.message.toString())
-                    }
-                }
-
-                is ConnectException ->
-                    if (activity is BaseActivity) {
-                        (activity as BaseActivity).showToast(getString(R.string.connection_exception))
-                    }
-
+                is ServerException -> showMessage(throwable.message.toString())
+                is ConnectException -> showMessage(R.string.connection_exception)
                 is AuthenticationException -> {
                     logout()
                 }
 
                 is ApplicationException -> {
-                    if (activity is BaseActivity) {
-                        (activity as BaseActivity).showToast(throwable.message)
-                    }
+                    showMessage(throwable.toString())
                 }
 
-                is SocketTimeoutException -> if (activity is BaseActivity) {
-                    (activity as BaseActivity).showToast(getString(R.string.socket_time_out_exception))
-                }
-
-                else -> {
-                    if (activity is BaseActivity) {
-                        (activity as BaseActivity).showToast(getString(R.string.other_exception) + throwable.message)
-                    }
-                }
+                is SocketTimeoutException -> showMessage(R.string.socket_time_out_exception)
+                else -> showMessage(getString(R.string.other_exception) + throwable.message)
             }
         } catch (e: Exception) {
             e.printStackTrace()
         }
     }
 
-    fun showMessage(message: String?) {
-        message?.let {
-            with(Snackbar.make(requireView(), it, Snackbar.LENGTH_SHORT)) {
-                view.z = 200f
-                // Used to show snackbar on top
-                val params = view.layoutParams as CoordinatorLayout.LayoutParams
-                params.gravity = Gravity.TOP
-                view.layoutParams = params
-                view.setBackgroundColor(
-                    ResourcesCompat.getColor(
-                        resources,
-                        R.color.colorPrimary,
-                        null
-                    )
-                )
-
-                val textView =
-                    view.findViewById<AppCompatTextView>(com.google.android.material.R.id.snackbar_text)
-                textView.maxLines = 4
-                show()
-            }
-        }
+    private fun logout() {
+        session.user = null
+        session.clearSession()
+        navigator.loadActivity(AuthActivity::class.java).byFinishingAll().start()
+        session.isInitial = false
     }
 
-    /**
-     * This method is used for binding view with your binding
-     */
     protected abstract fun createViewBinding(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        attachToRoot: Boolean,
+        inflater: LayoutInflater, container: ViewGroup?, attachToRoot: Boolean
     ): T
 
-    /**
-     * This method is used for binding view with your binding
-     */
     protected abstract fun bindData()
-
-    fun logout() {
-        // Write logout code
-    }
 }

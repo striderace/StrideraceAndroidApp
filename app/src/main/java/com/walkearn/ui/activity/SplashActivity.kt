@@ -25,11 +25,11 @@ class SplashActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Handler(Looper.getMainLooper()).postDelayed({
-            loadActivity(AuthActivity::class.java).byFinishingAll().start()/*if (appSession.isLoggedIn == true) {
+            if (appSession.isLoggedIn == true) {
                 loadActivity(HomeActivity::class.java).byFinishingAll().start()
             } else {
                 loadActivity(AuthActivity::class.java).byFinishingAll().start()
-            }*/
+            }
         }, 3000)
     }
 }

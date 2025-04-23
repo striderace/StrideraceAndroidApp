@@ -1,25 +1,229 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    android:background="@drawable/image_home_bg">
 
-    <androidx.appcompat.widget.AppCompatEditText
-        android:id="@+id/editTextEmail"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/buttonSignUp"
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/imageViewBack"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
-
-    <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/buttonSignUp"
-        android:layout_width="wrap_content"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
         android:layout_height="wrap_content"
-        android:translationZ="10dp"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:padding="@dimen/_10sdp"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        android:text="SignUp" />
+        app:srcCompat="@drawable/ic_back" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/imageViewBack">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideLineStart"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.05" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideLineEnd"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.95" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/imageViewLogo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_25sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:srcCompat="@drawable/tutorial_logo" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/textViewSignUpTitle"
+                style="@style/golosSemiBold22White"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:gravity="center"
+                android:text="@string/label_create_your_account"
+                app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
+                app:layout_constraintStart_toStartOf="@id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@id/imageViewLogo" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/textViewDetails"
+                style="@style/golosRegular14WhiteOpacity52"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:gravity="center"
+                android:text="@string/label_join_us_by_filling_in_the_details_below"
+                app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
+                app:layout_constraintStart_toStartOf="@id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@id/textViewSignUpTitle" />
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/editTextFullName"
+                style="@style/editTextBackground"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:hint="@string/hint_full_name"
+                android:imeOptions="actionNext"
+                android:inputType="textCapWords"
+                android:maxLength="100"
+                app:layout_constraintEnd_toEndOf="@+id/guideLineEnd"
+                app:layout_constraintStart_toStartOf="@+id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@+id/textViewDetails" />
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/editTextEmail"
+                style="@style/editTextBackground"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:hint="@string/hint_email"
+                android:imeOptions="actionNext"
+                android:inputType="textEmailAddress"
+                android:maxLength="100"
+                app:layout_constraintEnd_toEndOf="@+id/guideLineEnd"
+                app:layout_constraintStart_toStartOf="@+id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@+id/editTextFullName" />
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/editTextCountryCode"
+                style="@style/editTextBackground"
+                android:layout_width="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:cursorVisible="false"
+                android:focusable="false"
+                android:hint="@string/hint_code"
+                android:imeOptions="actionNext"
+                android:inputType="number"
+                app:layout_constraintEnd_toStartOf="@id/editTextMobile"
+                app:layout_constraintStart_toStartOf="@+id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@+id/editTextEmail"
+                tools:text="+91" />
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/editTextMobile"
+                style="@style/editTextBackground"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:hint="@string/hint_mobile_number"
+                android:imeOptions="actionNext"
+                android:inputType="number"
+                android:maxLength="11"
+                app:layout_constraintEnd_toEndOf="@+id/guideLineEnd"
+                app:layout_constraintStart_toEndOf="@id/editTextCountryCode"
+                app:layout_constraintTop_toBottomOf="@+id/editTextEmail" />
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/editTextPassword"
+                style="@style/editTextBackground"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:hint="@string/hint_password"
+                android:imeOptions="actionNext"
+                android:inputType="textPassword"
+                android:maxLength="10"
+                app:layout_constraintEnd_toEndOf="@+id/guideLineEnd"
+                app:layout_constraintStart_toStartOf="@+id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@+id/editTextMobile" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/imageViewPassword"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:padding="@dimen/_5sdp"
+                app:layout_constraintBottom_toBottomOf="@id/editTextPassword"
+                app:layout_constraintEnd_toEndOf="@id/editTextPassword"
+                app:layout_constraintTop_toTopOf="@id/editTextPassword"
+                app:srcCompat="@drawable/ic_password_hide" />
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/editTextConfirmPassword"
+                style="@style/editTextBackground"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:hint="@string/hint_confirm_password"
+                android:imeOptions="actionDone"
+                android:inputType="textPassword"
+                android:maxLength="10"
+                app:layout_constraintEnd_toEndOf="@+id/guideLineEnd"
+                app:layout_constraintStart_toStartOf="@+id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@+id/editTextPassword" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/imageViewConfirmPassword"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:padding="@dimen/_5sdp"
+                app:layout_constraintBottom_toBottomOf="@id/editTextConfirmPassword"
+                app:layout_constraintEnd_toEndOf="@id/editTextConfirmPassword"
+                app:layout_constraintTop_toTopOf="@id/editTextConfirmPassword"
+                app:srcCompat="@drawable/ic_password_hide" />
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/editTextReferralCode"
+                style="@style/editTextBackground"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:hint="@string/hint_referral_code_optional"
+                android:imeOptions="actionNext"
+                android:inputType="textCapWords"
+                android:maxLength="100"
+                app:layout_constraintEnd_toEndOf="@+id/guideLineEnd"
+                app:layout_constraintStart_toStartOf="@+id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@+id/editTextConfirmPassword" />
+
+            <androidx.appcompat.widget.AppCompatCheckBox
+                android:id="@+id/checkBoxTermsConditions"
+                style="@style/golosRegular12White"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:button="@drawable/selector_check_box"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                app:layout_constraintEnd_toStartOf="@id/textViewTermsConditions"
+                app:layout_constraintStart_toStartOf="@id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@id/editTextReferralCode" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/textViewTermsConditions"
+                style="@style/golosRegular12White"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_5sdp"
+                app:layout_constraintBottom_toBottomOf="@id/checkBoxTermsConditions"
+                android:text="@string/label_by_continuing_you_agree_to_the_terms_of_service_and_privacy_policy"
+                app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
+                app:layout_constraintStart_toEndOf="@id/checkBoxTermsConditions"
+                app:layout_constraintTop_toTopOf="@id/checkBoxTermsConditions" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonCreate"
+                style="@style/AppTheme.AppButtonGreen"
+                android:layout_marginVertical="@dimen/_15sdp"
+                android:text="@string/btn_create"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
+                app:layout_constraintStart_toStartOf="@id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@id/textViewTermsConditions"
+                app:layout_constraintVertical_bias="0" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

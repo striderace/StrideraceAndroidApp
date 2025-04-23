@@ -14,7 +14,6 @@ import com.walkearn.databinding.AuthTutorialFragmentBinding
 import com.walkearn.ui.auth.adapter.TabIndicatorTutorialAdapter
 import com.walkearn.ui.auth.adapter.TutorialViewPagerAdapter
 import com.walkearn.ui.base.BaseFragment
-import com.walkearn.ui.home.HomeFragment
 import com.walkearn.utils.extension.changeStatusBarColor
 import com.walkearn.utils.extension.trimmedText
 import com.walkearn.utils.textdecorator.TextDecorator
@@ -36,6 +35,13 @@ class AuthTutorialFragment : BaseFragment<AuthTutorialFragmentBinding>() {
         setUpTextDecorator()
         setViewPager()
         setUpRecyclerView()
+        setUpClickListener()
+    }
+
+    private fun setUpClickListener() = with(binding) {
+        buttonCreateAccount.setOnClickListener {
+            navigator.load(SignUpFragment::class.java).replace(true)
+        }
     }
 
     private fun setUpTextDecorator() = with(binding) {
@@ -47,8 +53,7 @@ class AuthTutorialFragment : BaseFragment<AuthTutorialFragmentBinding>() {
         ).makeTextClickable(
             false, getString(R.string.label_log_in)
         ) { _, _ ->
-            //navigator.load(LoginFragment::class.java).replace(true)
-            navigator.load(HomeFragment::class.java).replace(true)
+            navigator.load(LoginFragment::class.java).replace(true)
         }.setBackgroundColor(
             android.R.color.black, getString(R.string.label_log_in)
         ).build()
