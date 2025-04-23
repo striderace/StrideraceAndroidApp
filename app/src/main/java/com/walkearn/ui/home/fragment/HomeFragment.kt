@@ -19,6 +19,13 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>() {
     override fun bindData() {
         setUpData()
         setTextDecoration()
+        setClickListener()
+    }
+
+    private fun setClickListener() = with(binding){
+        imageViewPlayPause.setOnClickListener {
+            it.isSelected = !it.isSelected
+        }
     }
 
     private fun setUpData() = with(binding) {

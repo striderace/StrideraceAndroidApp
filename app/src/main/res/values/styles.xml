@@ -564,4 +564,12 @@
     <style name="semiBold.24.primary">
         <item name="android:textColor">@color/colorPrimary</item>
     </style>
+
+    <style name="SeekBarStyle1">
+        <item name="primaryColor">@color/colorAccent</item>
+        <item name="secondaryColor">#57FF006F</item>
+        <item name="textColor">@android:color/black</item>
+        <item name="textProgressEnabled">true</item>
+    </style>
+
 </resources>
