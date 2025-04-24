@@ -6,7 +6,9 @@
     <color name="black">#000000</color>
     <color name="white">#FFFFFF</color>
     <color name="whiteOpacity5">#0DFFFFFF</color>
+    <color name="whiteOpacity50">#80FFFFFF</color>
     <color name="whiteOpacity20">#33FFFFFF</color>
+    <color name="whiteOpacity80">#CCFFFFFF</color>
     <color name="whiteOpacity52">#85FFFFFF</color>
     <color name="lightBlue">#5852F2</color>
     <color name="orange">#EA962A</color>

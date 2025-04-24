@@ -73,5 +73,9 @@
     <string name="label_refer_amp_earn">Refer &amp; Earn</string>
     <string name="label_walk_earn_and_win">Walk, Earn, and Win</string>
     <string name="label_your_steps_turn_into_real_rewards">Your steps turn into real rewards!</string>
+    <string name="title_rules">Rules</string>
+    <string name="title_notifications">Notifications</string>
+    <string name="btn_request_withdrawal">Request Withdrawal</string>
+    <string name="title_wallet">Wallet</string>
 
 </resources>
