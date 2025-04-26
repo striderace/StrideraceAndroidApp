@@ -94,5 +94,7 @@
     <string name="btn_invite_now">Invite Now</string>
     <string name="label_how_it_works">How it Works</string>
     <string name="title_profile">Profile</string>
+    <string name="labe_add_your_bank_detail_to_get_amount_in_your_account">Add your bank detail to get amount in your account</string>
+    <string name="label_bank_details">Bank Details</string>
 
 </resources>

@@ -5,6 +5,7 @@ import android.view.ViewGroup
 import com.walkearn.R
 import com.walkearn.data.response.ProfileGeneralData
 import com.walkearn.databinding.ProfileFragmentBinding
+import com.walkearn.ui.activity.IsolatedActivity
 import com.walkearn.ui.base.BaseFragment
 import com.walkearn.ui.home.adapter.ProfileGeneralAdapter
 import com.walkearn.ui.home.adapter.ProfileSettingsAdapter
@@ -90,7 +91,10 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
     }
 
     private fun setClickListener() = with(binding) {
-
+        layoutBankDetails.setOnClickListener {
+            navigator.loadActivity(IsolatedActivity::class.java, BankDetailsFragment::class.java)
+                .start()
+        }
     }
 
     override fun setUpToolbar() = with(binding.customToolbar) {

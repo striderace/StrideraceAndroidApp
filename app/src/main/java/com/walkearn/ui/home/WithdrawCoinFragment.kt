@@ -26,7 +26,7 @@ class WithdrawCoinFragment : BaseFragment<WithdrawCoinFragmentBinding>() {
     override fun bindData() {
         setUpData()
         setTextDecoration()
-        return setClickListener()
+        setClickListener()
     }
 
     private fun validate() = with(binding) {
@@ -62,7 +62,6 @@ class WithdrawCoinFragment : BaseFragment<WithdrawCoinFragmentBinding>() {
         buttonRequestWithdraw.setOnClickListener {
             validate()
         }
-
     }
 
     private fun setUpData() = with(binding) {
