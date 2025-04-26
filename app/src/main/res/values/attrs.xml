@@ -47,19 +47,40 @@
     </declare-styleable>
 
     <declare-styleable name="RoundedConstraintLayout">
+        <!-- Existing attributes -->
         <attr name="cornerLeftTop" format="dimension" />
         <attr name="cornerRightTop" format="dimension" />
         <attr name="cornerLeftBottom" format="dimension" />
         <attr name="cornerRightBottom" format="dimension" />
+        <attr name="cornerLeftSide" format="dimension" />
+        <attr name="cornerRightSide" format="dimension" />
+        <attr name="cornerAll" format="dimension" />
         <attr name="backgroundColor" format="color" />
         <attr name="strokeLineWidth" format="dimension" />
         <attr name="strokeLineColor" format="color" />
-        <attr name="dashLineWidth" format="dimension" />
         <attr name="dashLineGap" format="dimension" />
+        <attr name="dashLineWidth" format="dimension" />
 
-        <attr name="cornerLeftSide" format="dimension" />
-        <attr name="cornerRightSide" format="dimension" />
-
-        <attr name="cornerAll" format="dimension" />
+        <!-- New gradient stroke attributes -->
+        <attr name="useGradientStroke" format="boolean" />
+        <attr name="gradientStrokeColors" format="reference" />
+        <attr name="gradientStrokeOrientation" format="enum">
+            <enum name="LEFT_RIGHT" value="0" />
+            <enum name="TOP_BOTTOM" value="1" />
+            <enum name="RIGHT_LEFT" value="2" />
+            <enum name="BOTTOM_TOP" value="3" />
+            <enum name="BL_TR" value="4" />
+            <enum name="BR_TL" value="5" />
+            <enum name="TL_BR" value="6" />
+            <enum name="TR_BL" value="7" />
+        </attr>
+        <attr name="gradientStrokeType" format="enum">
+            <enum name="LINEAR" value="0" />
+            <enum name="RADIAL" value="1" />
+            <enum name="SWEEP" value="2" />
+        </attr>
+        <attr name="gradientStrokeCenterX" format="float" />
+        <attr name="gradientStrokeCenterY" format="float" />
+        <attr name="gradientStrokeRadius" format="dimension" />
     </declare-styleable>
 </resources>

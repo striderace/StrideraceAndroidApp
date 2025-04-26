@@ -9,6 +9,7 @@ import com.walkearn.ui.base.BaseFragment
 import com.walkearn.utils.extension.getFont
 import com.walkearn.utils.textdecorator.TextDecorator
 import dagger.hilt.android.AndroidEntryPoint
+import java.sql.Ref
 
 @AndroidEntryPoint
 class HomeFragment : BaseFragment<HomeFragmentBinding>() {
@@ -42,6 +43,16 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>() {
 
         layoutTotalBalance.setOnClickListener {
             navigator.loadActivity(IsolatedActivity::class.java, WalletFragment::class.java)
+                .start()
+        }
+
+        layoutReferEarn.setOnClickListener {
+            navigator.loadActivity(IsolatedActivity::class.java, ReferAndEarnFragment::class.java)
+                .start()
+        }
+
+        imageViewUserIcon.setOnClickListener {
+            navigator.loadActivity(IsolatedActivity::class.java, ProfileFragment::class.java)
                 .start()
         }
     }

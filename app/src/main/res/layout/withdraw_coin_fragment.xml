@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/home_bg">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideLineStart"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.05" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideLineEnd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.95" />
+
+    <com.walkearn.utils.toolbar.CustomToolbar
+        android:id="@+id/customToolbar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:showBackButton="false" />
+
+    <androidx.core.widget.NestedScrollView
+        style="@style/NestedScrollViewStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
+        app:layout_constraintStart_toStartOf="@id/guideLineStart"
+        app:layout_constraintTop_toBottomOf="@id/customToolbar">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <com.walkearn.utils.roundedconstraint.RoundedConstraintLayout
+                android:id="@+id/layoutEnterCoin"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                app:backgroundColor="@android:color/transparent"
+                app:cornerAll="@dimen/_16sdp"
+                app:gradientStrokeColors="@array/rainbow_gradient"
+                app:gradientStrokeOrientation="TR_BL"
+                app:gradientStrokeType="LINEAR"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:strokeLineWidth="1dp"
+                app:useGradientStroke="true">
+
+                <com.makeramen.roundedimageview.RoundedImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ok_bg_image"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:riv_corner_radius="@dimen/_16sdp" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/_14sdp">
+
+                    <androidx.appcompat.widget.AppCompatEditText
+                        android:id="@+id/editTextCoin"
+                        style="@style/editTextBackground"
+                        android:layout_marginTop="@dimen/_20sdp"
+                        android:hint="@string/hint_enter_withdraw_coin"
+                        android:imeOptions="actionDone"
+                        android:inputType="number"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/textViewTotalBalance"
+                        style="@style/semiBold.12"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_12sdp"
+                        android:drawableStart="@drawable/ic_small_star"
+                        android:drawablePadding="@dimen/_5sdp"
+                        android:gravity="center_vertical"
+                        android:textColor="@color/colorLighterGreen"
+                        app:layout_constrainedWidth="true"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/editTextCoin"
+                        tools:text="500 Total Available" />
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/imageViewLine"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_20sdp"
+                        android:background="@drawable/image_wallet_line"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/textViewTotalBalance" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/textViewLabelNotes"
+                        style="@style/regular.14.white"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_20sdp"
+                        android:text="Notes"
+                        android:textAlignment="center"
+                        app:layout_constrainedWidth="true"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/imageViewLine" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/textViewNotes"
+                        style="@style/regular.12"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:lineSpacingExtra="@dimen/_3sdp"
+                        android:text="Lorem Ipsum is simply dummy text of the printing and typesetting industry."
+                        android:textColor="@color/whiteOpacity50"
+                        app:layout_constrainedWidth="true"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/textViewLabelNotes" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.walkearn.utils.roundedconstraint.RoundedConstraintLayout>
+
+            <com.walkearn.utils.roundedconstraint.RoundedConstraintLayout
+                android:id="@+id/layoutBankDetails"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_20sdp"
+                app:backgroundColor="@android:color/transparent"
+                app:cornerAll="@dimen/_16sdp"
+                app:gradientStrokeColors="@array/rainbow_gradient"
+                app:gradientStrokeOrientation="TR_BL"
+                app:gradientStrokeType="LINEAR"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/layoutEnterCoin"
+                app:strokeLineWidth="1dp"
+                app:useGradientStroke="true">
+
+                <com.makeramen.roundedimageview.RoundedImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ok_bg_image"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:riv_corner_radius="@dimen/_16sdp" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/_14sdp">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/textViewAddBankDetails"
+                        style="@style/semiBold.16.white"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="@string/label_add_bank_details"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <androidx.appcompat.widget.AppCompatEditText
+                        android:id="@+id/editTextBankName"
+                        style="@style/editTextBackground"
+                        android:layout_marginTop="@dimen/_20sdp"
+                        android:hint="@string/hint_bank_name"
+                        android:imeOptions="actionNext"
+                        android:inputType="text"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/textViewAddBankDetails" />
+
+                    <androidx.appcompat.widget.AppCompatEditText
+                        android:id="@+id/editTextAccountNumber"
+                        style="@style/editTextBackground"
+                        android:layout_marginTop="@dimen/_15sdp"
+                        android:hint="@string/hint_account_number"
+                        android:imeOptions="actionNext"
+                        android:inputType="number"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/editTextBankName" />
+
+                    <androidx.appcompat.widget.AppCompatEditText
+                        android:id="@+id/editTextConfAccountNumber"
+                        style="@style/editTextBackground"
+                        android:layout_marginTop="@dimen/_15sdp"
+                        android:hint="@string/hint_confirm_account_number"
+                        android:imeOptions="actionNext"
+                        android:inputType="number"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/editTextAccountNumber" />
+
+                    <androidx.appcompat.widget.AppCompatEditText
+                        android:id="@+id/editTextAccountHolderName"
+                        style="@style/editTextBackground"
+                        android:layout_marginTop="@dimen/_15sdp"
+                        android:hint="@string/hint_account_holder_name"
+                        android:imeOptions="actionNext"
+                        android:inputType="text"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/editTextConfAccountNumber" />
+
+                    <androidx.appcompat.widget.AppCompatEditText
+                        android:id="@+id/editTextIBANNumber"
+                        style="@style/editTextBackground"
+                        android:layout_marginTop="@dimen/_15sdp"
+                        android:hint="@string/hint_iban_number"
+                        android:imeOptions="actionDone"
+                        android:inputType="text"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/editTextAccountHolderName" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.walkearn.utils.roundedconstraint.RoundedConstraintLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonRequestWithdraw"
+                style="@style/AppTheme.AppButtonGreen"
+                android:layout_marginHorizontal="@dimen/_10sdp"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:layout_marginBottom="@dimen/_15sdp"
+                android:text="@string/btn_request_withdrawal"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/layoutBankDetails"
+                app:layout_constraintVertical_bias="1" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

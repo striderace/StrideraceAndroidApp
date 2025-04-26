@@ -325,7 +325,7 @@ abstract class BaseActivity : AppCompatActivity(), HasToolbar, Navigator {
         onBackPressed()
     }
 
-    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+    /*override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
         if (ev.action == MotionEvent.ACTION_DOWN) {
             val v = currentFocus
             if (v is AppCompatEditText) {
@@ -339,7 +339,7 @@ abstract class BaseActivity : AppCompatActivity(), HasToolbar, Navigator {
             }
         }
         return super.dispatchTouchEvent(ev)
-    }
+    }*/
 }
 
 fun FragmentActivity.updateStatusBarColor(color: Int) {

@@ -19,4 +19,15 @@
     <color name="textColorGray">#5F6575</color>
     <color name="colorError">#FF5C5C</color>
     <color name="colorLighterGreen">#66CC00</color>
+    <array name="rainbow_gradient">
+        <item>#05FFFFFF</item>  <!-- Red -->
+        <item>#0FFFFFFF</item>  <!-- Orange --><!-- Violet -->
+        <item>#29FFFFFF</item>  <!-- Orange --><!-- Violet -->
+    </array>
+
+    <array name="orange_gradient">
+        <item>#FFB800</item>  <!-- Red -->
+        <item>#05FFB800</item>  <!-- Orange --><!-- Violet -->
+        <item>#FFB700</item>  <!-- Orange --><!-- Violet -->
+    </array>
 </resources>

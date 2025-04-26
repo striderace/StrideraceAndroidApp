@@ -27,6 +27,10 @@
         <item name="android:layout_height">wrap_content</item>
     </style>
 
+    <style name="NestedScrollViewStyle">
+        <item name="android:fillViewport">true</item>
+    </style>
+
     <style name="AppTheme.AppButtonGreen" parent="Widget.BaseAppButton">
         <item name="android:paddingTop">@dimen/_13sdp</item>
         <item name="android:paddingBottom">@dimen/_13sdp</item>
