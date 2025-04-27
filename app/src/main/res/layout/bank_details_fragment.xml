@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/home_bg">
@@ -48,11 +46,11 @@
                 style="@style/regular.12"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_25sdp"
                 android:layout_marginTop="@dimen/_5sdp"
                 android:lineSpacingExtra="@dimen/_3sdp"
-                android:layout_marginHorizontal="@dimen/_25sdp"
-                android:textAlignment="center"
                 android:text="@string/labe_add_your_bank_detail_to_get_amount_in_your_account"
+                android:textAlignment="center"
                 android:textColor="@color/whiteOpacity50"
                 app:layout_constrainedWidth="true"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -74,7 +72,7 @@
             <androidx.appcompat.widget.AppCompatEditText
                 android:id="@+id/editTextAccountNumber"
                 style="@style/editTextBackground"
-                android:layout_marginTop="@dimen/_15sdp"
+                android:layout_marginTop="@dimen/_10sdp"
                 android:hint="@string/hint_account_number"
                 android:imeOptions="actionNext"
                 android:inputType="number"
@@ -85,7 +83,7 @@
             <androidx.appcompat.widget.AppCompatEditText
                 android:id="@+id/editTextConfAccountNumber"
                 style="@style/editTextBackground"
-                android:layout_marginTop="@dimen/_15sdp"
+                android:layout_marginTop="@dimen/_10sdp"
                 android:hint="@string/hint_confirm_account_number"
                 android:imeOptions="actionNext"
                 android:inputType="number"
@@ -96,7 +94,7 @@
             <androidx.appcompat.widget.AppCompatEditText
                 android:id="@+id/editTextAccountHolderName"
                 style="@style/editTextBackground"
-                android:layout_marginTop="@dimen/_15sdp"
+                android:layout_marginTop="@dimen/_10sdp"
                 android:hint="@string/hint_account_holder_name"
                 android:imeOptions="actionNext"
                 android:inputType="text"
@@ -107,7 +105,7 @@
             <androidx.appcompat.widget.AppCompatEditText
                 android:id="@+id/editTextIBANNumber"
                 style="@style/editTextBackground"
-                android:layout_marginTop="@dimen/_15sdp"
+                android:layout_marginTop="@dimen/_10sdp"
                 android:hint="@string/hint_iban_number"
                 android:imeOptions="actionDone"
                 android:inputType="text"
@@ -126,6 +124,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/editTextIBANNumber"
                 app:layout_constraintVertical_bias="1" />
+
         </androidx.constraintlayout.widget.ConstraintLayout>
 
     </androidx.core.widget.NestedScrollView>
