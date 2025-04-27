@@ -6,7 +6,6 @@ import android.view.ViewGroup
 import com.walkearn.R
 import com.walkearn.databinding.SuccessDialogBinding
 import com.walkearn.ui.activity.AuthActivity
-import com.walkearn.ui.activity.IsolatedActivity
 import com.walkearn.ui.base.BaseDialogFragment
 import com.walkearn.ui.home.WithdrawCoinFragment
 import com.walkearn.utils.extension.hide
@@ -50,6 +49,20 @@ class SuccessBottomSheet : BaseDialogFragment<SuccessDialogBinding>() {
             buttonBackToLogin.text = "Ok"
             textViewDetails.text =
                 "Your withdrawal request is in. We’ll handle it and send the amount to your bank shortly."
+        } else if (bundle.getBoolean("isForDeleteAccount")) {
+            buttonCancel.show()
+            imageViewSuccess.loadImageFromServerAny(R.drawable.image_app_logo)
+            textViewSuccess.text = "Delete Account!"
+            buttonBackToLogin.text = "Yes, Delete"
+            buttonCancel.text = "No, Thanks"
+            textViewDetails.text = "Are you sure want to delete your account?"
+        } else if (bundle.getBoolean("isForLogout")) {
+            buttonCancel.show()
+            imageViewSuccess.loadImageFromServerAny(R.drawable.image_app_logo)
+            textViewSuccess.text = "Logout Account!"
+            buttonBackToLogin.text = "Yes, Logout"
+            buttonCancel.text = "No, Thanks"
+            textViewDetails.text = "Are you sure want to Logout your account?"
         }
     }
 

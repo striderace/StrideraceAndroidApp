@@ -1,5 +1,6 @@
 package com.walkearn.ui.home
 
+import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import com.walkearn.R
@@ -7,6 +8,7 @@ import com.walkearn.data.response.ProfileGeneralData
 import com.walkearn.databinding.ProfileFragmentBinding
 import com.walkearn.ui.activity.IsolatedActivity
 import com.walkearn.ui.base.BaseFragment
+import com.walkearn.ui.bottomsheet.SuccessBottomSheet
 import com.walkearn.ui.home.adapter.ProfileGeneralAdapter
 import com.walkearn.ui.home.adapter.ProfileSettingsAdapter
 import dagger.hilt.android.AndroidEntryPoint
@@ -27,9 +29,7 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
     }
 
     override fun createViewBinding(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        attachToRoot: Boolean
+        inflater: LayoutInflater, container: ViewGroup?, attachToRoot: Boolean
     ): ProfileFragmentBinding {
         return ProfileFragmentBinding.inflate(layoutInflater)
     }
@@ -74,7 +74,7 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
                     ProfileGeneralData(title = "Privacy Policy"),
                     ProfileGeneralData(title = "FAQs"),
                     ProfileGeneralData(title = "About Us"),
-                    ProfileGeneralData(title = "Contact us"),
+                    ProfileGeneralData(title = "Contact Us"),
                 ), 1
             )
         }
@@ -91,9 +91,111 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
     }
 
     private fun setClickListener() = with(binding) {
+        textViewWithdraw.setOnClickListener {
+            navigator.loadActivity(IsolatedActivity::class.java, WithdrawCoinFragment::class.java)
+                .start()
+        }
+
+        textViewEditProfile.setOnClickListener {
+            navigator.loadActivity(IsolatedActivity::class.java, EditProfileFragment::class.java)
+                .start()
+        }
+
         layoutBankDetails.setOnClickListener {
             navigator.loadActivity(IsolatedActivity::class.java, BankDetailsFragment::class.java)
                 .start()
+        }
+
+        profileGeneralAdapter.setOnItemClickListener {
+            when (it.title) {
+                "KYC Pending" -> {
+                    navigator.loadActivity(
+                        IsolatedActivity::class.java, VerifyIdentityFragment::class.java
+                    ).start()
+                }
+
+                "Refer & Earn" -> {
+                    navigator.loadActivity(
+                        IsolatedActivity::class.java, ReferAndEarnFragment::class.java
+                    ).start()
+                }
+            }
+        }
+
+        profileSettingsAdapter.setOnItemClickListener {
+            when (it.title) {
+                "Change Password" -> {
+                    navigator.loadActivity(
+                        IsolatedActivity::class.java, ChangePasswordFragment::class.java
+                    ).start()
+                }
+
+                "Contact Us" -> {
+                    navigator.loadActivity(
+                        IsolatedActivity::class.java, ContactUsFragment::class.java
+                    ).start()
+                }
+
+                "Terms & Conditions" -> {
+                    navigator.loadActivity(
+                        IsolatedActivity::class.java, WebViewFragment::class.java
+                    ).addBundle(
+                        WebViewFragment.createBundle(
+                            title = "Terms & Conditions", url = "https://google.com"
+                        )
+                    ).start()
+                }
+
+                "Privacy Policy" -> {
+                    navigator.loadActivity(
+                        IsolatedActivity::class.java, WebViewFragment::class.java
+                    ).addBundle(
+                        WebViewFragment.createBundle(
+                            title = "Privacy Policy", url = "https://google.com"
+                        )
+                    ).start()
+                }
+
+                "FAQs" -> {
+                    navigator.loadActivity(
+                        IsolatedActivity::class.java, WebViewFragment::class.java
+                    ).addBundle(
+                        WebViewFragment.createBundle(
+                            title = "FAQs", url = "https://google.com"
+                        )
+                    ).start()
+                }
+
+                "About Us" -> {
+                    navigator.loadActivity(
+                        IsolatedActivity::class.java, WebViewFragment::class.java
+                    ).addBundle(
+                        WebViewFragment.createBundle(
+                            title = "About Us", url = "https://google.com"
+                        )
+                    ).start()
+                }
+            }
+        }
+
+        profileLogoutAndDeleteAdapter.setOnItemClickListener {
+            when (it.title) {
+                "Delete Account" -> {
+                    val successBottomSheet = SuccessBottomSheet()
+                    val bundle = Bundle()
+                    bundle.putBoolean("isForDeleteAccount", true)
+                    successBottomSheet.arguments = bundle
+                    successBottomSheet.show(childFragmentManager, successBottomSheet.tag)
+                }
+
+                "Logout" -> {
+                    val successBottomSheet = SuccessBottomSheet()
+                    val bundle = Bundle()
+                    bundle.putBoolean("isForLogout", true)
+                    successBottomSheet.arguments = bundle
+                    successBottomSheet.show(childFragmentManager, successBottomSheet.tag)
+                }
+            }
         }
     }
 
@@ -102,8 +204,7 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
 
         setToolbarColor(android.R.color.transparent).showBackButton(true)
             .setBackButtonIcon(R.drawable.ic_back)
-            .setToolbarTitle(getString(R.string.title_profile))
-            .setToolbarTitleColor(R.color.white)
+            .setToolbarTitle(getString(R.string.title_profile)).setToolbarTitleColor(R.color.white)
             .build()
 
         setOnBackButtonClickListener {

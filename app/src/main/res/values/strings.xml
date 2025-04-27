@@ -96,5 +96,29 @@
     <string name="title_profile">Profile</string>
     <string name="labe_add_your_bank_detail_to_get_amount_in_your_account">Add your bank detail to get amount in your account</string>
     <string name="label_bank_details">Bank Details</string>
+    <string name="label_please_complete_the_kyc_process_to_verify_your_identity_before_making_withdrawals">Please complete the KYC process to verify your identity before making withdrawals.</string>
+    <string name="hint_country">Country</string>
+    <string name="hint_address">Address</string>
+    <string name="hint_date_of_birth">Date of Birth</string>
+    <string name="label_upload_document">Upload Document</string>
+    <string name="label_id_proof">ID Proof</string>
+    <string name="validation_please_enter_country">Please enter country</string>
+    <string name="validation_please_enter_address">Please enter address</string>
+    <string name="validation_please_select_date_of_birth">Please select date of birth</string>
+    <string name="hint_current_password">Current Password</string>
+    <string name="validation_please_enter_current_password">Please enter current password</string>
+    <string name="title_change_password">Change Password</string>
+    <string name="title_edit_profile">Edit Profile</string>
+    <string name="title_verify_your_identity">Verify Your Identity</string>
+    <string name="label_contact_us">Contact Us</string>
+    <string name="label_get_in_touch_with_our_support_team_for_any_help_or_feedback">Get in touch with our support team for any help or feedback.</string>
+    <string name="hint_subject">Subject</string>
+    <string name="hint_message">Message</string>
+    <string name="validation_please_enter_subject">Please enter subject</string>
+    <string name="validation_please_enter_valid_subject">Please enter valid subject</string>
+    <string name="validation_please_enter_message">Please enter message</string>
+    <string name="validation_please_enter_valid_message">Please enter valid message</string>
+    <string name="label_logout_account">Logout Account</string>
+    <string name="label_are_you_sure_want_to_logout_your_account">Are you sure want to Logout your account?</string>
 
 </resources>

@@ -25,6 +25,7 @@
         android:layout_width="@dimen/_37sdp"
         android:layout_height="@dimen/_37sdp"
         android:layout_marginTop="@dimen/_15sdp"
+        android:scaleType="centerCrop"
         android:src="@drawable/image_app_logo"
         app:layout_constraintEnd_toStartOf="@id/imageViewCenterTitle"
         app:layout_constraintHorizontal_chainStyle="spread_inside"
