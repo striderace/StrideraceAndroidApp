@@ -46,7 +46,7 @@ class OTPVerificationFragment : BaseFragment<AuthOtpVerificationFragmentBinding>
     }
 
     private fun makeObj(): CountDownTimer {
-        countDownTimer = object : CountDownTimer(20000, 1000) {
+        countDownTimer = object : CountDownTimer(60000, 1000) {
             override fun onTick(millisUntilFinished: Long) {
                 val message =
                     "00:${String.format(Locale.ENGLISH, "%02d", (millisUntilFinished / 1000) % 60)}"

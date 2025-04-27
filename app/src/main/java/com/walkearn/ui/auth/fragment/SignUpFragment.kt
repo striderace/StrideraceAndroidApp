@@ -20,6 +20,7 @@ import com.walkearn.databinding.AuthFragmentSignupBinding
 import com.walkearn.exception.ApplicationException
 import com.walkearn.ui.activity.IsolatedActivity
 import com.walkearn.ui.base.BaseFragment
+import com.walkearn.ui.home.WebViewFragment
 import com.walkearn.ui.manager.ActivityStarter
 import com.walkearn.utils.countrycode.fragment.CountryCodeFragment
 import com.walkearn.utils.extension.trimmedText
@@ -91,9 +92,21 @@ class SignUpFragment : BaseFragment<AuthFragmentSignupBinding>() {
             false, getString(R.string.label_terms_service), getString(R.string.label_privacy_policy)
         ) { _, text ->
             if (text == getString(R.string.label_terms_service)) {
-                showMessage("Terms")
+                navigator.loadActivity(
+                    IsolatedActivity::class.java, WebViewFragment::class.java
+                ).addBundle(
+                    WebViewFragment.createBundle(
+                        title = "Terms of Services", url = "https://google.com"
+                    )
+                ).start()
             } else {
-                showMessage("Privacy")
+                navigator.loadActivity(
+                    IsolatedActivity::class.java, WebViewFragment::class.java
+                ).addBundle(
+                    WebViewFragment.createBundle(
+                        title = "Privacy Policy", url = "https://google.com"
+                    )
+                ).start()
             }
         }.setBackgroundColor(
             android.R.color.black,

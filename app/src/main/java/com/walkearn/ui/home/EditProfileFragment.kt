@@ -10,8 +10,9 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
 import com.google.gson.Gson
-import com.nishith.mediapicker.fileselector.MediaSelectHelper
-import com.nishith.mediapicker.fileselector.MediaSelector
+import com.nishith.photopicker.fileselector.MediaSelectHelper
+import com.nishith.photopicker.fileselector.MediaSelectHelper.Constant.CROP_SQUARE
+import com.nishith.photopicker.fileselector.MediaSelector
 import com.walkearn.R
 import com.walkearn.data.pojo.CountryCode
 import com.walkearn.databinding.EditProfileFragmentBinding
@@ -90,9 +91,7 @@ class EditProfileFragment : BaseFragment<EditProfileFragmentBinding>() {
 
         imageViewEdit.setOnClickListener {
             mediaSelectHelper.canSelectMultipleImages(false)
-            mediaSelectHelper.selectOptionsForImagePicker(
-                true, cropType = MediaSelectHelper.Constant.CROP_SQUARE
-            )
+            mediaSelectHelper.selectOptionsForImagePicker(true, cropType = CROP_SQUARE)
         }
 
         buttonUpdate.setOnClickListener {
@@ -184,23 +183,6 @@ class EditProfileFragment : BaseFragment<EditProfileFragmentBinding>() {
                 uri.path?.let {
                     imageViewUserProfile.loadImageFromServerAny(it)
                 }
-            }
-
-            override fun onUpdatedStorageMedia(
-                storageAccess: String,
-                canSelectMultipleImages: Boolean,
-                canSelectMultipleVideos: Boolean,
-                selectFilter: String,
-                mediaPath: String
-            ) {
-                super.onUpdatedStorageMedia(
-                    storageAccess,
-                    canSelectMultipleImages,
-                    canSelectMultipleVideos,
-                    selectFilter,
-                    mediaPath
-                )
-                imageViewUserProfile.loadImageFromServerAny(mediaPath)
             }
         }, childFragmentManager)
     }

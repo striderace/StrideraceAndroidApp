@@ -11,9 +11,11 @@ import androidx.viewpager2.widget.ViewPager2
 import com.walkearn.R
 import com.walkearn.data.pojo.request.TutorialContent
 import com.walkearn.databinding.AuthTutorialFragmentBinding
+import com.walkearn.ui.activity.IsolatedActivity
 import com.walkearn.ui.auth.adapter.TabIndicatorTutorialAdapter
 import com.walkearn.ui.auth.adapter.TutorialViewPagerAdapter
 import com.walkearn.ui.base.BaseFragment
+import com.walkearn.ui.home.WebViewFragment
 import com.walkearn.utils.extension.changeStatusBarColor
 import com.walkearn.utils.extension.trimmedText
 import com.walkearn.utils.textdecorator.TextDecorator
@@ -72,9 +74,21 @@ class AuthTutorialFragment : BaseFragment<AuthTutorialFragmentBinding>() {
             false, getString(R.string.label_terms_service), getString(R.string.label_privacy_policy)
         ) { _, text ->
             if (text == getString(R.string.label_terms_service)) {
-                Toast.makeText(requireContext(), "Terms", Toast.LENGTH_SHORT).show()
+                navigator.loadActivity(
+                    IsolatedActivity::class.java, WebViewFragment::class.java
+                ).addBundle(
+                    WebViewFragment.createBundle(
+                        title = "Terms of Services", url = "https://google.com"
+                    )
+                ).start()
             } else {
-                Toast.makeText(requireContext(), "Privacy", Toast.LENGTH_SHORT).show()
+                navigator.loadActivity(
+                    IsolatedActivity::class.java, WebViewFragment::class.java
+                ).addBundle(
+                    WebViewFragment.createBundle(
+                        title = "Privacy Policy", url = "https://google.com"
+                    )
+                ).start()
             }
         }.setBackgroundColor(
             R.color.black,
