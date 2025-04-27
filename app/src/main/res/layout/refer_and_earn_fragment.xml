@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/home_bg">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideLineStart"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.05" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideLineEnd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.95" />
+
+    <com.walkearn.utils.toolbar.CustomToolbar
+        android:id="@+id/customToolbar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:showBackButton="false" />
+
+    <androidx.core.widget.NestedScrollView
+        style="@style/NestedScrollViewStyle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
+        app:layout_constraintStart_toStartOf="@id/guideLineStart"
+        app:layout_constraintTop_toBottomOf="@id/customToolbar">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/imageViewLogo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_25sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:srcCompat="@drawable/tutorial_logo" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/textViewSignUpTitle"
+                style="@style/golosSemiBold22White"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:gravity="center"
+                android:text="Refer &amp; Earn"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/imageViewLogo" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/textViewDetails"
+                style="@style/golosRegular14WhiteOpacity52"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_20sdp"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:gravity="center"
+                android:text="@string/label_invite_friends_to_join_and_earn_rewards_when_they_subscribe"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/textViewSignUpTitle" />
+
+            <com.walkearn.utils.roundedconstraint.RoundedConstraintLayout
+                android:id="@+id/layoutEnterCoin"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                app:backgroundColor="@android:color/transparent"
+                app:cornerAll="@dimen/_16sdp"
+                app:gradientStrokeColors="@array/rainbow_gradient"
+                app:gradientStrokeOrientation="TR_BL"
+                app:gradientStrokeType="LINEAR"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/textViewDetails"
+                app:strokeLineWidth="1dp"
+                app:useGradientStroke="true">
+
+                <com.makeramen.roundedimageview.RoundedImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ok_bg_image"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:riv_corner_radius="@dimen/_16sdp" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/_14sdp">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/textViewYourReferralCode"
+                        style="@style/regular.12"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/label_your_referral_code"
+                        android:textColor="@color/whiteOpacity50"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/layoutReferCode"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/_10sdp"
+                        android:layout_marginTop="@dimen/_11sdp"
+                        android:background="@drawable/dashed_stroke_white"
+                        android:paddingHorizontal="@dimen/_14sdp"
+                        android:paddingVertical="@dimen/_10sdp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/textViewYourReferralCode">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/textViewReferralCode"
+                            style="@style/semiBold.16"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:drawableEnd="@drawable/copy"
+                            android:gravity="center_vertical"
+                            android:text="A B C 1 2 345"
+                            android:textColor="@color/colorPrimary"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/buttonInViteNow"
+                        style="@style/AppTheme.AppButtonGreen"
+                        android:layout_marginTop="@dimen/_20sdp"
+                        android:text="@string/btn_invite_now"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/layoutReferCode"
+                        app:layout_constraintVertical_bias="1" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.walkearn.utils.roundedconstraint.RoundedConstraintLayout>
+
+
+            <View
+                android:id="@+id/dividerOne"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_1sdp"
+                android:background="@drawable/gradient_horizontal_line"
+                app:layout_constraintBottom_toBottomOf="@id/textViewHowitWorks"
+                app:layout_constraintEnd_toStartOf="@id/textViewHowitWorks"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/textViewHowitWorks" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/textViewHowitWorks"
+                style="@style/semiBold.16.white"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_7sdp"
+                android:layout_marginTop="@dimen/_34sdp"
+                android:includeFontPadding="false"
+                android:text="@string/label_how_it_works"
+                app:layout_constraintEnd_toStartOf="@id/dividerTwo"
+                app:layout_constraintStart_toEndOf="@id/dividerOne"
+                app:layout_constraintTop_toBottomOf="@id/layoutEnterCoin" />
+
+            <View
+                android:id="@+id/dividerTwo"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_1sdp"
+                android:background="@drawable/gradient_horizontal_line_2"
+                app:layout_constraintBottom_toBottomOf="@id/textViewHowitWorks"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/textViewHowitWorks"
+                app:layout_constraintTop_toTopOf="@id/textViewHowitWorks" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerView"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="@dimen/_12sdp"
+                tools:listitem="@layout/item_row_how_it_works"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/textViewHowitWorks" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

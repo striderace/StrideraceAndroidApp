@@ -85,7 +85,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_20sdp"
                 android:background="@drawable/ic_bg_home_center"
-                android:paddingVertical="@dimen/_10sdp"
+                android:paddingVertical="@dimen/_30sdp"
                 app:layout_constraintEnd_toEndOf="@id/guideLineEndIn"
                 app:layout_constraintStart_toStartOf="@id/guideLineStartIn"
                 app:layout_constraintTop_toTopOf="parent">
@@ -140,15 +140,36 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/textViewTitle" />
 
-                <androidx.appcompat.widget.AppCompatImageView
-                    android:layout_width="wrap_content"
-                    android:layout_height="@dimen/_233sdp"
+                <com.walkearn.utils.CircularSeekBar
+                    android:id="@+id/roundSeekBar"
+                    style="@style/SeekBarStyle1"
+                    android:layout_width="320dp"
+                    android:layout_height="210dp"
                     android:layout_marginTop="@dimen/_30sdp"
+                    app:endAngle="310"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/textViewSubTitle"
-                    app:srcCompat="@drawable/dummy_home_center" />
+                    app:maxValue="300"
+                    app:primaryColor="#29e337"
+                    app:progress="200"
+                    app:rotateAngle="100"
+                    app:secondaryColor="#29e337"
+                    app:seekDirection="clockwise"
+                    app:startAngle="30"
+                    app:staticColor="#253227"
+                    app:textColor="#fff" />
 
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/imageViewPlayPause"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintVertical_bias="0.93"
+                    app:srcCompat="@drawable/selector_play_pause"
+                    app:layout_constraintTop_toTopOf="@id/roundSeekBar"
+                    app:layout_constraintBottom_toBottomOf="@id/roundSeekBar"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"/>
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -287,7 +308,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginVertical="@dimen/_10sdp"
-                android:background="@drawable/ic_bg_rules"
+                android:background="@drawable/ic_bg_notifications"
                 android:padding="@dimen/_10sdp"
                 app:layout_constraintEnd_toEndOf="@id/guideLineEndIn"
                 app:layout_constraintStart_toStartOf="@id/guideLineStartIn"
@@ -346,7 +367,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginVertical="@dimen/_10sdp"
-                android:background="@drawable/ic_bg_total_steps"
+                android:background="@drawable/ic_bg_notifications"
                 android:padding="@dimen/_10sdp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="@id/guideLineEndIn"

@@ -73,5 +73,28 @@
     <string name="label_refer_amp_earn">Refer &amp; Earn</string>
     <string name="label_walk_earn_and_win">Walk, Earn, and Win</string>
     <string name="label_your_steps_turn_into_real_rewards">Your steps turn into real rewards!</string>
+    <string name="title_rules">Rules</string>
+    <string name="title_notifications">Notifications</string>
+    <string name="btn_request_withdrawal">Request Withdrawal</string>
+    <string name="title_wallet">Wallet</string>
+    <string name="hint_enter_withdraw_coin">Enter Withdraw Coin</string>
+    <string name="title_withdraw_coin">Withdraw Coin</string>
+    <string name="validation_message_please_enter_bank_name">Please enter bank name</string>
+    <string name="validation_message_please_enter_account_number">Please enter account number</string>
+    <string name="validation_message_please_re_enter_account_number">Please re-enter account number</string>
+    <string name="validation_message_please_enter_account_holder_name">Please enter account holder name</string>
+    <string name="validation_message_please_enter_iban_number">Please enter IBAN number</string>
+    <string name="hint_bank_name">Bank Name</string>
+    <string name="label_add_bank_details">Add Bank Details</string>
+    <string name="hint_account_number">Account Number</string>
+    <string name="hint_confirm_account_number">Confirm Account Number</string>
+    <string name="hint_account_holder_name">Account Holder Name</string>
+    <string name="hint_iban_number">IBAN Number</string>
+    <string name="label_your_referral_code">Your referral code</string>
+    <string name="btn_invite_now">Invite Now</string>
+    <string name="label_how_it_works">How it Works</string>
+    <string name="title_profile">Profile</string>
+    <string name="labe_add_your_bank_detail_to_get_amount_in_your_account">Add your bank detail to get amount in your account</string>
+    <string name="label_bank_details">Bank Details</string>
 
 </resources>

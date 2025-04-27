@@ -7,4 +7,6 @@ import androidx.appcompat.app.AlertDialog
 import com.walkearn.R
 import com.walkearn.databinding.SuccessDialogBinding
 
-object DialogUtils
+object DialogUtils{
+
+}

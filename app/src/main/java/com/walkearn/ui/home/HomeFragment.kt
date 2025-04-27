@@ -1,13 +1,17 @@
-package com.walkearn.ui.home.fragment
+package com.walkearn.ui.home
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import com.walkearn.R
 import com.walkearn.databinding.HomeFragmentBinding
+import com.walkearn.ui.activity.IsolatedActivity
 import com.walkearn.ui.base.BaseFragment
 import com.walkearn.utils.extension.getFont
 import com.walkearn.utils.textdecorator.TextDecorator
+import dagger.hilt.android.AndroidEntryPoint
+import java.sql.Ref
 
+@AndroidEntryPoint
 class HomeFragment : BaseFragment<HomeFragmentBinding>() {
 
     override fun createViewBinding(
@@ -19,6 +23,38 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>() {
     override fun bindData() {
         setUpData()
         setTextDecoration()
+        setClickListener()
+    }
+
+    private fun setClickListener() = with(binding) {
+        imageViewPlayPause.setOnClickListener {
+            it.isSelected = !it.isSelected
+        }
+
+        imageViewNotification.setOnClickListener {
+            navigator.loadActivity(IsolatedActivity::class.java, NotificationFragment::class.java)
+                .start()
+        }
+
+        layoutRules.setOnClickListener {
+            navigator.loadActivity(IsolatedActivity::class.java, RulesFragment::class.java)
+                .start()
+        }
+
+        layoutTotalBalance.setOnClickListener {
+            navigator.loadActivity(IsolatedActivity::class.java, WalletFragment::class.java)
+                .start()
+        }
+
+        layoutReferEarn.setOnClickListener {
+            navigator.loadActivity(IsolatedActivity::class.java, ReferAndEarnFragment::class.java)
+                .start()
+        }
+
+        imageViewUserIcon.setOnClickListener {
+            navigator.loadActivity(IsolatedActivity::class.java, ProfileFragment::class.java)
+                .start()
+        }
     }
 
     private fun setUpData() = with(binding) {

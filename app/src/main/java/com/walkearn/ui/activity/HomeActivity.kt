@@ -5,7 +5,7 @@ import android.view.View
 import com.walkearn.R
 import com.walkearn.databinding.HomeAcitivtyBinding
 import com.walkearn.ui.base.BaseActivity
-import com.walkearn.ui.home.fragment.HomeFragment
+import com.walkearn.ui.home.HomeFragment
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint

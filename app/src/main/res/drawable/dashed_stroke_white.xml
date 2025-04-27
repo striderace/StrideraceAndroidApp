@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- Background fill with 5% white -->
+    <solid android:color="#0DFFFFFF" /> <!-- 0D = 5% opacity -->
+
+    <!-- Dashed stroke -->
+    <stroke
+        android:width="1dp"
+        android:color="@color/white"
+        android:dashWidth="5dp"
+        android:dashGap="4dp" />
+
+    <!-- Rounded corners if needed -->
+    <corners android:radius="@dimen/_8sdp" />
+
+</shape>
