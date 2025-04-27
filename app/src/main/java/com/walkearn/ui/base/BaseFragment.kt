@@ -22,6 +22,7 @@ import com.walkearn.core.Session
 import com.walkearn.exception.ApplicationException
 import com.walkearn.exception.AuthenticationException
 import com.walkearn.exception.ServerException
+import com.walkearn.ui.activity.AuthActivity
 import com.walkearn.ui.manager.Navigator
 import com.walkearn.utils.Validator
 import com.walkearn.utils.extension.changeStatusBarColor
@@ -235,7 +236,10 @@ abstract class BaseFragment<T : ViewBinding> : Fragment() {
     }
 
     fun logout() {
-        // Write logout code
+        session.user = null
+        session.isLoggedIn = false
+        session.clearSession()
+        navigator.loadActivity(AuthActivity::class.java).byFinishingAll().start()
     }
 
     /**

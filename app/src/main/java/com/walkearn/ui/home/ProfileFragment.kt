@@ -7,6 +7,7 @@ import com.walkearn.R
 import com.walkearn.data.response.ProfileGeneralData
 import com.walkearn.databinding.ProfileFragmentBinding
 import com.walkearn.ui.activity.IsolatedActivity
+import com.walkearn.ui.auth.fragment.SubscriptionFragment
 import com.walkearn.ui.base.BaseFragment
 import com.walkearn.ui.bottomsheet.SuccessBottomSheet
 import com.walkearn.ui.home.adapter.ProfileGeneralAdapter
@@ -108,6 +109,12 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
 
         profileGeneralAdapter.setOnItemClickListener {
             when (it.title) {
+                "Bronze Level" -> {
+                    navigator.loadActivity(
+                        IsolatedActivity::class.java, SubscriptionFragment::class.java
+                    ).addBundle(SubscriptionFragment.createBundle(isFromSignUp = false)).start()
+                }
+
                 "KYC Pending" -> {
                     navigator.loadActivity(
                         IsolatedActivity::class.java, VerifyIdentityFragment::class.java

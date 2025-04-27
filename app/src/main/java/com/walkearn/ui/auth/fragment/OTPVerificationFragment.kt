@@ -1,6 +1,5 @@
 package com.walkearn.ui.auth.fragment
 
-import android.os.Bundle
 import android.os.CountDownTimer
 import android.view.LayoutInflater
 import android.view.View
@@ -8,7 +7,6 @@ import android.view.ViewGroup
 import androidx.core.os.bundleOf
 import com.walkearn.databinding.AuthOtpVerificationFragmentBinding
 import com.walkearn.ui.base.BaseFragment
-import com.walkearn.ui.bottomsheet.SuccessBottomSheet
 import com.walkearn.utils.extension.trimmedText
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.Locale
@@ -87,11 +85,9 @@ class OTPVerificationFragment : BaseFragment<AuthOtpVerificationFragmentBinding>
             showErrorMessage("Please enter OTP")
         } else {
             if (getIsFromSignUp == true) {
-                val successBottomSheet = SuccessBottomSheet()
-                val bundle = Bundle()
-                bundle.putBoolean("isSignUp", true)
-                successBottomSheet.arguments = bundle
-                successBottomSheet.show(childFragmentManager, successBottomSheet.tag)
+                navigator.load(SubscriptionFragment::class.java)
+                    .setBundle(SubscriptionFragment.createBundle(isFromSignUp = true))
+                    .replace(false)
             } else {
                 navigator.load(CreatePasswordFragment::class.java).replace(false)
             }

@@ -120,5 +120,12 @@
     <string name="validation_please_enter_valid_message">Please enter valid message</string>
     <string name="label_logout_account">Logout Account</string>
     <string name="label_are_you_sure_want_to_logout_your_account">Are you sure want to Logout your account?</string>
+    <string name="label_subscription_levels">Subscription Levels</string>
+    <string name="label_choose_your_subscription_level_based_on_the_amount_you_subscribe">Choose your subscription level based on the amount you subscribe.</string>
+    <string name="label_higher_amounts_better_returns">Higher amounts = better returns.</string>
+    <string name="label_feature">Feature</string>
+    <string name="label_skip">Skip</string>
+    <string name="btn_subscribe_now">Subscribe Now</string>
+    <string name="validation_please_select_subscription_type">Please select subscription type</string>
 
 </resources>

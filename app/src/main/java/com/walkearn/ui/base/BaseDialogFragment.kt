@@ -158,11 +158,11 @@ abstract class BaseDialogFragment<T : ViewBinding> : DialogFragment() {
         }
     }
 
-    private fun logout() {
+    fun logout() {
         session.user = null
+        session.isLoggedIn = false
         session.clearSession()
         navigator.loadActivity(AuthActivity::class.java).byFinishingAll().start()
-        session.isInitial = false
     }
 
     protected abstract fun createViewBinding(
