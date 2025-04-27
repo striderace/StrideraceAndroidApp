@@ -3,12 +3,15 @@ package com.walkearn.ui.home
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.telephony.TelephonyManager
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
 import com.google.gson.Gson
+import com.nishith.mediapicker.fileselector.MediaSelectHelper
+import com.nishith.mediapicker.fileselector.MediaSelector
 import com.walkearn.R
 import com.walkearn.data.pojo.CountryCode
 import com.walkearn.databinding.VerifyIdentityFragmentBinding
@@ -17,6 +20,8 @@ import com.walkearn.ui.activity.IsolatedActivity
 import com.walkearn.ui.base.BaseFragment
 import com.walkearn.ui.manager.ActivityStarter
 import com.walkearn.utils.countrycode.fragment.CountryCodeFragment
+import com.walkearn.utils.extension.hide
+import com.walkearn.utils.extension.loadImageFromServerAny
 import dagger.hilt.android.AndroidEntryPoint
 import java.nio.charset.Charset
 import java.util.Locale
@@ -27,6 +32,7 @@ class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
     private var countryCode = "+91"
     private var countrySortName = "IN"
     private var gson: Gson? = null
+    private lateinit var mediaSelectHelper: MediaSelectHelper
 
     private val getContent =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -49,11 +55,13 @@ class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         gson = Gson()
+        mediaSelectHelper = MediaSelectHelper(activity as IsolatedActivity)
     }
 
     override fun bindData() {
         setUpCountryCode()
         setClickListener()
+        setImagePicker()
     }
 
     private fun setUpCountryCode() = with(binding) {
@@ -76,6 +84,13 @@ class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
 
         buttonSubmit.setOnClickListener {
             validate()
+        }
+
+        imageViewDocument.setOnClickListener {
+            mediaSelectHelper.canSelectMultipleImages(false)
+            mediaSelectHelper.selectOptionsForImagePicker(
+                true, cropType = MediaSelectHelper.Constant.CROP_SQUARE
+            )
         }
     }
 
@@ -161,5 +176,34 @@ class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
             //
         }
         return null
+    }
+
+    private fun setImagePicker() = with(binding) {
+        mediaSelectHelper.registerCallback(object : MediaSelector {
+            override fun onImageUri(uri: Uri) {
+                uri.path?.let {
+                    imageViewDocument.loadImageFromServerAny(it)
+                    imageViewAdd.hide()
+                }
+            }
+
+            override fun onUpdatedStorageMedia(
+                storageAccess: String,
+                canSelectMultipleImages: Boolean,
+                canSelectMultipleVideos: Boolean,
+                selectFilter: String,
+                mediaPath: String
+            ) {
+                super.onUpdatedStorageMedia(
+                    storageAccess,
+                    canSelectMultipleImages,
+                    canSelectMultipleVideos,
+                    selectFilter,
+                    mediaPath
+                )
+                imageViewDocument.loadImageFromServerAny(mediaPath)
+                imageViewAdd.hide()
+            }
+        }, childFragmentManager)
     }
 }

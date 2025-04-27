@@ -151,6 +151,8 @@
                 android:layout_width="140dp"
                 android:layout_height="120dp"
                 android:layout_marginTop="@dimen/_10sdp"
+                android:scaleType="centerCrop"
+                app:riv_corner_radius="@dimen/_5sdp"
                 android:background="@drawable/bg_edittext"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/textViewUploadDocument" />

@@ -54,6 +54,15 @@
                 app:layout_constraintTop_toTopOf="parent"
                 app:riv_corner_radius="@dimen/_50sdp" />
 
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/imageViewEdit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/_5sdp"
+                app:layout_constraintBottom_toBottomOf="@id/imageViewUserProfile"
+                app:layout_constraintEnd_toEndOf="@id/imageViewUserProfile"
+                app:srcCompat="@drawable/ic_edit" />
+
             <androidx.appcompat.widget.AppCompatEditText
                 android:id="@+id/editTextFullName"
                 style="@style/editTextBackground"

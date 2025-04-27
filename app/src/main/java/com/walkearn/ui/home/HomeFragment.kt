@@ -5,11 +5,11 @@ import android.view.ViewGroup
 import com.walkearn.R
 import com.walkearn.databinding.HomeFragmentBinding
 import com.walkearn.ui.activity.IsolatedActivity
+import com.walkearn.ui.auth.fragment.SubscriptionFragment
 import com.walkearn.ui.base.BaseFragment
 import com.walkearn.utils.extension.getFont
 import com.walkearn.utils.textdecorator.TextDecorator
 import dagger.hilt.android.AndroidEntryPoint
-import java.sql.Ref
 
 @AndroidEntryPoint
 class HomeFragment : BaseFragment<HomeFragmentBinding>() {
@@ -36,14 +36,21 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>() {
                 .start()
         }
 
+        layoutLevel.setOnClickListener {
+            navigator.loadActivity(IsolatedActivity::class.java, SubscriptionFragment::class.java)
+                .addBundle(
+                    SubscriptionFragment.createBundle(
+                        isFromSignUp = false
+                    )
+                ).start()
+        }
+
         layoutRules.setOnClickListener {
-            navigator.loadActivity(IsolatedActivity::class.java, RulesFragment::class.java)
-                .start()
+            navigator.loadActivity(IsolatedActivity::class.java, RulesFragment::class.java).start()
         }
 
         layoutTotalBalance.setOnClickListener {
-            navigator.loadActivity(IsolatedActivity::class.java, WalletFragment::class.java)
-                .start()
+            navigator.loadActivity(IsolatedActivity::class.java, WalletFragment::class.java).start()
         }
 
         layoutReferEarn.setOnClickListener {

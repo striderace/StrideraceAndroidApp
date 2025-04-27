@@ -91,6 +91,8 @@ dependencies {
     kapt 'com.github.bumptech.glide:compiler:4.14.2'
 
     implementation 'com.github.mukeshsolanki.android-otpview-pinview:otpview:3.1.0'
+
+    implementation 'com.github.Nishith4545:MediaPicker:1.0.12'
 }
 
 // Allow references to generated code
