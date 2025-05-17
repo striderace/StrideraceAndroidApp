@@ -1,0 +1,38 @@
+{
+  "project_info": {
+    "project_number": "298913094674",
+    "project_id": "decisive-apogee-460016-j1",
+    "storage_bucket": "decisive-apogee-460016-j1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:298913094674:android:e168d94d870b27869b4ccb",
+        "android_client_info": {
+          "package_name": "com.walkearn"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "298913094674-c1pe350dol5u0or5gf6hj1eoh62rmtar.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.walkearn",
+            "certificate_hash": "b0fc49c29f1ba875d717b0c206217a827b71e1db"
+          }
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAEFhdJLPuEgSY39lF6OSpQengcKULTCbo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

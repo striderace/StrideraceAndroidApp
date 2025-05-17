@@ -1,11 +1,11 @@
 package com.walkearn.ui.activity
 
+import com.walkearn.ui.home.HomeFragment
 import android.os.Bundle
 import android.view.View
 import com.walkearn.R
 import com.walkearn.databinding.HomeAcitivtyBinding
 import com.walkearn.ui.base.BaseActivity
-import com.walkearn.ui.home.HomeFragment
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint

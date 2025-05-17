@@ -4,7 +4,7 @@
     <string name="connection_exception">No Internet connection. Please check your Internet connection and try again.</string>
     <string name="socket_time_out_exception">Connection timeout</string>
     <string name="other_exception">Something is wrong here</string>
-
+<!--    298913094674-c1pe350dol5u0or5gf6hj1eoh62rmtar.apps.googleusercontent.com-->
     <string name="title_more">More</string>
     <string name="title_home">Home</string>
     <string name="label_99_plus">99+</string>
