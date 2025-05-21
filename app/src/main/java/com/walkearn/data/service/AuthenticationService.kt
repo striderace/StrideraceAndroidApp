@@ -5,13 +5,15 @@ import com.walkearn.data.pojo.ResponseBody
 import com.walkearn.data.pojo.User
 import com.walkearn.data.pojo.request.LoginRequest
 import com.walkearn.data.pojo.request.SignUpRequest
+import com.walkearn.data.pojo.response.ForgotPasswordResponse
+import com.walkearn.data.pojo.response.GetKeysResponse
 import retrofit2.http.Body
 import retrofit2.http.POST
 
 interface AuthenticationService {
 
     @POST(URLFactory.Method.GET_KEYS_LIST)
-    suspend fun getKeysList(): ResponseBody<Any>
+    suspend fun getKeysList(): ResponseBody<GetKeysResponse>
 
     @POST(URLFactory.Method.LOGIN)
     suspend fun login(@Body request: LoginRequest): ResponseBody<User>
@@ -25,4 +27,21 @@ interface AuthenticationService {
     @POST(URLFactory.Method.SEND_OTP)
     suspend fun sendOtp(@Body request: SignUpRequest): ResponseBody<Any>
 
+    @POST(URLFactory.Method.FORGOT_PASSWORD)
+    suspend fun forgotPassword(@Body request: SignUpRequest): ResponseBody<ForgotPasswordResponse>
+
+    @POST(URLFactory.Method.RESET_PASSWORD)
+    suspend fun resetPassword(@Body request: SignUpRequest): ResponseBody<Any>
+
+    @POST(URLFactory.Method.CONTACT_US)
+    suspend fun contactUs(@Body request: SignUpRequest): ResponseBody<Any>
+
+    @POST(URLFactory.Method.CHANGE_PASSWORD)
+    suspend fun changePassword(@Body request: SignUpRequest): ResponseBody<Any>
+
+    @POST(URLFactory.Method.LOGOUT)
+    suspend fun logout(): ResponseBody<Any>
+
+    @POST(URLFactory.Method.DELETE_ACCOUNT)
+    suspend fun deleteAccount(): ResponseBody<Any>
 }

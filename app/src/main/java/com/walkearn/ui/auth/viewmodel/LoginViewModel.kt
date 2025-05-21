@@ -4,6 +4,8 @@ import androidx.lifecycle.viewModelScope
 import com.walkearn.data.pojo.User
 import com.walkearn.data.pojo.request.LoginRequest
 import com.walkearn.data.pojo.request.SignUpRequest
+import com.walkearn.data.pojo.response.ForgotPasswordResponse
+import com.walkearn.data.pojo.response.GetKeysResponse
 import com.walkearn.data.repository.UserRepository
 import com.walkearn.ui.base.APILiveData
 import com.walkearn.ui.base.BaseViewModel
@@ -15,7 +17,7 @@ import javax.inject.Inject
 class LoginViewModel @Inject constructor(private val userRepository: UserRepository) :
     BaseViewModel() {
 
-    val getKeysListLiveData = APILiveData<Any>()
+    val getKeysListLiveData = APILiveData<GetKeysResponse>()
     fun getKeysList() {
         viewModelScope.launch {
             val result = userRepository.getKeysList()
@@ -52,6 +54,54 @@ class LoginViewModel @Inject constructor(private val userRepository: UserReposit
         viewModelScope.launch {
             val result = userRepository.sendOtp(request)
             sendOtpLiveData.value = result
+        }
+    }
+
+    val forgotPasswordLiveData = APILiveData<ForgotPasswordResponse>()
+    fun forgotPassword(request: SignUpRequest) {
+        viewModelScope.launch {
+            val result = userRepository.forgotPassword(request)
+            forgotPasswordLiveData.value = result
+        }
+    }
+
+    val resetPasswordLiveData = APILiveData<Any>()
+    fun resetPassword(request: SignUpRequest) {
+        viewModelScope.launch {
+            val result = userRepository.resetPassword(request)
+            resetPasswordLiveData.value = result
+        }
+    }
+
+    val contactUsLiveData = APILiveData<Any>()
+    fun contactUs(request: SignUpRequest) {
+        viewModelScope.launch {
+            val result = userRepository.contactUs(request)
+            contactUsLiveData.value = result
+        }
+    }
+
+    val changePasswordLiveData = APILiveData<Any>()
+    fun changePassword(request: SignUpRequest) {
+        viewModelScope.launch {
+            val result = userRepository.changePassword(request)
+            changePasswordLiveData.value = result
+        }
+    }
+
+    val logoutLiveData = APILiveData<Any>()
+    fun logout() {
+        viewModelScope.launch {
+            val result = userRepository.logout()
+            logoutLiveData.value = result
+        }
+    }
+
+    val deleteAccountLiveData = APILiveData<Any>()
+    fun deleteAccount() {
+        viewModelScope.launch {
+            val result = userRepository.deleteAccount()
+            deleteAccountLiveData.value = result
         }
     }
 }

@@ -127,5 +127,7 @@
     <string name="label_skip">Skip</string>
     <string name="btn_subscribe_now">Subscribe Now</string>
     <string name="validation_please_select_subscription_type">Please select subscription type</string>
+    <string name="validation_please_enter_valid_otp">Please enter valid OTP</string>
+    <string name="validation_please_enter_otp">Please enter OTP</string>
 
 </resources>

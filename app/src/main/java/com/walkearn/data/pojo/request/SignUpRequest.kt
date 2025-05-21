@@ -29,5 +29,13 @@ data class SignUpRequest(
 
     @SerializedName("ip") var ip: String? = null,
 
-    @SerializedName("short_code") var shortCode: String? = null
+    @SerializedName("short_code") var shortCode: String? = null,
+
+    @SerializedName("old_password") var oldPassword: String? = null,
+
+    @SerializedName("new_password") var newPassword: String? = null,
+
+    @SerializedName("subject") var subject: String? = null,
+
+    @SerializedName("description") var description: String? = null,
 )

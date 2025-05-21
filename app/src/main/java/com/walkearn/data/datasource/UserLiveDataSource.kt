@@ -4,6 +4,8 @@ import com.walkearn.data.pojo.DataWrapper
 import com.walkearn.data.pojo.User
 import com.walkearn.data.pojo.request.LoginRequest
 import com.walkearn.data.pojo.request.SignUpRequest
+import com.walkearn.data.pojo.response.ForgotPasswordResponse
+import com.walkearn.data.pojo.response.GetKeysResponse
 import com.walkearn.data.repository.UserRepository
 import com.walkearn.data.service.AuthenticationService
 import javax.inject.Inject
@@ -13,7 +15,7 @@ import javax.inject.Singleton
 class UserLiveDataSource @Inject constructor(private val authenticationService: AuthenticationService) :
     BaseDataSource(), UserRepository {
 
-    override suspend fun getKeysList(): DataWrapper<Any> {
+    override suspend fun getKeysList(): DataWrapper<GetKeysResponse> {
         return execute { authenticationService.getKeysList() }
     }
 
@@ -31,5 +33,29 @@ class UserLiveDataSource @Inject constructor(private val authenticationService: 
 
     override suspend fun sendOtp(request: SignUpRequest): DataWrapper<Any> {
         return execute { authenticationService.sendOtp(request) }
+    }
+
+    override suspend fun forgotPassword(request: SignUpRequest): DataWrapper<ForgotPasswordResponse> {
+        return execute { authenticationService.forgotPassword(request) }
+    }
+
+    override suspend fun resetPassword(request: SignUpRequest): DataWrapper<Any> {
+        return execute { authenticationService.resetPassword(request) }
+    }
+
+    override suspend fun contactUs(request: SignUpRequest): DataWrapper<Any> {
+        return execute { authenticationService.contactUs(request) }
+    }
+
+    override suspend fun changePassword(request: SignUpRequest): DataWrapper<Any> {
+        return execute { authenticationService.changePassword(request) }
+    }
+
+    override suspend fun logout(): DataWrapper<Any> {
+        return execute { authenticationService.logout() }
+    }
+
+    override suspend fun deleteAccount(): DataWrapper<Any> {
+        return execute { authenticationService.deleteAccount() }
     }
 }

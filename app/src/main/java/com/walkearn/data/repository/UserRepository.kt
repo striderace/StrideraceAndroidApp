@@ -4,13 +4,21 @@ import com.walkearn.data.pojo.DataWrapper
 import com.walkearn.data.pojo.User
 import com.walkearn.data.pojo.request.LoginRequest
 import com.walkearn.data.pojo.request.SignUpRequest
+import com.walkearn.data.pojo.response.ForgotPasswordResponse
+import com.walkearn.data.pojo.response.GetKeysResponse
 
 interface UserRepository {
 
-    suspend fun getKeysList(): DataWrapper<Any>
+    suspend fun getKeysList(): DataWrapper<GetKeysResponse>
     suspend fun login(request: LoginRequest): DataWrapper<User>
     suspend fun signUp(request: SignUpRequest): DataWrapper<User>
     suspend fun checkDuplication(request: SignUpRequest): DataWrapper<Any>
     suspend fun sendOtp(request: SignUpRequest): DataWrapper<Any>
+    suspend fun forgotPassword(request: SignUpRequest): DataWrapper<ForgotPasswordResponse>
+    suspend fun resetPassword(request: SignUpRequest): DataWrapper<Any>
+    suspend fun contactUs(request: SignUpRequest): DataWrapper<Any>
+    suspend fun changePassword(request: SignUpRequest): DataWrapper<Any>
+    suspend fun logout(): DataWrapper<Any>
+    suspend fun deleteAccount(): DataWrapper<Any>
 
 }

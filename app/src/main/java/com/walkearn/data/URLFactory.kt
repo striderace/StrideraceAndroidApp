@@ -34,6 +34,12 @@ object URLFactory {
         const val SIGN_UP = "${USER}signup"
         const val CHECK_DUPLICATION = "${USER}check_duplication"
         const val SEND_OTP = "${GENERAL}send_otp"
+        const val FORGOT_PASSWORD = "${USER}forgot_password"
+        const val RESET_PASSWORD = "${USER}reset_password"
+        const val CONTACT_US = "${GENERAL}contact_us"
+        const val CHANGE_PASSWORD = "${USER}change_password"
+        const val LOGOUT = "${USER}logout"
+        const val DELETE_ACCOUNT = "${USER}delete_account"
     }
 
 }

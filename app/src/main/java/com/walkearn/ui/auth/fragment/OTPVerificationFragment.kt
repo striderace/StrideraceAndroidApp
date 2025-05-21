@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.os.bundleOf
+import com.walkearn.R
 import com.walkearn.databinding.AuthOtpVerificationFragmentBinding
 import com.walkearn.ui.base.BaseFragment
 import com.walkearn.utils.extension.trimmedText
@@ -18,12 +19,18 @@ class OTPVerificationFragment : BaseFragment<AuthOtpVerificationFragmentBinding>
 
     companion object {
         const val IS_FROM_SIGNUP = "isFromSignUp"
+        const val OTP = "otp"
 
-        fun createBundle(isFromSignUp: Boolean) = bundleOf(IS_FROM_SIGNUP to isFromSignUp)
+        fun createBundle(isFromSignUp: Boolean, otp: String? = null) =
+            bundleOf(IS_FROM_SIGNUP to isFromSignUp, OTP to otp)
     }
 
     private val getIsFromSignUp by lazy {
         arguments?.getBoolean(IS_FROM_SIGNUP)
+    }
+
+    private val getOtp by lazy {
+        arguments?.getString(OTP)
     }
 
     override fun createViewBinding(
@@ -81,15 +88,23 @@ class OTPVerificationFragment : BaseFragment<AuthOtpVerificationFragmentBinding>
 
     private fun validate() = with(binding) {
         hideKeyBoard()
-        if (otpView.trimmedText.isEmpty() || otpView.trimmedText.length < 6) {
-            showErrorMessage("Please enter OTP")
+        if (otpView.trimmedText.isEmpty() || otpView.trimmedText.length < 4) {
+            showErrorMessage(getString(R.string.validation_please_enter_otp))
         } else {
             if (getIsFromSignUp == true) {
-                navigator.load(SubscriptionFragment::class.java)
-                    .setBundle(SubscriptionFragment.createBundle(isFromSignUp = true))
-                    .replace(false)
+                if (otpView.trimmedText == getOtp) {
+                    navigator.load(SubscriptionFragment::class.java)
+                        .setBundle(SubscriptionFragment.createBundle(isFromSignUp = true))
+                        .replace(false)
+                } else {
+                    showErrorMessage(getString(R.string.validation_please_enter_valid_otp))
+                }
             } else {
-                navigator.load(CreatePasswordFragment::class.java).replace(false)
+                if (otpView.trimmedText == getOtp) {
+                    navigator.load(CreatePasswordFragment::class.java).replace(false)
+                } else {
+                    showErrorMessage(getString(R.string.validation_please_enter_valid_otp))
+                }
             }
         }
     }

@@ -282,7 +282,9 @@ class SignUpFragment : BaseFragment<AuthFragmentSignupBinding>() {
                 email = editTextEmail.trimmedText,
                 countryCode = editTextCountryCode.trimmedText,
                 phone = editTextMobile.trimmedText,
-                password = editTextConfirmPassword.trimmedText
+                password = editTextConfirmPassword.trimmedText,
+                deviceType = "A",
+                deviceId = "0"
             )
         )
     }

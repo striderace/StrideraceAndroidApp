@@ -2,32 +2,24 @@ package com.walkearn.data.pojo
 
 import com.google.gson.annotations.SerializedName
 
-data class User (
-    @SerializedName("email") var email: String? = null,
-
-    @SerializedName("device_id") var deviceId: String? = null,
-
-    @SerializedName("device_type") var deviceType: String? = null,
-
-    @SerializedName("fullname") var fullName: String? = null,
-
-    @SerializedName("password") var password: String? = null,
-
+data class User(
+    @SerializedName("id") var id: Int? = null,
+    @SerializedName("fullname") var fullname: String? = null,
     @SerializedName("country_code") var countryCode: String? = null,
-
     @SerializedName("phone") var phone: String? = null,
-
-    @SerializedName("uuid") var uuid: String? = null,
-
-    @SerializedName("os_version") var osVersion: String? = null,
-
-    @SerializedName("version_name") var versionName: String? = null,
-
-    @SerializedName("device_name") var deviceName: String? = null,
-
-    @SerializedName("model_name") var modelName: String? = null,
-
-    @SerializedName("ip") var ip: String? = null,
-
-    @SerializedName("short_code") var shortCode: String? = null
+    @SerializedName("email") var email: String? = null,
+    @SerializedName("password") var password: String? = null,
+    @SerializedName("profile_image") var profileImage: String? = null,
+    @SerializedName("latitude") var latitude: String? = null,
+    @SerializedName("longitude") var longitude: String? = null,
+    @SerializedName("login") var login: String? = null,
+    @SerializedName("last_login") var lastLogin: String? = null,
+    @SerializedName("referral_code") var referralCode: String? = null,
+    @SerializedName("status") var status: String? = null,
+    @SerializedName("insertdate") var insertdate: String? = null,
+    @SerializedName("updatetime") var updatetime: String? = null,
+    @SerializedName("token") var token: String? = null,
+    @SerializedName("language") var language: String? = null,
+    @SerializedName("device_id") var deviceId: String? = null,
+    @SerializedName("device_type") var deviceType: String? = null
 )

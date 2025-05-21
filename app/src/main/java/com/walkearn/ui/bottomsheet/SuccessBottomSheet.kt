@@ -3,9 +3,12 @@ package com.walkearn.ui.bottomsheet
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.fragment.app.viewModels
 import com.walkearn.R
+import com.walkearn.data.URLFactory
 import com.walkearn.databinding.SuccessDialogBinding
 import com.walkearn.ui.activity.HomeActivity
+import com.walkearn.ui.auth.viewmodel.LoginViewModel
 import com.walkearn.ui.base.BaseDialogFragment
 import com.walkearn.ui.home.WithdrawCoinFragment
 import com.walkearn.utils.extension.hide
@@ -16,12 +19,18 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class SuccessBottomSheet : BaseDialogFragment<SuccessDialogBinding>() {
 
-    var bundle = Bundle()
+    private val loginViewModel: LoginViewModel by viewModels()
 
+    var bundle = Bundle()
     override fun createViewBinding(
         inflater: LayoutInflater, container: ViewGroup?, attachToRoot: Boolean
     ): SuccessDialogBinding {
         return SuccessDialogBinding.inflate(layoutInflater)
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        observeLiveData()
     }
 
     override fun bindData() {
@@ -98,8 +107,12 @@ class SuccessBottomSheet : BaseDialogFragment<SuccessDialogBinding>() {
                     navigator.loadActivity(HomeActivity::class.java).byFinishingAll().start()
                 }
 
-                else -> {
-                    logout()
+                bundle.getBoolean("isForLogout") -> {
+                    callLogoutAPI()
+                }
+
+                bundle.getBoolean("isForDeleteAccount") -> {
+                    callDeleteAccountAPI()
                 }
             }
         }
@@ -107,5 +120,49 @@ class SuccessBottomSheet : BaseDialogFragment<SuccessDialogBinding>() {
         buttonCancel.setOnClickListener {
             dismiss()
         }
+    }
+
+    private fun callLogoutAPI() {
+        showLoader()
+        loginViewModel.logout()
+    }
+
+    private fun callDeleteAccountAPI() {
+        showLoader()
+        loginViewModel.deleteAccount()
+    }
+
+    private fun observeLiveData() {
+        loginViewModel.logoutLiveData.observe(this, onChange = { responseBody ->
+            when (responseBody.responseCode) {
+                URLFactory.StatusCode.CODE_SUCCESS -> {
+                    responseBody.data?.let {
+                        hideLoader()
+                        logout()
+                    }
+                }
+
+                else -> {
+                    hideLoader()
+                    showMessage(responseBody.message)
+                }
+            }
+        })
+
+        loginViewModel.deleteAccountLiveData.observe(this, onChange = { responseBody ->
+            when (responseBody.responseCode) {
+                URLFactory.StatusCode.CODE_SUCCESS -> {
+                    responseBody.data?.let {
+                        hideLoader()
+                        logout()
+                    }
+                }
+
+                else -> {
+                    hideLoader()
+                    showMessage(responseBody.message)
+                }
+            }
+        })
     }
 }

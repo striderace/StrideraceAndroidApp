@@ -10,6 +10,8 @@ import androidx.appcompat.widget.AppCompatImageView
 import androidx.core.content.res.ResourcesCompat
 import androidx.fragment.app.viewModels
 import com.walkearn.R
+import com.walkearn.data.URLFactory
+import com.walkearn.data.pojo.request.LoginRequest
 import com.walkearn.databinding.AuthFragmentLoginBinding
 import com.walkearn.exception.ApplicationException
 import com.walkearn.ui.activity.HomeActivity
@@ -30,6 +32,11 @@ class LoginFragment : BaseFragment<AuthFragmentLoginBinding>() {
         attachToRoot: Boolean,
     ): AuthFragmentLoginBinding {
         return AuthFragmentLoginBinding.inflate(inflater, container, attachToRoot)
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        observeLiveData()
     }
 
     override fun bindData() {
@@ -75,8 +82,7 @@ class LoginFragment : BaseFragment<AuthFragmentLoginBinding>() {
             validator.submit(editTextPassword).checkEmpty()
                 .errorMessage(getString(R.string.validation_please_enter_password)).check()
 
-            session.isLoggedIn = true
-            navigator.loadActivity(HomeActivity::class.java).byFinishingAll().start()
+            callLoginAPI()
 
         } catch (exception: ApplicationException) {
             showErrorMessage(exception.message)
@@ -107,5 +113,38 @@ class LoginFragment : BaseFragment<AuthFragmentLoginBinding>() {
 
     override fun setUpToolbar() = with(toolbar) {
         showToolbar(false).build()
+    }
+
+    private fun callLoginAPI() = with(binding) {
+        showLoader()
+        loginViewModel.login(
+            LoginRequest(
+                deviceId = "0",
+                deviceType = "A",
+                email = editTextEmail.trimmedText,
+                password = editTextPassword.trimmedText
+            )
+        )
+    }
+
+    private fun observeLiveData() {
+        loginViewModel.loginLiveData.observe(this, onChange = { responseBody ->
+            when (responseBody.responseCode) {
+                URLFactory.StatusCode.CODE_SUCCESS -> {
+                    responseBody.data?.let {
+                        hideLoader()
+                        session.user = it
+                        session.userSession = it.token.toString()
+                        session.isLoggedIn = true
+                        navigator.loadActivity(HomeActivity::class.java).byFinishingAll().start()
+                    }
+                }
+
+                else -> {
+                    hideLoader()
+                    showErrorMessage(responseBody.message)
+                }
+            }
+        })
     }
 }

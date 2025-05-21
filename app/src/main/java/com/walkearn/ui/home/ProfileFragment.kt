@@ -1,8 +1,10 @@
 package com.walkearn.ui.home
 
+import android.app.Activity
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.activity.result.contract.ActivityResultContracts
 import com.walkearn.R
 import com.walkearn.data.response.ProfileGeneralData
 import com.walkearn.databinding.ProfileFragmentBinding
@@ -28,6 +30,24 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
     private val profileLogoutAndDeleteAdapter by lazy {
         ProfileSettingsAdapter()
     }
+
+    private val contactSuccessResult =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                result.data?.extras?.getString("contactSuccess")?.let {
+                    showMessage(it)
+                }
+            }
+        }
+
+    private val changePasswordSuccessResult =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                result.data?.extras?.getString("changePasswordSuccess")?.let {
+                    showMessage(it)
+                }
+            }
+        }
 
     override fun createViewBinding(
         inflater: LayoutInflater, container: ViewGroup?, attachToRoot: Boolean
@@ -134,13 +154,13 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
                 "Change Password" -> {
                     navigator.loadActivity(
                         IsolatedActivity::class.java, ChangePasswordFragment::class.java
-                    ).start()
+                    ).forResult(changePasswordSuccessResult).start()
                 }
 
                 "Contact Us" -> {
                     navigator.loadActivity(
                         IsolatedActivity::class.java, ContactUsFragment::class.java
-                    ).start()
+                    ).forResult(contactSuccessResult).start()
                 }
 
                 "Terms & Conditions" -> {

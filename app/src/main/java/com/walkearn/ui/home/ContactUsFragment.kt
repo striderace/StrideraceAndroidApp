@@ -1,23 +1,38 @@
 package com.walkearn.ui.home
 
 import android.annotation.SuppressLint
+import android.app.Activity
+import android.content.Intent
+import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.viewModels
 import com.walkearn.R
+import com.walkearn.data.URLFactory
+import com.walkearn.data.pojo.request.SignUpRequest
 import com.walkearn.databinding.ContactUsFragmentBinding
 import com.walkearn.exception.ApplicationException
+import com.walkearn.ui.auth.viewmodel.LoginViewModel
 import com.walkearn.ui.base.BaseFragment
+import com.walkearn.utils.extension.trimmedText
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class ContactUsFragment : BaseFragment<ContactUsFragmentBinding>() {
 
+    private val loginViewModel: LoginViewModel by viewModels()
+
     override fun createViewBinding(
         inflater: LayoutInflater, container: ViewGroup?, attachToRoot: Boolean
     ): ContactUsFragmentBinding {
         return ContactUsFragmentBinding.inflate(layoutInflater)
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        observeLiveData()
     }
 
     override fun bindData() {
@@ -70,12 +85,45 @@ class ContactUsFragment : BaseFragment<ContactUsFragmentBinding>() {
                 .errorMessage(getString(R.string.validation_please_enter_message)).checkMinDigits(3)
                 .errorMessage(getString(R.string.validation_please_enter_valid_message)).check()
 
-
-            navigator.goBack()
-
+            callContactUsAPI()
 
         } catch (exception: ApplicationException) {
             showErrorMessage(exception.message)
         }
+    }
+
+    private fun callContactUsAPI() = with(binding) {
+        showLoader()
+        loginViewModel.contactUs(
+            SignUpRequest(
+                subject = editTextSubject.trimmedText,
+                email = editTextEmail.trimmedText,
+                description = editTextMessage.trimmedText,
+                fullName = editTextFullName.trimmedText
+            )
+        )
+    }
+
+    private fun observeLiveData() {
+        loginViewModel.contactUsLiveData.observe(this, onChange = { responseBody ->
+            when (responseBody.responseCode) {
+                URLFactory.StatusCode.CODE_SUCCESS -> {
+                    responseBody.data?.let {
+                        hideLoader()
+                        activity?.apply {
+                            val intent = Intent()
+                            intent.putExtra("contactSuccess", "Contact Success")
+                            setResult(Activity.RESULT_OK, intent)
+                            finish()
+                        }
+                    }
+                }
+
+                else -> {
+                    hideLoader()
+                    showErrorMessage(responseBody.message)
+                }
+            }
+        })
     }
 }

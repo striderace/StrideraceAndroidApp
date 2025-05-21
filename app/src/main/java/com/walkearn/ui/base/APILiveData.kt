@@ -54,6 +54,16 @@ class APILiveData<T> : MutableLiveData<DataWrapper<T>>() {
             }
         })
     }
+
+    fun observe(owner: BaseDialogFragment<*>, onChange: (ResponseBody<T>) -> Unit, onError: (Throwable) -> Boolean = { true }) {
+        super.observe(owner, Observer<DataWrapper<T>> {
+            if (it.throwable != null) {
+                if (onError(it.throwable)) owner.onError(it.throwable)
+            } else if (it.responseBody != null) {
+                onChange(it.responseBody)
+            }
+        })
+    }
 }
 
 /*

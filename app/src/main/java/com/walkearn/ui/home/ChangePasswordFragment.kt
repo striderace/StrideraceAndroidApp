@@ -1,14 +1,21 @@
 package com.walkearn.ui.home
 
+import android.app.Activity
+import android.content.Intent
+import android.os.Bundle
 import android.text.method.HideReturnsTransformationMethod
 import android.text.method.PasswordTransformationMethod
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.widget.AppCompatImageView
+import androidx.fragment.app.viewModels
 import com.walkearn.R
+import com.walkearn.data.URLFactory
+import com.walkearn.data.pojo.request.SignUpRequest
 import com.walkearn.databinding.ChangePasswordFragmentBinding
 import com.walkearn.exception.ApplicationException
+import com.walkearn.ui.auth.viewmodel.LoginViewModel
 import com.walkearn.ui.base.BaseFragment
 import com.walkearn.utils.extension.trimmedText
 import dagger.hilt.android.AndroidEntryPoint
@@ -16,10 +23,17 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class ChangePasswordFragment : BaseFragment<ChangePasswordFragmentBinding>() {
 
+    private val loginViewModel: LoginViewModel by viewModels()
+
     override fun createViewBinding(
         inflater: LayoutInflater, container: ViewGroup?, attachToRoot: Boolean
     ): ChangePasswordFragmentBinding {
         return ChangePasswordFragmentBinding.inflate(layoutInflater)
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        observeLiveData()
     }
 
     override fun bindData() {
@@ -57,8 +71,7 @@ class ChangePasswordFragment : BaseFragment<ChangePasswordFragmentBinding>() {
                 .matchString(editTextPassword.trimmedText)
                 .errorMessage(getString(R.string.validation_password_mismatch)).check()
 
-            navigator.goBack()
-
+            callChangePasswordAPI()
 
         } catch (exception: ApplicationException) {
             showErrorMessage(exception.message)
@@ -144,5 +157,38 @@ class ChangePasswordFragment : BaseFragment<ChangePasswordFragmentBinding>() {
                 )
             }
         }
+    }
+
+    private fun callChangePasswordAPI() = with(binding) {
+        showLoader()
+        loginViewModel.changePassword(
+            SignUpRequest(
+                oldPassword = editTextCurrentPassword.trimmedText,
+                newPassword = editTextConfirmPassword.trimmedText
+            )
+        )
+    }
+
+    private fun observeLiveData() {
+        loginViewModel.changePasswordLiveData.observe(this, onChange = { responseBody ->
+            when (responseBody.responseCode) {
+                URLFactory.StatusCode.CODE_SUCCESS -> {
+                    responseBody.data?.let {
+                        hideLoader()
+                        activity?.apply {
+                            val intent = Intent()
+                            intent.putExtra("changePasswordSuccess", "Change Password Success")
+                            setResult(Activity.RESULT_OK, intent)
+                            finish()
+                        }
+                    }
+                }
+
+                else -> {
+                    hideLoader()
+                    showErrorMessage(responseBody.message)
+                }
+            }
+        })
     }
 }

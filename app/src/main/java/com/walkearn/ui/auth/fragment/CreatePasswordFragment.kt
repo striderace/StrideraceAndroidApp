@@ -7,9 +7,13 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.widget.AppCompatImageView
+import androidx.fragment.app.viewModels
 import com.walkearn.R
+import com.walkearn.data.URLFactory
+import com.walkearn.data.pojo.request.SignUpRequest
 import com.walkearn.databinding.AuthCreatePasswordFragmentBinding
 import com.walkearn.exception.ApplicationException
+import com.walkearn.ui.auth.viewmodel.LoginViewModel
 import com.walkearn.ui.base.BaseFragment
 import com.walkearn.ui.bottomsheet.SuccessBottomSheet
 import com.walkearn.utils.extension.trimmedText
@@ -18,12 +22,19 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class CreatePasswordFragment : BaseFragment<AuthCreatePasswordFragmentBinding>() {
 
+    private val loginViewModel: LoginViewModel by viewModels()
+
     override fun createViewBinding(
         inflater: LayoutInflater,
         container: ViewGroup?,
         attachToRoot: Boolean,
     ): AuthCreatePasswordFragmentBinding {
         return AuthCreatePasswordFragmentBinding.inflate(inflater, container, attachToRoot)
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        observeLiveData()
     }
 
     override fun bindData() {
@@ -58,11 +69,7 @@ class CreatePasswordFragment : BaseFragment<AuthCreatePasswordFragmentBinding>()
                 .matchString(editTextPassword.trimmedText)
                 .errorMessage(getString(R.string.validation_password_mismatch)).check()
 
-            val successBottomSheet = SuccessBottomSheet()
-            val bundle = Bundle()
-            bundle.putBoolean("isSignUp", false)
-            successBottomSheet.arguments = bundle
-            successBottomSheet.show(childFragmentManager, successBottomSheet.tag)
+            callResetPasswordAPI()
 
         } catch (exception: ApplicationException) {
             showErrorMessage(exception.message)
@@ -116,5 +123,34 @@ class CreatePasswordFragment : BaseFragment<AuthCreatePasswordFragmentBinding>()
 
     override fun setUpToolbar() = with(toolbar) {
         showToolbar(false).build()
+    }
+
+    private fun callResetPasswordAPI() = with(binding) {
+        showLoader()
+        loginViewModel.resetPassword(
+            SignUpRequest(
+                newPassword = editTextConfirmPassword.trimmedText
+            )
+        )
+    }
+
+    private fun observeLiveData() {
+        loginViewModel.resetPasswordLiveData.observe(this, onChange = { responseBody ->
+            when (responseBody.responseCode) {
+                URLFactory.StatusCode.CODE_SUCCESS -> {
+                    hideLoader()
+                    val successBottomSheet = SuccessBottomSheet()
+                    val bundle = Bundle()
+                    bundle.putBoolean("isSignUp", false)
+                    successBottomSheet.arguments = bundle
+                    successBottomSheet.show(childFragmentManager, successBottomSheet.tag)
+                }
+
+                else -> {
+                    hideLoader()
+                    showErrorMessage(responseBody.message)
+                }
+            }
+        })
     }
 }
