@@ -1,5 +1,6 @@
 package com.walkearn.ui.auth.fragment
 
+import android.os.Bundle
 import android.text.method.HideReturnsTransformationMethod
 import android.text.method.PasswordTransformationMethod
 import android.view.LayoutInflater
@@ -7,10 +8,12 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.widget.AppCompatImageView
 import androidx.core.content.res.ResourcesCompat
+import androidx.fragment.app.viewModels
 import com.walkearn.R
 import com.walkearn.databinding.AuthFragmentLoginBinding
 import com.walkearn.exception.ApplicationException
 import com.walkearn.ui.activity.HomeActivity
+import com.walkearn.ui.auth.viewmodel.LoginViewModel
 import com.walkearn.ui.base.BaseFragment
 import com.walkearn.utils.extension.trimmedText
 import com.walkearn.utils.textdecorator.TextDecorator
@@ -18,6 +21,8 @@ import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class LoginFragment : BaseFragment<AuthFragmentLoginBinding>() {
+
+    private val loginViewModel: LoginViewModel by viewModels()
 
     override fun createViewBinding(
         inflater: LayoutInflater,

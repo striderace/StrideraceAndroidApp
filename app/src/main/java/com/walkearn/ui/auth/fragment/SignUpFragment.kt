@@ -13,12 +13,16 @@ import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.widget.AppCompatImageView
 import androidx.core.content.res.ResourcesCompat
+import androidx.fragment.app.viewModels
 import com.google.gson.Gson
 import com.walkearn.R
+import com.walkearn.data.URLFactory
 import com.walkearn.data.pojo.CountryCode
+import com.walkearn.data.pojo.request.SignUpRequest
 import com.walkearn.databinding.AuthFragmentSignupBinding
 import com.walkearn.exception.ApplicationException
 import com.walkearn.ui.activity.IsolatedActivity
+import com.walkearn.ui.auth.viewmodel.LoginViewModel
 import com.walkearn.ui.base.BaseFragment
 import com.walkearn.ui.home.WebViewFragment
 import com.walkearn.ui.manager.ActivityStarter
@@ -32,6 +36,7 @@ import java.util.Locale
 @AndroidEntryPoint
 class SignUpFragment : BaseFragment<AuthFragmentSignupBinding>() {
 
+    private val loginViewModel: LoginViewModel by viewModels()
     private var countryCode = "+91"
     private var countrySortName = "IN"
     private var gson: Gson? = null
@@ -59,6 +64,7 @@ class SignUpFragment : BaseFragment<AuthFragmentSignupBinding>() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         gson = Gson()
+        observeLiveData()
     }
 
     override fun bindData() {
@@ -169,8 +175,9 @@ class SignUpFragment : BaseFragment<AuthFragmentSignupBinding>() {
                 throw ApplicationException(getString(R.string.validation_please_agree_to_terms_of_service_and_privacy_policy))
             }
 
-            navigator.load(OTPVerificationFragment::class.java)
-                .setBundle(OTPVerificationFragment.createBundle(isFromSignUp = true)).replace(true)
+            callSignUpAPI()
+            /*navigator.load(OTPVerificationFragment::class.java)
+                .setBundle(OTPVerificationFragment.createBundle(isFromSignUp = true)).replace(true)*/
 
         } catch (exception: ApplicationException) {
             showErrorMessage(exception.message)
@@ -265,5 +272,83 @@ class SignUpFragment : BaseFragment<AuthFragmentSignupBinding>() {
 
     override fun setUpToolbar() = with(toolbar) {
         showToolbar(false).build()
+    }
+
+    private fun callSignUpAPI() = with(binding) {
+        showLoader()
+        loginViewModel.signUp(
+            SignUpRequest(
+                fullName = editTextFullName.trimmedText,
+                email = editTextEmail.trimmedText,
+                countryCode = editTextCountryCode.trimmedText,
+                phone = editTextMobile.trimmedText,
+                password = editTextConfirmPassword.trimmedText
+            )
+        )
+    }
+
+    private fun callCheckDuplicationAPI() = with(binding) {
+        loginViewModel.checkDuplication(
+            SignUpRequest(
+                email = editTextEmail.trimmedText,
+                countryCode = editTextCountryCode.trimmedText,
+                phone = editTextMobile.trimmedText
+            )
+        )
+    }
+
+    private fun callSendOTPAPI() = with(binding) {
+        loginViewModel.sendOtp(
+            SignUpRequest(
+                countryCode = editTextCountryCode.trimmedText, phone = editTextMobile.trimmedText
+            )
+        )
+    }
+
+    private fun observeLiveData() {
+        loginViewModel.signUpLiveData.observe(this, onChange = { responseBody ->
+            when (responseBody.responseCode) {
+                URLFactory.StatusCode.CODE_SUCCESS -> {
+                    responseBody.data?.let {
+                        callCheckDuplicationAPI()
+                    }
+                }
+
+                else -> {
+                    hideLoader()
+                    showErrorMessage(responseBody.message)
+                }
+            }
+        })
+
+        loginViewModel.checkDuplicationLiveData.observe(this, onChange = { responseBody ->
+            when (responseBody.responseCode) {
+                URLFactory.StatusCode.CODE_SUCCESS -> {
+                    responseBody.data?.let {
+                        callSendOTPAPI()
+                    }
+                }
+
+                else -> {
+                    hideLoader()
+                    showErrorMessage(responseBody.message)
+                }
+            }
+        })
+
+        loginViewModel.sendOtpLiveData.observe(this, onChange = { responseBody ->
+            when (responseBody.responseCode) {
+                URLFactory.StatusCode.CODE_SUCCESS -> {
+                    responseBody.data?.let {
+                        hideLoader()
+                    }
+                }
+
+                else -> {
+                    hideLoader()
+                    showErrorMessage(responseBody.message)
+                }
+            }
+        })
     }
 }

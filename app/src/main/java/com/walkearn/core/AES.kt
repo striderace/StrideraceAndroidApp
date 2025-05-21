@@ -1,7 +1,6 @@
 package com.walkearn.core
 
 import android.util.Base64
-import com.walkearn.di.DiConstants
 import okio.ByteString
 import java.io.UnsupportedEncodingException
 import java.security.InvalidAlgorithmParameterException
@@ -19,26 +18,29 @@ import javax.inject.Named
 import javax.inject.Singleton
 
 @Singleton
-class AES @Inject constructor(@Named(DiConstants.AES_KEY) encKey: String) {
+class AES @Inject constructor(@Named("aes-key") encKey: String) {
 
     private val keyHash: ByteArray
     private val key: ByteArray = ByteArray(32)
     private val iv: ByteArray = ByteArray(16)
 
     init {
+
         // Generate Key Hash using generateSHA256 Algorithm
         keyHash = generateSHA256(encKey, 32)
         // copy first 32 bits of hash key to key
         System.arraycopy(keyHash, 0, key, 0, 32)
         // copy first 16 bits of plain key to iv
         System.arraycopy(encKey.toByteArray(charset("UTF-8")), 0, iv, 0, 16)
+
+
     }
 
     fun encrypt(plainText: String?): String? {
         try {
             if (plainText != null) {
                 val plainTextBytes = plainText.toByteArray(charset("UTF-8"))
-                return String(encrypt(plainTextBytes)!!)
+                return encrypt(plainTextBytes)?.let { String(it) }
             }
 
         } catch (e: UnsupportedEncodingException) {
@@ -56,7 +58,7 @@ class AES @Inject constructor(@Named(DiConstants.AES_KEY) encKey: String) {
             val ivSpec = IvParameterSpec(iv)
             val cipher = Cipher.getInstance("AES/CBC/PKCS5Padding")
             cipher.init(Cipher.ENCRYPT_MODE, keySpec, ivSpec)
-            val enc = cipher!!.doFinal(plainTextBytes)
+            val enc = cipher.doFinal(plainTextBytes)
             return ByteString.of(*enc).base64().toByteArray()
 
         } catch (e: NoSuchAlgorithmException) {
@@ -80,7 +82,7 @@ class AES @Inject constructor(@Named(DiConstants.AES_KEY) encKey: String) {
     fun decrypt(cypherText: String): String? {
 
         try {
-            return String(decrypt(cypherText.toByteArray(charset("UTF-8")))!!)
+            return decrypt(cypherText.toByteArray(charset("UTF-8")))?.let { String(it) }
         } catch (e: UnsupportedEncodingException) {
             e.printStackTrace()
         }
@@ -99,7 +101,7 @@ class AES @Inject constructor(@Named(DiConstants.AES_KEY) encKey: String) {
                 cipher.init(Cipher.DECRYPT_MODE, keySpec, ivSpec)
                 val bytes = Base64.decode(cypherText, Base64.DEFAULT)
                 if (bytes != null) {
-                    return cipher!!.doFinal(bytes)
+                    return cipher?.doFinal(bytes)
                 }
             }
 

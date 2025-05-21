@@ -5,11 +5,16 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.View
+import androidx.activity.viewModels
+import com.walkearn.data.URLFactory
 import com.walkearn.databinding.SplashActivityBinding
+import com.walkearn.ui.auth.viewmodel.LoginViewModel
 import com.walkearn.ui.base.BaseActivity
 
 @SuppressLint("CustomSplashScreen")
 class SplashActivity : BaseActivity() {
+
+    private val loginViewModel: LoginViewModel by viewModels()
 
     private lateinit var splashActivityBinding: SplashActivityBinding
 
@@ -24,12 +29,33 @@ class SplashActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Handler(Looper.getMainLooper()).postDelayed({
-            if (appSession.isLoggedIn == true) {
-                loadActivity(HomeActivity::class.java).byFinishingAll().start()
-            } else {
-                loadActivity(AuthActivity::class.java).byFinishingAll().start()
+        observeLiveData()
+        callGetKeysAPI()
+    }
+
+    private fun callGetKeysAPI() {
+        loginViewModel.getKeysList()
+    }
+
+    private fun observeLiveData() {
+        loginViewModel.getKeysListLiveData.observe(this, onChange = { responseBody ->
+            when (responseBody.responseCode) {
+                URLFactory.StatusCode.CODE_SUCCESS -> {
+                    responseBody.data?.let {
+                        Handler(Looper.getMainLooper()).postDelayed({
+                            if (appSession.isLoggedIn == true) {
+                                loadActivity(HomeActivity::class.java).byFinishingAll().start()
+                            } else {
+                                loadActivity(AuthActivity::class.java).byFinishingAll().start()
+                            }
+                        }, 2000)
+                    }
+                }
+
+                else -> {
+                    showErrorMessage(responseBody.message)
+                }
             }
-        }, 3000)
+        })
     }
 }

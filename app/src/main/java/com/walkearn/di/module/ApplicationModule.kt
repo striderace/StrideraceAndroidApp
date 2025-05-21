@@ -55,8 +55,8 @@ object ApplicationModule {
     @Singleton
     @Named(DiConstants.API_KEY)
     internal fun provideApiKey(): String {
-        return "ApiKey"
-    }
+        return "walknearn"
+    } // doc batay to
 
     @Provides
     @Singleton
@@ -66,6 +66,6 @@ object ApplicationModule {
     @Singleton
     @Named(DiConstants.AES_KEY)
     internal fun provideAESKey(): String {
-        return "xDzIhXLeo9sdwe1qukb9BSSmMpqwsd2h"
+        return "xDzIhXleo7sunelaukb9BrtyMpqwsd2h"
     }
 }

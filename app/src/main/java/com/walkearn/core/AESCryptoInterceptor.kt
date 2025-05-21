@@ -9,8 +9,7 @@ import okio.Buffer
 import java.io.IOException
 import javax.inject.Inject
 
-class AESCryptoInterceptor @Inject
-constructor(private val aes: AES) : Interceptor {
+class AESCryptoInterceptor @Inject constructor(private val aes: AES) : Interceptor {
 
     @Throws(IOException::class)
     override fun intercept(chain: Interceptor.Chain): Response {
@@ -48,25 +47,12 @@ constructor(private val aes: AES) : Interceptor {
                 )
 
             if (bodyPlainText != null) {
-                if (isMultipart) {
-                    requestBuilder
-                        .post(bodyPlainText.toRequestBody("text/plain".toMediaType()))
-                } else {
-                    requestBuilder
-                        .post(bodyPlainText.toRequestBody(requestBody.contentType()))
-                }
-            }
-
-            //deprecated RequestBody.create method removed
-            /*if (bodyPlainText != null) {
-                requestBuilder
-                    .post(
-                        RequestBody.create(
-                            "text/plain".toMediaType(),
-                            bodyPlainText
-                        )
+                requestBuilder.post(
+                    RequestBody.create(
+                        "text/plain".toMediaType(), bodyPlainText
                     )
-            }*/
+                )
+            }
         }
         //DebugLog.w("Encrypted API KEY = " + encryptedApiKey);
         var encryptedToken = ""
@@ -74,11 +60,8 @@ constructor(private val aes: AES) : Interceptor {
             encryptedToken = aes.encrypt(token) ?: ""
         }
         // Build the final request
-        newRequest = requestBuilder.url(httpUrl)
-            .header(Session.API_KEY, aes.encrypt(apiKey)!!)
-            .header(Session.USER_SESSION, encryptedToken)
-            .header(Session.LANGUAGE, language)
-            .build()
+        newRequest = requestBuilder.url(httpUrl).header(Session.API_KEY, aes.encrypt(apiKey)!!)
+            .header(Session.USER_SESSION, encryptedToken).header(Session.LANGUAGE, language).build()
 
 
         // execute the request
@@ -94,20 +77,13 @@ constructor(private val aes: AES) : Interceptor {
                     .toResponseBody("text/plain".toMediaTypeOrNull())
             ).build()
 
-        //deprecated ResponseBody.create method removed
-        /*ResponseBody.create(
-            "text/json".toMediaTypeOrNull(),
-            plainBody!!.trim { it <= ' ' })*/
-
     }
 
     private fun bodyToString(request: RequestBody?): ByteArray? {
         try {
             val buffer = Buffer()
-            if (request != null)
-                request.writeTo(buffer)
-            else
-                return null
+            if (request != null) request.writeTo(buffer)
+            else return null
             return buffer.readByteArray()
         } catch (e: IOException) {
             return null

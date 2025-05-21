@@ -1,12 +1,19 @@
 package com.walkearn.ui.base
 
+import android.animation.Animator
+import android.animation.AnimatorListenerAdapter
+import android.animation.ObjectAnimator
 import android.app.ProgressDialog
 import android.content.Context
+import android.graphics.Color
 import android.graphics.Rect
 import android.os.Bundle
+import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
 import android.view.inputmethod.InputMethodManager
+import android.widget.FrameLayout
+import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.ColorRes
 import androidx.annotation.DimenRes
@@ -17,8 +24,13 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatEditText
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
+import com.google.android.material.snackbar.Snackbar
 import com.walkearn.R
 import com.walkearn.core.Session
+import com.walkearn.exception.ApplicationException
+import com.walkearn.exception.AuthenticationException
+import com.walkearn.exception.ServerException
+import com.walkearn.ui.activity.AuthActivity
 import com.walkearn.ui.manager.ActivityBuilder
 import com.walkearn.ui.manager.ActivityStarter
 import com.walkearn.ui.manager.FragmentActionPerformer
@@ -30,6 +42,8 @@ import com.walkearn.utils.textdecorator.TextDecorator
 import com.walkearn.utils.toolbar.CustomToolbar
 import com.walkearn.utils.toolbar.MenuItem
 import dagger.hilt.android.AndroidEntryPoint
+import java.net.ConnectException
+import java.net.SocketTimeoutException
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -48,10 +62,14 @@ abstract class BaseActivity : AppCompatActivity(), HasToolbar, Navigator {
     internal var progressDialog: ProgressDialog? = null
     internal var alertDialog: AlertDialog? = null
 
+    private val view by lazy {
+        createViewBinding()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        setContentView(createViewBinding())
+        setContentView(view)
 
         /*if (toolbar != null)
             setSupportActionBar(toolbar)*/
@@ -320,6 +338,74 @@ abstract class BaseActivity : AppCompatActivity(), HasToolbar, Navigator {
         return activityStarter.make(aClass).setPage(pageTClass)
     }
 
+    fun onError(throwable: Throwable) {
+        try {
+            when (throwable) {
+                is ServerException -> showErrorSnackBar(throwable.message.toString())
+                is ConnectException -> showErrorSnackBar(getString(R.string.connection_exception))
+                is AuthenticationException -> {
+                    logout()
+                }
+
+                is ApplicationException -> {
+                    showErrorSnackBar(throwable.toString())
+                }
+
+                is SocketTimeoutException -> showErrorSnackBar(getString(R.string.socket_time_out_exception))
+                else -> showErrorSnackBar(getString(R.string.other_exception) + throwable.message)
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    fun logout() {
+        appSession.isInitial = false
+        appSession.user = null
+        appSession.isLoggedIn = false
+        appSession.clearSession()
+        loadActivity(AuthActivity::class.java).byFinishingAll().start()
+    }
+
+    private fun showErrorSnackBar(message: String) {
+        if (view != null) {
+            val snackbar = Snackbar.make(view, message, Snackbar.LENGTH_INDEFINITE)
+            snackbar.duration = 2000
+            snackbar.setActionTextColor(Color.WHITE)
+            snackbar.setAction("OK") {
+                val snackView = snackbar.view
+                val slideOut = ObjectAnimator.ofFloat(
+                    snackView, "translationY", 0f, -snackView.height.toFloat()
+                )
+                slideOut.duration = 300
+                slideOut.start()
+                slideOut.addListener(object : AnimatorListenerAdapter() {
+                    override fun onAnimationEnd(animation: Animator) {
+                        snackbar.dismiss()
+                    }
+                })
+            }
+
+            val snackView = snackbar.view
+            val textView: TextView =
+                snackView.findViewById(R.id.snackbar_text)
+            textView.maxLines = 4
+
+            val params = snackView.layoutParams as FrameLayout.LayoutParams
+            params.gravity = Gravity.TOP
+            snackView.layoutParams = params
+            snackView.setBackgroundColor(resources.getColor(R.color.colorError))
+            snackView.post {
+                val slideIn = ObjectAnimator.ofFloat(
+                    snackView, "translationY", -snackView.height.toFloat(), 0f
+                )
+                slideIn.duration = 300
+                slideIn.start()
+            }
+
+            snackbar.show()
+        }
+    }
 
     override fun goBack() {
         onBackPressed()

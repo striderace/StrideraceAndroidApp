@@ -81,6 +81,15 @@ abstract class BaseFragment<T : ViewBinding> : Fragment() {
         }
     }
 
+    fun showLoader() {
+        if (activity is BaseActivity)
+            (activity as BaseActivity).toggleLoader(true)
+    }
+
+    fun hideLoader() {
+        if (activity is BaseActivity)
+            (activity as BaseActivity).toggleLoader(false)
+    }
 
     fun <T : BaseFragment<*>> getParentFragment(targetFragment: Class<T>): T? {
         if (parentFragment == null) return null
@@ -125,7 +134,7 @@ abstract class BaseFragment<T : ViewBinding> : Fragment() {
             snackbar.setAction("OK") { snackbar.dismiss() }
             val snackView = snackbar.view
             val textView: TextView =
-                snackView.findViewById(com.google.android.material.R.id.snackbar_text)
+                snackView.findViewById(R.id.snackbar_text)
             textView.maxLines = 4
 
             val params = snackView.layoutParams as FrameLayout.LayoutParams
@@ -159,7 +168,7 @@ abstract class BaseFragment<T : ViewBinding> : Fragment() {
 
             val snackView = snackbar.view
             val textView: TextView =
-                snackView.findViewById(com.google.android.material.R.id.snackbar_text)
+                snackView.findViewById(R.id.snackbar_text)
             textView.maxLines = 4
 
             val params = snackView.layoutParams as FrameLayout.LayoutParams
@@ -188,7 +197,7 @@ abstract class BaseFragment<T : ViewBinding> : Fragment() {
             snackbar.setAction("OK") { snackbar.dismiss() }
             val snackView = snackbar.view
             val textView: TextView =
-                snackView.findViewById(com.google.android.material.R.id.snackbar_text)
+                snackView.findViewById(R.id.snackbar_text)
             textView.maxLines = 4
 
             val params = snackView.layoutParams as FrameLayout.LayoutParams

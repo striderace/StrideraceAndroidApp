@@ -3,7 +3,6 @@ package com.walkearn.di.module
 import com.walkearn.core.AESCryptoInterceptor
 import com.walkearn.core.Session
 import com.walkearn.data.URLFactory
-import com.walkearn.di.DiConstants
 import com.walkearn.exception.AuthenticationException
 import com.walkearn.exception.ServerError
 import dagger.Module
@@ -26,30 +25,32 @@ object NetModule {
     @Singleton
     @Provides
     internal fun provideClient(
-        @Named(DiConstants.HEADER) headerInterceptor: Interceptor,
-        @Named(DiConstants.PRE_VALIDATION) networkInterceptor: Interceptor,
-        @Named(DiConstants.AES) aesInterceptor: Interceptor
+        @Named("header") headerInterceptor: Interceptor,
+        @Named("pre_validation") networkInterceptor: Interceptor,
+        @Named("aes") aesInterceptor: Interceptor
     ): OkHttpClient {
         val httpLoggingInterceptor = HttpLoggingInterceptor()
         httpLoggingInterceptor.level = HttpLoggingInterceptor.Level.BODY
         return OkHttpClient.Builder().addInterceptor(headerInterceptor)
             .addInterceptor(httpLoggingInterceptor).addInterceptor(aesInterceptor)
-            .addInterceptor(httpLoggingInterceptor).addNetworkInterceptor(networkInterceptor)
-            .connectTimeout(1, TimeUnit.MINUTES).writeTimeout(1, TimeUnit.MINUTES)
-            .readTimeout(1, TimeUnit.MINUTES).build()
+            .addNetworkInterceptor(networkInterceptor).connectTimeout(1, TimeUnit.MINUTES)
+            .writeTimeout(1, TimeUnit.MINUTES).readTimeout(1, TimeUnit.MINUTES).build()
     }
 
     @Provides
     @Singleton
     internal fun provideRetrofit(okHttpClient: OkHttpClient): Retrofit {
+
         return Retrofit.Builder().baseUrl(URLFactory.provideHttpUrl()).client(okHttpClient)
             .addConverterFactory(GsonConverterFactory.create()).build()
     }
 
+
     @Provides
     @Singleton
-    @Named(DiConstants.HEADER)
+    @Named("header")
     internal fun provideHeaderInterceptor(session: Session): Interceptor {
+
         return Interceptor { chain ->
             val build = chain.request().newBuilder().addHeader(Session.API_KEY, session.apiKey)
                 .addHeader(Session.USER_SESSION, session.userSession)
@@ -60,12 +61,14 @@ object NetModule {
 
     @Provides
     @Singleton
-    @Named(DiConstants.PRE_VALIDATION)
+    @Named("pre_validation")
     internal fun provideNetworkInterceptor(): Interceptor {
         return Interceptor { chain ->
             val response = chain.proceed(chain.request())
             val code = response.code
-            if (code >= 500) throw ServerError("Unknown server error", response.body!!.string())
+            if (code >= 500) throw ServerError(
+                "Unknown server error", response.body?.string().toString()
+            )
             else if (code == 401 || code == 403) throw AuthenticationException()
             response
         }
@@ -73,7 +76,7 @@ object NetModule {
 
     @Provides
     @Singleton
-    @Named(DiConstants.AES)
+    @Named("aes")
     internal fun provideAesCryptoInterceptor(aesCryptoInterceptor: AESCryptoInterceptor): Interceptor {
         return aesCryptoInterceptor
     }
