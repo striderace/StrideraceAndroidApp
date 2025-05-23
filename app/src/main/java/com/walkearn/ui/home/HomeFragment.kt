@@ -1680,13 +1680,13 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.Perm
     override fun bindData() {
         initialization()
         setUpData()
-        setTextDecoration()
         setClickListener()
 
         // Add a small delay to allow UI initialization before checking permissions
         handler.postDelayed({
             checkPermissions()
         }, 300)
+        setTextDecoration()
     }
 
     private fun initialization() {
