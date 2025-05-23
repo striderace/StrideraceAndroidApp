@@ -102,7 +102,7 @@ class SignUpFragment : BaseFragment<AuthFragmentSignupBinding>() {
                     IsolatedActivity::class.java, WebViewFragment::class.java
                 ).addBundle(
                     WebViewFragment.createBundle(
-                        title = "Terms of Services", url = "https://google.com"
+                        title = "Terms of Services", url = URLFactory.CMS.TERMS_CONDITION
                     )
                 ).start()
             } else {
@@ -110,7 +110,7 @@ class SignUpFragment : BaseFragment<AuthFragmentSignupBinding>() {
                     IsolatedActivity::class.java, WebViewFragment::class.java
                 ).addBundle(
                     WebViewFragment.createBundle(
-                        title = "Privacy Policy", url = "https://google.com"
+                        title = "Privacy Policy", url = URLFactory.CMS.PRIVACY_POLICY
                     )
                 ).start()
             }

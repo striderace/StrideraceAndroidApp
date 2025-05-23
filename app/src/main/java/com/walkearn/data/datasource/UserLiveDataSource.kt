@@ -58,4 +58,8 @@ class UserLiveDataSource @Inject constructor(private val authenticationService: 
     override suspend fun deleteAccount(): DataWrapper<Any> {
         return execute { authenticationService.deleteAccount() }
     }
+
+    override suspend fun editProfile(request: SignUpRequest): DataWrapper<User> {
+        return execute { authenticationService.editProfile(request) }
+    }
 }

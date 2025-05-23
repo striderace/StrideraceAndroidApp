@@ -44,4 +44,7 @@ interface AuthenticationService {
 
     @POST(URLFactory.Method.DELETE_ACCOUNT)
     suspend fun deleteAccount(): ResponseBody<Any>
+
+    @POST(URLFactory.Method.EDIT_PROFILE)
+    suspend fun editProfile(@Body request: SignUpRequest): ResponseBody<User>
 }

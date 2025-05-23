@@ -108,14 +108,12 @@ class ContactUsFragment : BaseFragment<ContactUsFragmentBinding>() {
         loginViewModel.contactUsLiveData.observe(this, onChange = { responseBody ->
             when (responseBody.responseCode) {
                 URLFactory.StatusCode.CODE_SUCCESS -> {
-                    responseBody.data?.let {
-                        hideLoader()
-                        activity?.apply {
-                            val intent = Intent()
-                            intent.putExtra("contactSuccess", "Contact Success")
-                            setResult(Activity.RESULT_OK, intent)
-                            finish()
-                        }
+                    hideLoader()
+                    activity?.apply {
+                        val intent = Intent()
+                        intent.putExtra("contactSuccess", responseBody.message)
+                        setResult(Activity.RESULT_OK, intent)
+                        finish()
                     }
                 }
 

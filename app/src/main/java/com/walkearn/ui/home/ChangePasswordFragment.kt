@@ -173,14 +173,12 @@ class ChangePasswordFragment : BaseFragment<ChangePasswordFragmentBinding>() {
         loginViewModel.changePasswordLiveData.observe(this, onChange = { responseBody ->
             when (responseBody.responseCode) {
                 URLFactory.StatusCode.CODE_SUCCESS -> {
-                    responseBody.data?.let {
-                        hideLoader()
-                        activity?.apply {
-                            val intent = Intent()
-                            intent.putExtra("changePasswordSuccess", "Change Password Success")
-                            setResult(Activity.RESULT_OK, intent)
-                            finish()
-                        }
+                    hideLoader()
+                    activity?.apply {
+                        val intent = Intent()
+                        intent.putExtra("changePasswordSuccess", responseBody.message)
+                        setResult(Activity.RESULT_OK, intent)
+                        finish()
                     }
                 }
 

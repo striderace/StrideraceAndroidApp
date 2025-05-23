@@ -20,5 +20,6 @@ interface UserRepository {
     suspend fun changePassword(request: SignUpRequest): DataWrapper<Any>
     suspend fun logout(): DataWrapper<Any>
     suspend fun deleteAccount(): DataWrapper<Any>
+    suspend fun editProfile(request: SignUpRequest): DataWrapper<User>
 
 }

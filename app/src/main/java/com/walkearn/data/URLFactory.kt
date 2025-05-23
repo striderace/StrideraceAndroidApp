@@ -26,6 +26,13 @@ object URLFactory {
         const val CODE_CONTACT_SUPPORT = 12
     }
 
+    object CMS {
+        const val TERMS_CONDITION = "http://3.108.53.131/walk_n_earn/home/terms_conditions"
+        const val FAQ = "http://3.108.53.131/walk_n_earn/home/help_faq"
+        const val ABOUT_US = "http://3.108.53.131/walk_n_earn/home/about_us"
+        const val PRIVACY_POLICY = "http://3.108.53.131/walk_n_earn/home/privacy_policy"
+    }
+
     object Method {
         const val USER = "user/"
         const val GENERAL = "general/"
@@ -40,6 +47,7 @@ object URLFactory {
         const val CHANGE_PASSWORD = "${USER}change_password"
         const val LOGOUT = "${USER}logout"
         const val DELETE_ACCOUNT = "${USER}delete_account"
+        const val EDIT_PROFILE = "${USER}edit_profile"
     }
 
 }

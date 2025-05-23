@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
 import com.walkearn.R
+import com.walkearn.data.URLFactory
 import com.walkearn.data.response.ProfileGeneralData
 import com.walkearn.databinding.ProfileFragmentBinding
 import com.walkearn.ui.activity.IsolatedActivity
@@ -14,6 +15,7 @@ import com.walkearn.ui.base.BaseFragment
 import com.walkearn.ui.bottomsheet.SuccessBottomSheet
 import com.walkearn.ui.home.adapter.ProfileGeneralAdapter
 import com.walkearn.ui.home.adapter.ProfileSettingsAdapter
+import com.walkearn.utils.extension.loadImageFromServerAny
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -44,6 +46,15 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             if (result.resultCode == Activity.RESULT_OK) {
                 result.data?.extras?.getString("changePasswordSuccess")?.let {
+                    showMessage(it)
+                }
+            }
+        }
+
+    private val editProfileSuccessResult =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                result.data?.extras?.getString("editProfileSuccess")?.let {
                     showMessage(it)
                 }
             }
@@ -119,7 +130,7 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
 
         textViewEditProfile.setOnClickListener {
             navigator.loadActivity(IsolatedActivity::class.java, EditProfileFragment::class.java)
-                .start()
+                .forResult(editProfileSuccessResult).start()
         }
 
         layoutBankDetails.setOnClickListener {
@@ -168,7 +179,7 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
                         IsolatedActivity::class.java, WebViewFragment::class.java
                     ).addBundle(
                         WebViewFragment.createBundle(
-                            title = "Terms & Conditions", url = "https://google.com"
+                            title = "Terms & Conditions", url = URLFactory.CMS.TERMS_CONDITION
                         )
                     ).start()
                 }
@@ -178,7 +189,7 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
                         IsolatedActivity::class.java, WebViewFragment::class.java
                     ).addBundle(
                         WebViewFragment.createBundle(
-                            title = "Privacy Policy", url = "https://google.com"
+                            title = "Privacy Policy", url = URLFactory.CMS.PRIVACY_POLICY
                         )
                     ).start()
                 }
@@ -188,7 +199,7 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
                         IsolatedActivity::class.java, WebViewFragment::class.java
                     ).addBundle(
                         WebViewFragment.createBundle(
-                            title = "FAQs", url = "https://google.com"
+                            title = "FAQs", url = URLFactory.CMS.FAQ
                         )
                     ).start()
                 }
@@ -198,7 +209,7 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
                         IsolatedActivity::class.java, WebViewFragment::class.java
                     ).addBundle(
                         WebViewFragment.createBundle(
-                            title = "About Us", url = "https://google.com"
+                            title = "About Us", url = URLFactory.CMS.ABOUT_US
                         )
                     ).start()
                 }
@@ -237,5 +248,11 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
         setOnBackButtonClickListener {
             navigator.goBack()
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        binding.textViewUserName.text = session.user?.fullname
+        binding.imageViewUserProfile.loadImageFromServerAny(session.user?.profileImage)
     }
 }

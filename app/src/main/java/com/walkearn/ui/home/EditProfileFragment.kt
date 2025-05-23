@@ -9,25 +9,32 @@ import android.telephony.TelephonyManager
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.fragment.app.viewModels
 import com.google.gson.Gson
 import com.nishith.photopicker.fileselector.MediaSelectHelper
 import com.nishith.photopicker.fileselector.MediaSelectHelper.Constant.CROP_SQUARE
 import com.nishith.photopicker.fileselector.MediaSelector
 import com.walkearn.R
+import com.walkearn.data.URLFactory
 import com.walkearn.data.pojo.CountryCode
+import com.walkearn.data.pojo.request.SignUpRequest
 import com.walkearn.databinding.EditProfileFragmentBinding
 import com.walkearn.exception.ApplicationException
 import com.walkearn.ui.activity.IsolatedActivity
+import com.walkearn.ui.auth.viewmodel.LoginViewModel
 import com.walkearn.ui.base.BaseFragment
 import com.walkearn.ui.manager.ActivityStarter
 import com.walkearn.utils.countrycode.fragment.CountryCodeFragment
 import com.walkearn.utils.extension.loadImageFromServerAny
+import com.walkearn.utils.extension.trimmedText
 import dagger.hilt.android.AndroidEntryPoint
 import java.nio.charset.Charset
 import java.util.Locale
 
 @AndroidEntryPoint
 class EditProfileFragment : BaseFragment<EditProfileFragmentBinding>() {
+
+    private val loginViewModel: LoginViewModel by viewModels()
 
     private var countryCode = "+91"
     private var countrySortName = "IN"
@@ -56,6 +63,7 @@ class EditProfileFragment : BaseFragment<EditProfileFragmentBinding>() {
         super.onCreate(savedInstanceState)
         gson = Gson()
         mediaSelectHelper = MediaSelectHelper(activity as IsolatedActivity)
+        observeLiveData()
     }
 
     override fun bindData() {
@@ -66,9 +74,11 @@ class EditProfileFragment : BaseFragment<EditProfileFragmentBinding>() {
     }
 
     private fun setUpData() = with(binding) {
-        editTextFullName.setText(String.format("%s", "John Doe"))
-        editTextEmail.setText(String.format("%s", "john@gmail.com"))
-        editTextMobile.setText(String.format("%s", "9632587410"))
+        imageViewUserProfile.loadImageFromServerAny(session.user?.profileImage)
+        editTextFullName.setText(session.user?.fullname)
+        editTextEmail.setText(session.user?.email)
+        editTextCountryCode.setText(session.user?.countryCode)
+        editTextMobile.setText(session.user?.phone)
     }
 
     private fun setUpCountryCode() = with(binding) {
@@ -116,7 +126,7 @@ class EditProfileFragment : BaseFragment<EditProfileFragmentBinding>() {
                 .errorMessage(getString(R.string.validation_please_enter_valid_mobile_number))
                 .check()
 
-            navigator.goBack()
+            callEditProfileAPI()
 
         } catch (exception: ApplicationException) {
             showErrorMessage(exception.message)
@@ -185,5 +195,43 @@ class EditProfileFragment : BaseFragment<EditProfileFragmentBinding>() {
                 }
             }
         }, childFragmentManager)
+    }
+
+    private fun callEditProfileAPI() = with(binding) {
+        showLoader()
+        loginViewModel.editProfile(
+            SignUpRequest(
+                fullName = editTextFullName.trimmedText,
+                shortCode = countrySortName,
+                countryCode = editTextCountryCode.trimmedText,
+                phone = editTextMobile.trimmedText,
+                email = editTextEmail.trimmedText
+            )
+        )
+    }
+
+    private fun observeLiveData() {
+        loginViewModel.editProfileLiveData.observe(this, onChange = { responseBody ->
+            when (responseBody.responseCode) {
+                URLFactory.StatusCode.CODE_SUCCESS -> {
+                    responseBody.data?.let {
+                        hideLoader()
+                        session.user = it
+                        session.userSession = it.token.toString()
+                        activity?.apply {
+                            val intent = Intent()
+                            intent.putExtra("editProfileSuccess", responseBody.message)
+                            setResult(Activity.RESULT_OK, intent)
+                            finish()
+                        }
+                    }
+                }
+
+                else -> {
+                    hideLoader()
+                    showErrorMessage(responseBody.message)
+                }
+            }
+        })
     }
 }

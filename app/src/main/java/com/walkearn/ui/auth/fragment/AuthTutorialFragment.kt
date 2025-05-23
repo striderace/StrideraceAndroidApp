@@ -2,13 +2,13 @@ package com.walkearn.ui.auth.fragment
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
 import com.walkearn.R
+import com.walkearn.data.URLFactory
 import com.walkearn.data.pojo.request.TutorialContent
 import com.walkearn.databinding.AuthTutorialFragmentBinding
 import com.walkearn.ui.activity.IsolatedActivity
@@ -78,7 +78,7 @@ class AuthTutorialFragment : BaseFragment<AuthTutorialFragmentBinding>() {
                     IsolatedActivity::class.java, WebViewFragment::class.java
                 ).addBundle(
                     WebViewFragment.createBundle(
-                        title = "Terms of Services", url = "https://google.com"
+                        title = "Terms of Services", url = URLFactory.CMS.TERMS_CONDITION
                     )
                 ).start()
             } else {
@@ -86,7 +86,7 @@ class AuthTutorialFragment : BaseFragment<AuthTutorialFragmentBinding>() {
                     IsolatedActivity::class.java, WebViewFragment::class.java
                 ).addBundle(
                     WebViewFragment.createBundle(
-                        title = "Privacy Policy", url = "https://google.com"
+                        title = "Privacy Policy", url = URLFactory.CMS.PRIVACY_POLICY
                     )
                 ).start()
             }

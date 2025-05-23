@@ -35,6 +35,7 @@ import com.walkearn.ui.auth.fragment.SubscriptionFragment
 import com.walkearn.ui.base.BaseFragment
 import com.walkearn.utils.extension.getFont
 import com.walkearn.utils.textdecorator.TextDecorator
+import dagger.hilt.android.AndroidEntryPoint
 import java.text.DecimalFormat
 import java.util.Calendar
 import java.util.Date
@@ -1640,6 +1641,8 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.Perm
         CommonUtils.openSettingForPermission(requireActivity())
     }
 }*/
+
+@AndroidEntryPoint
 class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.PermissionListener,
     OnSuccessListener<Any> {
 

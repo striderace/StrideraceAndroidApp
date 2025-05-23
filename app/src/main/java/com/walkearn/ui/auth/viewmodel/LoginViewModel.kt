@@ -104,4 +104,12 @@ class LoginViewModel @Inject constructor(private val userRepository: UserReposit
             deleteAccountLiveData.value = result
         }
     }
+
+    val editProfileLiveData = APILiveData<User>()
+    fun editProfile(request: SignUpRequest) {
+        viewModelScope.launch {
+            val result = userRepository.editProfile(request)
+            editProfileLiveData.value = result
+        }
+    }
 }
