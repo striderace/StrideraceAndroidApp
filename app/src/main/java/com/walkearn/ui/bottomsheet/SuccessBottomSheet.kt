@@ -7,7 +7,9 @@ import androidx.fragment.app.viewModels
 import com.walkearn.R
 import com.walkearn.data.URLFactory
 import com.walkearn.databinding.SuccessDialogBinding
+import com.walkearn.ui.activity.AuthActivity
 import com.walkearn.ui.activity.HomeActivity
+import com.walkearn.ui.auth.fragment.LoginFragment
 import com.walkearn.ui.auth.viewmodel.LoginViewModel
 import com.walkearn.ui.base.BaseDialogFragment
 import com.walkearn.ui.home.WithdrawCoinFragment
@@ -114,6 +116,11 @@ class SuccessBottomSheet : BaseDialogFragment<SuccessDialogBinding>() {
                 bundle.getBoolean("isForDeleteAccount") -> {
                     callDeleteAccountAPI()
                 }
+
+                else -> {
+                    navigator.loadActivity(AuthActivity::class.java, LoginFragment::class.java)
+                        .byFinishingAll().start()
+                }
             }
         }
 
@@ -136,10 +143,8 @@ class SuccessBottomSheet : BaseDialogFragment<SuccessDialogBinding>() {
         loginViewModel.logoutLiveData.observe(this, onChange = { responseBody ->
             when (responseBody.responseCode) {
                 URLFactory.StatusCode.CODE_SUCCESS -> {
-                    responseBody.data?.let {
-                        hideLoader()
-                        logout()
-                    }
+                    hideLoader()
+                    logout()
                 }
 
                 else -> {
@@ -152,10 +157,8 @@ class SuccessBottomSheet : BaseDialogFragment<SuccessDialogBinding>() {
         loginViewModel.deleteAccountLiveData.observe(this, onChange = { responseBody ->
             when (responseBody.responseCode) {
                 URLFactory.StatusCode.CODE_SUCCESS -> {
-                    responseBody.data?.let {
-                        hideLoader()
-                        logout()
-                    }
+                    hideLoader()
+                    logout()
                 }
 
                 else -> {

@@ -7,6 +7,7 @@ import com.walkearn.data.pojo.request.LoginRequest
 import com.walkearn.data.pojo.request.SignUpRequest
 import com.walkearn.data.pojo.response.ForgotPasswordResponse
 import com.walkearn.data.pojo.response.GetKeysResponse
+import com.walkearn.data.response.OTPSuccessResponse
 import retrofit2.http.Body
 import retrofit2.http.POST
 
@@ -24,8 +25,8 @@ interface AuthenticationService {
     @POST(URLFactory.Method.CHECK_DUPLICATION)
     suspend fun checkDuplication(@Body request: SignUpRequest): ResponseBody<Any>
 
-    @POST(URLFactory.Method.SEND_OTP)
-    suspend fun sendOtp(@Body request: SignUpRequest): ResponseBody<Any>
+    @POST(URLFactory.Method.SEND_EMAIL)
+    suspend fun sendEmail(@Body request: SignUpRequest): ResponseBody<OTPSuccessResponse>
 
     @POST(URLFactory.Method.FORGOT_PASSWORD)
     suspend fun forgotPassword(@Body request: SignUpRequest): ResponseBody<ForgotPasswordResponse>
@@ -47,4 +48,7 @@ interface AuthenticationService {
 
     @POST(URLFactory.Method.EDIT_PROFILE)
     suspend fun editProfile(@Body request: SignUpRequest): ResponseBody<User>
+
+    @POST(URLFactory.Method.GET_USER_DETAILS)
+    suspend fun getUserDetails(): ResponseBody<User>
 }

@@ -140,12 +140,12 @@
                             android:layout_height="wrap_content"
                             android:drawableEnd="@drawable/copy"
                             android:gravity="center_vertical"
-                            android:text="A B C 1 2 345"
                             android:textColor="@color/colorPrimary"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" />
+                            app:layout_constraintTop_toTopOf="parent"
+                            tools:text="A B C 1 2 345" />
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
                     <com.google.android.material.button.MaterialButton
@@ -179,8 +179,9 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/_7sdp"
-                android:layout_marginTop="@dimen/_34sdp"
+                android:layout_marginTop="@dimen/_20sdp"
                 android:includeFontPadding="false"
+                android:gravity="center"
                 android:text="@string/label_how_it_works"
                 app:layout_constraintEnd_toStartOf="@id/dividerTwo"
                 app:layout_constraintStart_toEndOf="@id/dividerOne"
@@ -200,13 +201,17 @@
                 android:id="@+id/recyclerView"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
                 android:layout_marginTop="@dimen/_12sdp"
-                tools:listitem="@layout/item_row_how_it_works"
+                android:layout_marginBottom="@dimen/_10sdp"
+                android:orientation="vertical"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/textViewHowitWorks" />
+                app:layout_constraintTop_toBottomOf="@id/textViewHowitWorks"
+                app:layout_constraintVertical_bias="0"
+                tools:itemCount="2"
+                tools:listitem="@layout/item_row_how_it_works" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 

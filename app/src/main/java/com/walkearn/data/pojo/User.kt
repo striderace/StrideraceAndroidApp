@@ -3,7 +3,7 @@ package com.walkearn.data.pojo
 import com.google.gson.annotations.SerializedName
 
 data class User(
-    @SerializedName("id") var id: Int? = null,
+    @SerializedName("id") var id: String? = null,
     @SerializedName("fullname") var fullname: String? = null,
     @SerializedName("country_code") var countryCode: String? = null,
     @SerializedName("phone") var phone: String? = null,
@@ -15,6 +15,7 @@ data class User(
     @SerializedName("login") var login: String? = null,
     @SerializedName("last_login") var lastLogin: String? = null,
     @SerializedName("referral_code") var referralCode: String? = null,
+    @SerializedName("referral_id") var referralId: String? = null,
     @SerializedName("status") var status: String? = null,
     @SerializedName("insertdate") var insertdate: String? = null,
     @SerializedName("updatetime") var updatetime: String? = null,

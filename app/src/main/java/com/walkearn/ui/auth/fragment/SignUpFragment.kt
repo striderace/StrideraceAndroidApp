@@ -40,6 +40,7 @@ class SignUpFragment : BaseFragment<AuthFragmentSignupBinding>() {
     private var countryCode = "+91"
     private var countrySortName = "IN"
     private var gson: Gson? = null
+    private var signUpRequest = SignUpRequest()
 
     private val getContent =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -175,9 +176,8 @@ class SignUpFragment : BaseFragment<AuthFragmentSignupBinding>() {
                 throw ApplicationException(getString(R.string.validation_please_agree_to_terms_of_service_and_privacy_policy))
             }
 
-            callSignUpAPI()
-            /*navigator.load(OTPVerificationFragment::class.java)
-                .setBundle(OTPVerificationFragment.createBundle(isFromSignUp = true)).replace(true)*/
+            addSignUpData()
+            callCheckDuplicationAPI()
 
         } catch (exception: ApplicationException) {
             showErrorMessage(exception.message)
@@ -274,22 +274,18 @@ class SignUpFragment : BaseFragment<AuthFragmentSignupBinding>() {
         showToolbar(false).build()
     }
 
-    private fun callSignUpAPI() = with(binding) {
-        showLoader()
-        loginViewModel.signUp(
-            SignUpRequest(
-                fullName = editTextFullName.trimmedText,
-                email = editTextEmail.trimmedText,
-                countryCode = editTextCountryCode.trimmedText,
-                phone = editTextMobile.trimmedText,
-                password = editTextConfirmPassword.trimmedText,
-                deviceType = "A",
-                deviceId = "0"
-            )
-        )
+    private fun addSignUpData() = with(binding) {
+        signUpRequest.fullName = editTextFullName.trimmedText
+        signUpRequest.email = editTextEmail.trimmedText
+        signUpRequest.countryCode = editTextCountryCode.trimmedText
+        signUpRequest.phone = editTextMobile.trimmedText
+        signUpRequest.password = editTextConfirmPassword.trimmedText
+        signUpRequest.deviceType = "A"
+        signUpRequest.deviceId = "0"
     }
 
     private fun callCheckDuplicationAPI() = with(binding) {
+        showLoader()
         loginViewModel.checkDuplication(
             SignUpRequest(
                 email = editTextEmail.trimmedText,
@@ -300,29 +296,14 @@ class SignUpFragment : BaseFragment<AuthFragmentSignupBinding>() {
     }
 
     private fun callSendOTPAPI() = with(binding) {
-        loginViewModel.sendOtp(
+        loginViewModel.sendEmail(
             SignUpRequest(
-                countryCode = editTextCountryCode.trimmedText, phone = editTextMobile.trimmedText
+                email = editTextEmail.trimmedText
             )
         )
     }
 
     private fun observeLiveData() {
-        loginViewModel.signUpLiveData.observe(this, onChange = { responseBody ->
-            when (responseBody.responseCode) {
-                URLFactory.StatusCode.CODE_SUCCESS -> {
-                    responseBody.data?.let {
-                        callCheckDuplicationAPI()
-                    }
-                }
-
-                else -> {
-                    hideLoader()
-                    showErrorMessage(responseBody.message)
-                }
-            }
-        })
-
         loginViewModel.checkDuplicationLiveData.observe(this, onChange = { responseBody ->
             when (responseBody.responseCode) {
                 URLFactory.StatusCode.CODE_SUCCESS -> {
@@ -338,11 +319,24 @@ class SignUpFragment : BaseFragment<AuthFragmentSignupBinding>() {
             }
         })
 
-        loginViewModel.sendOtpLiveData.observe(this, onChange = { responseBody ->
+        loginViewModel.sendEmailLiveData.observe(this, onChange = { responseBody ->
             when (responseBody.responseCode) {
                 URLFactory.StatusCode.CODE_SUCCESS -> {
                     responseBody.data?.let {
                         hideLoader()
+                    }
+                }
+
+                URLFactory.StatusCode.CODE_OTP_SEND -> {
+                    responseBody.data?.let {
+                        hideLoader()
+                        navigator.load(OTPVerificationFragment::class.java).setBundle(
+                            OTPVerificationFragment.createBundle(
+                                isFromSignUp = true,
+                                otp = it.otp.toString(),
+                                signUpRequest = signUpRequest
+                            )
+                        ).replace(true)
                     }
                 }
 

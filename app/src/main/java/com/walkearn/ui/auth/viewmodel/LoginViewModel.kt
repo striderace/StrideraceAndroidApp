@@ -7,6 +7,7 @@ import com.walkearn.data.pojo.request.SignUpRequest
 import com.walkearn.data.pojo.response.ForgotPasswordResponse
 import com.walkearn.data.pojo.response.GetKeysResponse
 import com.walkearn.data.repository.UserRepository
+import com.walkearn.data.response.OTPSuccessResponse
 import com.walkearn.ui.base.APILiveData
 import com.walkearn.ui.base.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -49,11 +50,11 @@ class LoginViewModel @Inject constructor(private val userRepository: UserReposit
         }
     }
 
-    val sendOtpLiveData = APILiveData<Any>()
-    fun sendOtp(request: SignUpRequest) {
+    val sendEmailLiveData = APILiveData<OTPSuccessResponse>()
+    fun sendEmail(request: SignUpRequest) {
         viewModelScope.launch {
-            val result = userRepository.sendOtp(request)
-            sendOtpLiveData.value = result
+            val result = userRepository.sendEmail(request)
+            sendEmailLiveData.value = result
         }
     }
 
@@ -110,6 +111,14 @@ class LoginViewModel @Inject constructor(private val userRepository: UserReposit
         viewModelScope.launch {
             val result = userRepository.editProfile(request)
             editProfileLiveData.value = result
+        }
+    }
+
+    val getUserDetailsLiveData = APILiveData<User>()
+    fun getUserDetails() {
+        viewModelScope.launch {
+            val result = userRepository.getUserDetails()
+            getUserDetailsLiveData.value = result
         }
     }
 }

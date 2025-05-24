@@ -11,7 +11,7 @@ open class BaseDataSource {
             val result = callAPI()
 
             when (result.responseCode) {
-                3, 4, 11 -> {
+                3, 11 -> {
                     DataWrapper(result, ServerException(result.message, result.responseCode))
                 }
 

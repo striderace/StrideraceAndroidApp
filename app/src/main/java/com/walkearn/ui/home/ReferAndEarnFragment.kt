@@ -25,6 +25,7 @@ class ReferAndEarnFragment : BaseFragment<ReferAndEarnFragmentBinding>() {
     }
 
     override fun bindData() {
+        binding.textViewReferralCode.text = session.user?.referralCode
         setAdapter()
         setClickListener()
     }

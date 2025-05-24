@@ -21,7 +21,7 @@ object URLFactory {
         const val CODE_SUCCESS = 1
         const val CODE_NO_DATA = 2
         const val CODE_MANAGE_AVAILABILITY = 3
-        const val RESTAURANT_NOT_ADDED = 4
+        const val CODE_OTP_SEND = 4
         const val CODE_VERIFY_OTP = 5
         const val CODE_CONTACT_SUPPORT = 12
     }
@@ -40,7 +40,7 @@ object URLFactory {
         const val LOGIN = "${USER}login"
         const val SIGN_UP = "${USER}signup"
         const val CHECK_DUPLICATION = "${USER}check_duplication"
-        const val SEND_OTP = "${GENERAL}send_otp"
+        const val SEND_EMAIL = "${GENERAL}send_email"
         const val FORGOT_PASSWORD = "${USER}forgot_password"
         const val RESET_PASSWORD = "${USER}reset_password"
         const val CONTACT_US = "${GENERAL}contact_us"
@@ -48,6 +48,7 @@ object URLFactory {
         const val LOGOUT = "${USER}logout"
         const val DELETE_ACCOUNT = "${USER}delete_account"
         const val EDIT_PROFILE = "${USER}edit_profile"
+        const val GET_USER_DETAILS = "${USER}get_user"
     }
 
 }

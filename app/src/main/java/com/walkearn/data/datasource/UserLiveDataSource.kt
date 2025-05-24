@@ -7,6 +7,7 @@ import com.walkearn.data.pojo.request.SignUpRequest
 import com.walkearn.data.pojo.response.ForgotPasswordResponse
 import com.walkearn.data.pojo.response.GetKeysResponse
 import com.walkearn.data.repository.UserRepository
+import com.walkearn.data.response.OTPSuccessResponse
 import com.walkearn.data.service.AuthenticationService
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -31,8 +32,8 @@ class UserLiveDataSource @Inject constructor(private val authenticationService: 
         return execute { authenticationService.checkDuplication(request) }
     }
 
-    override suspend fun sendOtp(request: SignUpRequest): DataWrapper<Any> {
-        return execute { authenticationService.sendOtp(request) }
+    override suspend fun sendEmail(request: SignUpRequest): DataWrapper<OTPSuccessResponse> {
+        return execute { authenticationService.sendEmail(request) }
     }
 
     override suspend fun forgotPassword(request: SignUpRequest): DataWrapper<ForgotPasswordResponse> {
@@ -61,5 +62,9 @@ class UserLiveDataSource @Inject constructor(private val authenticationService: 
 
     override suspend fun editProfile(request: SignUpRequest): DataWrapper<User> {
         return execute { authenticationService.editProfile(request) }
+    }
+
+    override suspend fun getUserDetails(): DataWrapper<User> {
+        return execute { authenticationService.getUserDetails() }
     }
 }

@@ -5,8 +5,8 @@ import PermissionManager
 import Permissions
 import android.animation.ValueAnimator
 import android.app.Activity.RESULT_OK
-import android.content.Context
 import android.content.Intent
+import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
@@ -14,6 +14,7 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.widget.Toast
+import androidx.fragment.app.viewModels
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
 import com.google.android.gms.fitness.Fitness
@@ -28,17 +29,18 @@ import com.google.android.gms.fitness.request.SensorRequest
 import com.google.android.gms.fitness.result.DataReadResponse
 import com.google.android.gms.tasks.OnSuccessListener
 import com.walkearn.R
+import com.walkearn.data.URLFactory
 import com.walkearn.data.pojo.FitnessDataResponseModel
 import com.walkearn.databinding.HomeFragmentBinding
 import com.walkearn.ui.activity.IsolatedActivity
 import com.walkearn.ui.auth.fragment.SubscriptionFragment
+import com.walkearn.ui.auth.viewmodel.LoginViewModel
 import com.walkearn.ui.base.BaseFragment
 import com.walkearn.utils.extension.getFont
+import com.walkearn.utils.extension.loadImageFromServerAny
 import com.walkearn.utils.textdecorator.TextDecorator
 import dagger.hilt.android.AndroidEntryPoint
-import java.text.DecimalFormat
 import java.util.Calendar
-import java.util.Date
 import java.util.concurrent.TimeUnit
 import javax.annotation.Nullable
 import kotlin.math.abs
@@ -138,8 +140,7 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>() , PermissionManager.Per
         Fitness.getHistoryClient(requireActivity(), getGoogleAccount())
             .readDailyTotal(DataType.TYPE_STEP_COUNT_DELTA)
             .addOnSuccessListener(this)
-        */
-/*Fitness.getHistoryClient(requireActivity(), getGoogleAccount())
+        *//*Fitness.getHistoryClient(requireActivity(), getGoogleAccount())
             .readDailyTotal(DataType.TYPE_DISTANCE_DELTA)
             .addOnSuccessListener(this)*//*
 
@@ -172,8 +173,7 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>() , PermissionManager.Per
                     getDataFromDataReadResponse(stepsDataSet)
                 }
 
-               */
-/* val distanceDataSet = bucket.getDataSet(DataType.TYPE_DISTANCE_DELTA)
+               *//* val distanceDataSet = bucket.getDataSet(DataType.TYPE_DISTANCE_DELTA)
                 if (distanceDataSet != null) {
                     getDataFromDataReadResponse(distanceDataSet)
                 }*//*
@@ -192,8 +192,7 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>() , PermissionManager.Per
                     // Add to our base step count
                     baseStepCount += value
                     fitnessDataResponseModel!!.steps = baseStepCount
-                } */
-/*else if (field.name == Field.FIELD_DISTANCE.name) {
+                } *//*else if (field.name == Field.FIELD_DISTANCE.name) {
                     fitnessDataResponseModel!!.distance = (fitnessDataResponseModel!!.distance ?: 0f) + value
                 }*//*
 
@@ -222,8 +221,7 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>() , PermissionManager.Per
                         baseStepCount = steps
                         fitnessDataResponseModel!!.steps = steps
                         Log.d(TAG, "History steps: $steps")
-                    }*/
-/* else if (field.name == Field.FIELD_DISTANCE.name) {
+                    }*//* else if (field.name == Field.FIELD_DISTANCE.name) {
                         // Distance should be a float
                         val distance = fieldValue.asFloat()
                         fitnessDataResponseModel!!.distance = distance
@@ -448,8 +446,7 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>() , PermissionManager.Per
     override fun onPermissionNeverAsked(perms: List<String>) {
         CommonUtils.openSettingForPermission(requireActivity())
     }
-}*/
-/*
+}*//*
 class HomeFragment : BaseFragment<HomeFragmentBinding>() , PermissionManager.PermissionListener,
     OnSuccessListener<Any> {
 
@@ -1644,8 +1641,9 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.Perm
 
 @AndroidEntryPoint
 class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.PermissionListener,
-    OnSuccessListener<Any> {
+                     OnSuccessListener<Any> {
 
+    private val loginViewModel: LoginViewModel by viewModels()
     private val TAG = "HomeFragment"
     var GOOGLE_FIT_PERMISSIONS_REQUEST_CODE: Int = 1
     private var fitnessOptions: FitnessOptions? = null
@@ -1677,6 +1675,11 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.Perm
         return HomeFragmentBinding.inflate(layoutInflater)
     }
 
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        observeLiveData()
+    }
+
     override fun bindData() {
         initialization()
         setUpData()
@@ -1697,8 +1700,7 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.Perm
     private fun checkPermissions() {
         if (!PermissionManager.hasPermissions(requireContext(), *Permissions.LOCATION_PERMISSION)) {
             PermissionManager.requestPermissions(
-                this, this, "",
-                *Permissions.LOCATION_PERMISSION
+                this, this, "", *Permissions.LOCATION_PERMISSION
             )
         } else {
             checkGoogleFitPermission()
@@ -1708,18 +1710,14 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.Perm
     private fun checkGoogleFitPermission() {
         fitnessOptions = FitnessOptions.builder()
             .addDataType(DataType.TYPE_STEP_COUNT_DELTA, FitnessOptions.ACCESS_READ)
-            .addDataType(DataType.AGGREGATE_STEP_COUNT_DELTA, FitnessOptions.ACCESS_READ)
-            .build()
+            .addDataType(DataType.AGGREGATE_STEP_COUNT_DELTA, FitnessOptions.ACCESS_READ).build()
 
         try {
             val account: GoogleSignInAccount = getGoogleAccount()
 
             if (!GoogleSignIn.hasPermissions(account, fitnessOptions!!)) {
                 GoogleSignIn.requestPermissions(
-                    this,
-                    GOOGLE_FIT_PERMISSIONS_REQUEST_CODE,
-                    account,
-                    fitnessOptions!!
+                    this, GOOGLE_FIT_PERMISSIONS_REQUEST_CODE, account, fitnessOptions!!
                 )
             } else {
                 startDataReading()
@@ -1762,12 +1760,10 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.Perm
         // Method 1: Aggregate steps (most reliable)
         val readRequest = DataReadRequest.Builder()
             .aggregate(DataType.TYPE_STEP_COUNT_DELTA, DataType.AGGREGATE_STEP_COUNT_DELTA)
-            .bucketByTime(1, TimeUnit.DAYS)
-            .setTimeRange(startTime, endTime, TimeUnit.MILLISECONDS)
+            .bucketByTime(1, TimeUnit.DAYS).setTimeRange(startTime, endTime, TimeUnit.MILLISECONDS)
             .build()
 
-        Fitness.getHistoryClient(requireActivity(), getGoogleAccount())
-            .readData(readRequest)
+        Fitness.getHistoryClient(requireActivity(), getGoogleAccount()).readData(readRequest)
             .addOnSuccessListener { response ->
                 Log.d(TAG, "Successfully loaded step history")
                 processHistoricalData(response)
@@ -1776,8 +1772,7 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.Perm
                 handler.postDelayed({
                     subscribeToRealTimeUpdates()
                 }, 500)
-            }
-            .addOnFailureListener { e ->
+            }.addOnFailureListener { e ->
                 Log.e(TAG, "Failed to read aggregate history: ${e.localizedMessage}")
 
                 // Fall back to daily total
@@ -1791,8 +1786,7 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.Perm
                         handler.postDelayed({
                             subscribeToRealTimeUpdates()
                         }, 500)
-                    }
-                    .addOnFailureListener { e2 ->
+                    }.addOnFailureListener { e2 ->
                         Log.e(TAG, "Failed to read daily total: ${e2.localizedMessage}")
 
                         // Start with zero steps and just use real-time updates
@@ -1817,12 +1811,10 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.Perm
 
         // Subscribe to step count deltas
         Fitness.getRecordingClient(requireActivity(), getGoogleAccount())
-            .subscribe(DataType.TYPE_STEP_COUNT_DELTA)
-            .addOnSuccessListener {
+            .subscribe(DataType.TYPE_STEP_COUNT_DELTA).addOnSuccessListener {
                 Log.d(TAG, "Successfully subscribed to step count deltas")
                 registerStepCountSensor()
-            }
-            .addOnFailureListener { e ->
+            }.addOnFailureListener { e ->
                 Log.e(TAG, "Failed to subscribe to step data: ${e.localizedMessage}")
 
                 // Try again after a delay
@@ -1840,8 +1832,7 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.Perm
             try {
                 if (sensorListener != null) {
                     Fitness.getSensorsClient(requireActivity(), getGoogleAccount())
-                        .remove(sensorListener!!)
-                        .addOnCompleteListener {
+                        .remove(sensorListener!!).addOnCompleteListener {
                             Log.d(TAG, "Previous sensor listener unregistered")
                         }
                 }
@@ -1860,35 +1851,29 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.Perm
         }
 
         // Register with more responsive settings
-        Fitness.getSensorsClient(requireActivity(), getGoogleAccount())
-            .add(
-                SensorRequest.Builder()
-                    .setDataType(DataType.TYPE_STEP_COUNT_DELTA)
-                    .setSamplingRate(1, TimeUnit.SECONDS)  // Get updates every second
-                    .setFastestRate(250, TimeUnit.MILLISECONDS)  // Accept up to 4 updates/second
-                    .setAccuracyMode(SensorRequest.ACCURACY_MODE_HIGH)
-                    .build(),
-                sensorListener!!
-            )
-            .addOnSuccessListener {
-                Log.d(TAG, "Step sensor registered successfully")
-                sensorRegistered = true
+        Fitness.getSensorsClient(requireActivity(), getGoogleAccount()).add(
+            SensorRequest.Builder().setDataType(DataType.TYPE_STEP_COUNT_DELTA)
+                .setSamplingRate(1, TimeUnit.SECONDS)  // Get updates every second
+                .setFastestRate(250, TimeUnit.MILLISECONDS)  // Accept up to 4 updates/second
+                .setAccuracyMode(SensorRequest.ACCURACY_MODE_HIGH).build(), sensorListener!!
+        ).addOnSuccessListener {
+            Log.d(TAG, "Step sensor registered successfully")
+            sensorRegistered = true
 
-                // Start regular UI updates independent of sensor events
-                startRegularUIUpdates()
+            // Start regular UI updates independent of sensor events
+            startRegularUIUpdates()
 
-                // Schedule periodic history syncs to avoid drift
-                startPeriodicHistorySyncs()
-            }
-            .addOnFailureListener { e ->
-                Log.e(TAG, "Failed to register step sensor: ${e.localizedMessage}")
-                sensorRegistered = false
+            // Schedule periodic history syncs to avoid drift
+            startPeriodicHistorySyncs()
+        }.addOnFailureListener { e ->
+            Log.e(TAG, "Failed to register step sensor: ${e.localizedMessage}")
+            sensorRegistered = false
 
-                // Try again after a delay
-                handler.postDelayed({
-                    registerStepCountSensor()
-                }, 5000)
-            }
+            // Try again after a delay
+            handler.postDelayed({
+                registerStepCountSensor()
+            }, 5000)
+        }
     }
 
     private fun processRealTimeStepData(dataPoint: DataPoint) {
@@ -1909,8 +1894,10 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.Perm
                 fitnessDataResponseModel?.steps = totalSteps
 
                 // Log step data
-                Log.d(TAG, "Real-time step delta: $stepDelta, Total steps: $totalSteps " +
-                        "(History: $historyStepCount, Real-time: $realtimeStepCount)")
+                Log.d(
+                    TAG,
+                    "Real-time step delta: $stepDelta, Total steps: $totalSteps " + "(History: $historyStepCount, Real-time: $realtimeStepCount)"
+                )
 
                 // Check if we need to sync with history to avoid drift
                 val timeSinceLastSync = currentTime - lastSyncTime
@@ -1967,8 +1954,7 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.Perm
 
         // Get daily total from Google Fit
         Fitness.getHistoryClient(requireActivity(), getGoogleAccount())
-            .readDailyTotal(DataType.TYPE_STEP_COUNT_DELTA)
-            .addOnSuccessListener { dataSet ->
+            .readDailyTotal(DataType.TYPE_STEP_COUNT_DELTA).addOnSuccessListener { dataSet ->
                 var totalSteps = 0f
 
                 for (dataPoint in dataSet.dataPoints) {
@@ -1996,8 +1982,7 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.Perm
 
                     Log.d(TAG, "History sync complete, new base: $historyStepCount steps")
                 }
-            }
-            .addOnFailureListener { e ->
+            }.addOnFailureListener { e ->
                 Log.e(TAG, "History sync failed: ${e.localizedMessage}")
             }
     }
@@ -2012,7 +1997,8 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.Perm
             val diff = abs(currentSteps - lastTotalStepCount)
             if (diff >= 1f || lastTotalStepCount == 0f) {
                 // Update step count text
-                binding.textViewTotalSteps.text = String.format("%d\nTotal Steps", currentSteps.toInt())
+                binding.textViewTotalSteps.text =
+                    String.format("%d\nTotal Steps", currentSteps.toInt())
 
                 // Update progress bar with appropriate animation
                 binding.apply {
@@ -2022,8 +2008,7 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.Perm
                     } else {
                         // Small change, animate smoothly
                         val animator = ValueAnimator.ofInt(
-                            lastTotalStepCount.toInt(),
-                            currentSteps.toInt()
+                            lastTotalStepCount.toInt(), currentSteps.toInt()
                         )
                         animator.duration = 300  // Shorter animation for responsiveness
                         animator.interpolator = AccelerateDecelerateInterpolator()
@@ -2155,9 +2140,11 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.Perm
             is DataSet -> {
                 processStepDataSet(result)
             }
+
             is DataReadResponse -> {
                 processHistoricalData(result)
             }
+
             else -> {
                 Log.d(TAG, "Unhandled result type: ${result.javaClass.simpleName}")
             }
@@ -2165,9 +2152,7 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.Perm
     }
 
     override fun onActivityResult(
-        requestCode: Int,
-        resultCode: Int,
-        @Nullable data: Intent?
+        requestCode: Int, resultCode: Int, @Nullable data: Intent?
     ) {
         super.onActivityResult(requestCode, resultCode, data)
         if (resultCode == RESULT_OK && requestCode == GOOGLE_FIT_PERMISSIONS_REQUEST_CODE) {
@@ -2185,17 +2170,11 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.Perm
 
     @Deprecated("Deprecated in Java")
     override fun onRequestPermissionsResult(
-        requestCode: Int,
-        permissions: Array<String>,
-        grantResults: IntArray
+        requestCode: Int, permissions: Array<String>, grantResults: IntArray
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         PermissionManager.onRequestPermissionsResult(
-            this,
-            this,
-            requestCode,
-            permissions,
-            grantResults
+            this, this, requestCode, permissions, grantResults
         )
     }
 
@@ -2210,11 +2189,9 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.Perm
         if (sensorRegistered && sensorListener != null) {
             try {
                 Fitness.getSensorsClient(requireActivity(), getGoogleAccount())
-                    .remove(sensorListener!!)
-                    .addOnSuccessListener {
+                    .remove(sensorListener!!).addOnSuccessListener {
                         Log.d(TAG, "Sensor listener removed successfully")
-                    }
-                    .addOnFailureListener { e ->
+                    }.addOnFailureListener { e ->
                         Log.e(TAG, "Failed to remove sensor listener: ${e.localizedMessage}")
                     }
                 sensorRegistered = false
@@ -2243,7 +2220,6 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.Perm
     }
 
     private fun setUpData() = with(binding) {
-        textViewUserGreetings.text = String.format("%s", "Hello! John")
         textViewTotalSteps.text = String.format("%s", "0\nTotal Steps")
         textViewTotalBalance.text = String.format("%s", "0\nTotal Balance")
         textViewLevel.text = String.format("%s", "Bronze Level")
@@ -2323,5 +2299,35 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.Perm
 
     override fun setUpToolbar() = with(toolbar) {
         showToolbar(false).build()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        callGetUserDetailsAPI()
+    }
+
+    private fun callGetUserDetailsAPI() {
+        loginViewModel.getUserDetails()
+    }
+
+    private fun observeLiveData() {
+        loginViewModel.getUserDetailsLiveData.observe(this, onChange = { responseBody ->
+            when (responseBody.responseCode) {
+                URLFactory.StatusCode.CODE_SUCCESS -> {
+                    responseBody.data?.let {
+                        session.user = it
+                        session.userSession = it.token.toString()
+                        binding.textViewUserGreetings.text =
+                            String.format("Hello! %s", it.fullname?.split(" ")?.get(0) ?: "")
+                        binding.imageViewUserIcon.loadImageFromServerAny(it.profileImage)
+                    }
+                }
+
+                else -> {
+                    hideLoader()
+                    showErrorMessage(responseBody.message)
+                }
+            }
+        })
     }
 }

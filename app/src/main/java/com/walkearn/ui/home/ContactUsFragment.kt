@@ -98,7 +98,7 @@ class ContactUsFragment : BaseFragment<ContactUsFragmentBinding>() {
             SignUpRequest(
                 subject = editTextSubject.trimmedText,
                 email = editTextEmail.trimmedText,
-                description = editTextMessage.trimmedText,
+                message = editTextMessage.trimmedText,
                 fullName = editTextFullName.trimmedText
             )
         )

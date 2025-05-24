@@ -1,7 +1,10 @@
 package com.walkearn.data.pojo.request
 
+import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
+import kotlinx.parcelize.Parcelize
 
+@Parcelize
 data class SignUpRequest(
     @SerializedName("email") var email: String? = null,
 
@@ -37,5 +40,5 @@ data class SignUpRequest(
 
     @SerializedName("subject") var subject: String? = null,
 
-    @SerializedName("description") var description: String? = null,
-)
+    @SerializedName("message") var message: String? = null,
+) : Parcelable
