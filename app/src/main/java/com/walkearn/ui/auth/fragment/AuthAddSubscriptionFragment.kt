@@ -10,6 +10,8 @@ import androidx.core.os.bundleOf
 import androidx.fragment.app.viewModels
 import com.nishith.photopicker.fileselector.MediaSelectHelper
 import com.nishith.photopicker.fileselector.MediaSelector
+import com.rktech.s3manager.S3Manager
+import com.rktech.s3manager.interfaces.S3SingleTransferListener
 import com.walkearn.R
 import com.walkearn.data.URLFactory
 import com.walkearn.data.pojo.request.SignUpRequest
@@ -22,12 +24,17 @@ import com.walkearn.utils.extension.currencyNumberFormatter
 import com.walkearn.utils.extension.hide
 import com.walkearn.utils.extension.loadImageFromServerAny
 import dagger.hilt.android.AndroidEntryPoint
+import java.io.File
+import javax.inject.Inject
 
 @Suppress("DEPRECATION")
 @AndroidEntryPoint
 class AuthAddSubscriptionFragment : BaseFragment<AuthAddSubscriptionFragmentBinding>() {
 
     private val loginViewModel: LoginViewModel by viewModels()
+
+    @Inject
+    lateinit var s3Manager: S3Manager
 
     companion object {
         const val SUBSCRIPTION_DATA = "subscriptionData"
@@ -39,6 +46,7 @@ class AuthAddSubscriptionFragment : BaseFragment<AuthAddSubscriptionFragmentBind
 
     private lateinit var mediaSelectHelper: MediaSelectHelper
     private var paymentSuccessImage: String? = null
+    private var signUpRequest = SignUpRequest()
 
     private val getSubscriptionListResponse by lazy {
         arguments?.getParcelable<GetSubscriptionListResponse>(SUBSCRIPTION_DATA)
@@ -74,7 +82,7 @@ class AuthAddSubscriptionFragment : BaseFragment<AuthAddSubscriptionFragmentBind
             if (paymentSuccessImage.isNullOrEmpty()) {
                 showErrorMessage(getString(R.string.validation_please_add_payment_success_screenshot))
             } else {
-                callAddSubscriptionAPI()
+                uploadPaymentScreenShot()
             }
         }
 
@@ -86,12 +94,8 @@ class AuthAddSubscriptionFragment : BaseFragment<AuthAddSubscriptionFragmentBind
 
     private fun callAddSubscriptionAPI() {
         showLoader()
-        loginViewModel.addSubscription(
-            SignUpRequest(
-                subscriptionId = getSubscriptionListResponse?.id.toString(),
-                paymentSuccessImage = paymentSuccessImage
-            )
-        )
+        signUpRequest.subscriptionId = getSubscriptionListResponse?.id.toString()
+        loginViewModel.addSubscription(signUpRequest)
     }
 
     private fun observeLiveData() {
@@ -140,5 +144,30 @@ class AuthAddSubscriptionFragment : BaseFragment<AuthAddSubscriptionFragmentBind
                 }
             }
         }, childFragmentManager)
+    }
+
+    private fun uploadPaymentScreenShot() {
+        paymentSuccessImage?.let {
+            s3Manager.uploadFile(file = File(it),
+                directory = "subscription",
+                s3SingleTransferListener = object : S3SingleTransferListener {
+                    override fun onCompleted(fileName: String) {
+                        signUpRequest.paymentSuccessImage = fileName
+                        callAddSubscriptionAPI()
+                    }
+
+                    override fun onError(id: Int, exception: Exception?) {
+                        hideLoader()
+                        showMessage("Failed to upload screenshot. Try again.")
+                    }
+
+                    override fun onProgress(progress: Int) {
+                        //
+                    }
+
+                })
+        } ?: run {
+            callAddSubscriptionAPI()
+        }
     }
 }

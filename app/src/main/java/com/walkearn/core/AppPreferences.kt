@@ -3,6 +3,7 @@ package com.walkearn.core
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.SharedPreferences
+import com.google.gson.Gson
 
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -60,5 +61,16 @@ class AppPreferences @Inject constructor(context: Context) {
         return sharedPreferences.getFloat(name, 0f)
     }
 
+    fun <T> putParcelable(key: String, value: T) {
+        val editor = sharedPreferences.edit()
 
+        val jsonString = Gson().toJson(value)
+        editor.putString(key, jsonString)
+        editor.apply()
+    }
+
+    fun <T> getParcelable(key: String, dataClass: Class<T>): T {
+        val jsonString = sharedPreferences.getString(key, "") ?: ""
+        return Gson().fromJson(jsonString, dataClass)
+    }
 }

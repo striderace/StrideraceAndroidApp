@@ -2310,6 +2310,10 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.Perm
         loginViewModel.getUserDetails()
     }
 
+    private fun callGetTotalStepEarnAPI() {
+        loginViewModel.getTotalStepEarn()
+    }
+
     private fun observeLiveData() {
         loginViewModel.getUserDetailsLiveData.observe(this, onChange = { responseBody ->
             when (responseBody.responseCode) {
@@ -2320,6 +2324,22 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.Perm
                         binding.textViewUserGreetings.text =
                             String.format("Hello! %s", it.fullname?.split(" ")?.get(0) ?: "")
                         binding.imageViewUserIcon.loadImageFromServerAny(it.profileImage)
+                        callGetTotalStepEarnAPI()
+                    }
+                }
+
+                else -> {
+                    hideLoader()
+                    showErrorMessage(responseBody.message)
+                }
+            }
+        })
+
+        loginViewModel.getTotalStepEarnLiveData.observe(this, onChange = { responseBody ->
+            when (responseBody.responseCode) {
+                URLFactory.StatusCode.CODE_SUCCESS -> {
+                    responseBody.data?.let {
+                        hideLoader()
                     }
                 }
 

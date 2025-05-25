@@ -56,6 +56,9 @@ interface AuthenticationService {
     @POST(URLFactory.Method.ADD_UPDATE_BANK)
     suspend fun addUpdateBank(@Body request: SignUpRequest): ResponseBody<Any>
 
+    @POST(URLFactory.Method.GET_TOTAL_STEP_EARN)
+    suspend fun getTotalStepEarn(): ResponseBody<Any>
+
     @POST(URLFactory.Method.GET_SUBSCRIPTION)
     suspend fun getSubscription(): ResponseBody<ArrayList<GetSubscriptionListResponse>>
 

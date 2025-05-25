@@ -15,6 +15,7 @@ import com.walkearn.ui.base.BaseFragment
 import com.walkearn.ui.bottomsheet.SuccessBottomSheet
 import com.walkearn.ui.home.adapter.ProfileGeneralAdapter
 import com.walkearn.ui.home.adapter.ProfileSettingsAdapter
+import com.walkearn.utils.extension.currencyNumberFormatter
 import com.walkearn.utils.extension.loadImageFromServerAny
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -85,8 +86,13 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
     }
 
     override fun bindData() {
+        setUpData()
         setAdapter()
         setClickListener()
+    }
+
+    private fun setUpData() = with(binding) {
+        textViewCoins.text = session.user?.earning.currencyNumberFormatter()
     }
 
     private fun setAdapter() = with(binding) {
@@ -161,7 +167,8 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
                 "Bronze Level" -> {
                     navigator.loadActivity(
                         IsolatedActivity::class.java, SubscriptionFragment::class.java
-                    ).forResult(subscriptionSuccessResult).addBundle(SubscriptionFragment.createBundle(isFromSignUp = false)).start()
+                    ).forResult(subscriptionSuccessResult)
+                        .addBundle(SubscriptionFragment.createBundle(isFromSignUp = false)).start()
                 }
 
                 "KYC Pending" -> {

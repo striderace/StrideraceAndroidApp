@@ -1,6 +1,8 @@
 package com.walkearn.core
 
 import com.walkearn.data.pojo.User
+import com.walkearn.data.pojo.response.AwsKeysResponse
+import com.walkearn.data.pojo.response.GoogleKeysResponse
 
 interface Session {
 
@@ -20,6 +22,10 @@ interface Session {
 
     var isLoggedIn: Boolean?
 
+    var s3Credentials: AwsKeysResponse?
+
+    var googleKeys: GoogleKeysResponse?
+
     fun clearSession()
 
     companion object {
@@ -30,5 +36,7 @@ interface Session {
         const val LANGUAGE = "accept-language"
         const val IS_INITIAL = "isInitial"
         const val IS_LOGGED_IN = "isLoggedIn"
+        const val S3_CREDENTIALS = "s3Credentials"
+        const val GOOGLE_KEYS = "googleKeys"
     }
 }

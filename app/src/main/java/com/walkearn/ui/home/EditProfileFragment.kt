@@ -14,6 +14,8 @@ import com.google.gson.Gson
 import com.nishith.photopicker.fileselector.MediaSelectHelper
 import com.nishith.photopicker.fileselector.MediaSelectHelper.Constant.CROP_SQUARE
 import com.nishith.photopicker.fileselector.MediaSelector
+import com.rktech.s3manager.S3Manager
+import com.rktech.s3manager.interfaces.S3SingleTransferListener
 import com.walkearn.R
 import com.walkearn.data.URLFactory
 import com.walkearn.data.pojo.CountryCode
@@ -28,18 +30,25 @@ import com.walkearn.utils.countrycode.fragment.CountryCodeFragment
 import com.walkearn.utils.extension.loadImageFromServerAny
 import com.walkearn.utils.extension.trimmedText
 import dagger.hilt.android.AndroidEntryPoint
+import java.io.File
 import java.nio.charset.Charset
 import java.util.Locale
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class EditProfileFragment : BaseFragment<EditProfileFragmentBinding>() {
 
     private val loginViewModel: LoginViewModel by viewModels()
 
+    @Inject
+    lateinit var s3Manager: S3Manager
+
     private var countryCode = "+91"
     private var countrySortName = "IN"
     private var gson: Gson? = null
     private lateinit var mediaSelectHelper: MediaSelectHelper
+    private var userImage: String? = null
+    private var signUpRequest = SignUpRequest()
 
     private val getContent =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -126,7 +135,7 @@ class EditProfileFragment : BaseFragment<EditProfileFragmentBinding>() {
                 .errorMessage(getString(R.string.validation_please_enter_valid_mobile_number))
                 .check()
 
-            callEditProfileAPI()
+            uploadUserImage()
 
         } catch (exception: ApplicationException) {
             showErrorMessage(exception.message)
@@ -191,23 +200,46 @@ class EditProfileFragment : BaseFragment<EditProfileFragmentBinding>() {
         mediaSelectHelper.registerCallback(object : MediaSelector {
             override fun onImageUri(uri: Uri) {
                 uri.path?.let {
+                    userImage = it
                     imageViewUserProfile.loadImageFromServerAny(it)
                 }
             }
         }, childFragmentManager)
     }
 
+    private fun uploadUserImage() {
+        userImage?.let {
+            s3Manager.uploadFile(file = File(it),
+                directory = "user",
+                s3SingleTransferListener = object : S3SingleTransferListener {
+                    override fun onCompleted(fileName: String) {
+                        signUpRequest.profileImage = fileName
+                        callEditProfileAPI()
+                    }
+
+                    override fun onError(id: Int, exception: Exception?) {
+                        hideLoader()
+                        showMessage("Failed to upload user image. Try again.")
+                    }
+
+                    override fun onProgress(progress: Int) {
+                        //
+                    }
+
+                })
+        } ?: run {
+            callEditProfileAPI()
+        }
+    }
+
     private fun callEditProfileAPI() = with(binding) {
         showLoader()
-        loginViewModel.editProfile(
-            SignUpRequest(
-                fullName = editTextFullName.trimmedText,
-                shortCode = countrySortName,
-                countryCode = editTextCountryCode.trimmedText,
-                phone = editTextMobile.trimmedText,
-                email = editTextEmail.trimmedText
-            )
-        )
+        signUpRequest.fullName = editTextFullName.trimmedText
+        signUpRequest.shortCode = countrySortName
+        signUpRequest.countryCode = editTextCountryCode.trimmedText
+        signUpRequest.phone = editTextMobile.trimmedText
+        signUpRequest.email = editTextEmail.trimmedText
+        loginViewModel.editProfile(signUpRequest)
     }
 
     private fun observeLiveData() {

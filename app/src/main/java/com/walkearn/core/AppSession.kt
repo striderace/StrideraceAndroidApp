@@ -4,6 +4,8 @@ import android.content.Context
 import android.provider.Settings
 import com.google.gson.Gson
 import com.walkearn.data.pojo.User
+import com.walkearn.data.pojo.response.AwsKeysResponse
+import com.walkearn.data.pojo.response.GoogleKeysResponse
 import com.walkearn.di.DiConstants
 import javax.inject.Inject
 import javax.inject.Named
@@ -65,6 +67,22 @@ constructor(
         get() = appPreferences.getBoolean(Session.IS_LOGGED_IN)
         set(value) {
             value?.let { appPreferences.putBoolean(Session.IS_LOGGED_IN, it) }
+        }
+
+    override var s3Credentials: AwsKeysResponse?
+        get() = appPreferences.getParcelable(
+            Session.S3_CREDENTIALS, AwsKeysResponse::class.java
+        )
+        set(value) {
+            appPreferences.putParcelable(Session.S3_CREDENTIALS, value)
+        }
+
+    override var googleKeys: GoogleKeysResponse?
+        get() = appPreferences.getParcelable(
+            Session.GOOGLE_KEYS, GoogleKeysResponse::class.java
+        )
+        set(value) {
+            appPreferences.putParcelable(Session.GOOGLE_KEYS, value)
         }
 
     override//  return StringUtils.equalsIgnoreCase(appPreferences.getString(Common.LANGUAGE), "ar") ? LANGUAGE_ARABIC : LANGUAGE_ENGLISH;

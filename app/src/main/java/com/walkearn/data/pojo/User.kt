@@ -12,6 +12,8 @@ data class User(
     @SerializedName("profile_image") var profileImage: String? = null,
     @SerializedName("latitude") var latitude: String? = null,
     @SerializedName("longitude") var longitude: String? = null,
+    @SerializedName("percentage") var percentage: String? = null,
+    @SerializedName("earning") var earning: Float? = null,
     @SerializedName("login") var login: String? = null,
     @SerializedName("last_login") var lastLogin: String? = null,
     @SerializedName("referral_code") var referralCode: String? = null,

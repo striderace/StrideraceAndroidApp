@@ -14,6 +14,8 @@ data class SignUpRequest(
 
     @SerializedName("fullname") var fullName: String? = null,
 
+    @SerializedName("profile_image") var profileImage: String ?= null,
+
     @SerializedName("password") var password: String? = null,
 
     @SerializedName("country_code") var countryCode: String? = null,

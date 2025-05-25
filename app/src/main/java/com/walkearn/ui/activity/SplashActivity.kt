@@ -42,6 +42,8 @@ class SplashActivity : BaseActivity() {
             when (responseBody.responseCode) {
                 URLFactory.StatusCode.CODE_SUCCESS -> {
                     responseBody.data?.let {
+                        appSession.s3Credentials = it.awsKeys
+                        appSession.googleKeys = it.googleKeys
                         Handler(Looper.getMainLooper()).postDelayed({
                             if (appSession.isLoggedIn == true) {
                                 loadActivity(HomeActivity::class.java).byFinishingAll().start()

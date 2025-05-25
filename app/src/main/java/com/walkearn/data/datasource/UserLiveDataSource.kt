@@ -73,6 +73,10 @@ class UserLiveDataSource @Inject constructor(private val authenticationService: 
         return execute { authenticationService.addUpdateBank(request) }
     }
 
+    override suspend fun getTotalStepEarn(): DataWrapper<Any> {
+        return execute { authenticationService.getTotalStepEarn() }
+    }
+
     override suspend fun getSubscription(): DataWrapper<ArrayList<GetSubscriptionListResponse>> {
         return execute { authenticationService.getSubscription() }
     }

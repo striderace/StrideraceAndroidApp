@@ -25,6 +25,7 @@ interface UserRepository {
     suspend fun editProfile(request: SignUpRequest): DataWrapper<User>
     suspend fun getUserDetails(): DataWrapper<User>
     suspend fun addUpdateBank(request: SignUpRequest): DataWrapper<Any>
+    suspend fun getTotalStepEarn(): DataWrapper<Any>
     suspend fun getSubscription(): DataWrapper<ArrayList<GetSubscriptionListResponse>>
     suspend fun addSubscription(request: SignUpRequest): DataWrapper<Any>
 

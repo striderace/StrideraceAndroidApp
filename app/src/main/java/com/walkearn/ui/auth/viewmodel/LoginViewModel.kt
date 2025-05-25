@@ -131,6 +131,14 @@ class LoginViewModel @Inject constructor(private val userRepository: UserReposit
         }
     }
 
+    val getTotalStepEarnLiveData = APILiveData<Any>()
+    fun getTotalStepEarn() {
+        viewModelScope.launch {
+            val result = userRepository.getTotalStepEarn()
+            getTotalStepEarnLiveData.value = result
+        }
+    }
+
     val getSubscriptionLiveData = APILiveData<ArrayList<GetSubscriptionListResponse>>()
     fun getSubscription() {
         viewModelScope.launch {

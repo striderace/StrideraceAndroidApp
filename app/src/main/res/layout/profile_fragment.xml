@@ -173,7 +173,7 @@
                         android:layout_marginStart="@dimen/_15sdp"
                         android:ellipsize="end"
                         android:maxLines="2"
-                        android:text="100"
+                        tools:text="BDT 200"
                         android:textColor="@color/colorPrimary"
                         app:layout_constrainedWidth="true"
                         app:layout_constraintBottom_toTopOf="@id/textViewTotalBalance"

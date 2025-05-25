@@ -4,6 +4,8 @@ import android.app.Application
 import android.content.Context
 import android.content.res.Resources
 import android.os.Build
+import com.rktech.s3manager.S3Manager
+import com.rktech.s3manager.model.S3Config
 import com.walkearn.core.AppSession
 import com.walkearn.core.Session
 import com.walkearn.di.DiConstants
@@ -67,5 +69,23 @@ object ApplicationModule {
     @Named(DiConstants.AES_KEY)
     internal fun provideAESKey(): String {
         return "xDzIhX1eo7sune1aukb9BrtyMpqwsd2h"
+    }
+
+    @Provides
+    @Singleton
+    internal fun provideS3Manager(context: Context, session: Session): S3Manager {
+        val s3Manager = S3Manager(context)
+        session.s3Credentials?.let {
+            s3Manager.setCredentials(
+                S3Config(
+                    accessKey = it.awsAccessKeyId,
+                    secretKey = it.awsSecretKeyId,
+                    region = it.awsRegion,
+                    bucket = it.awsBucketName
+                )
+            )
+        }
+
+        return s3Manager
     }
 }
