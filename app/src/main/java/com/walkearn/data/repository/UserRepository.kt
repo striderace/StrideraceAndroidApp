@@ -4,9 +4,11 @@ import com.walkearn.data.pojo.DataWrapper
 import com.walkearn.data.pojo.User
 import com.walkearn.data.pojo.request.LoginRequest
 import com.walkearn.data.pojo.request.SignUpRequest
+import com.walkearn.data.pojo.response.AdminBankDetailsResponse
 import com.walkearn.data.pojo.response.ForgotPasswordResponse
 import com.walkearn.data.pojo.response.GetKeysResponse
 import com.walkearn.data.pojo.response.GetSubscriptionListResponse
+import com.walkearn.data.pojo.response.TotalStepEarnResponse
 import com.walkearn.data.response.OTPSuccessResponse
 
 interface UserRepository {
@@ -25,7 +27,8 @@ interface UserRepository {
     suspend fun editProfile(request: SignUpRequest): DataWrapper<User>
     suspend fun getUserDetails(): DataWrapper<User>
     suspend fun addUpdateBank(request: SignUpRequest): DataWrapper<Any>
-    suspend fun getTotalStepEarn(): DataWrapper<Any>
+    suspend fun getTotalStepEarn(): DataWrapper<TotalStepEarnResponse>
+    suspend fun getAdminBankDetails(): DataWrapper<AdminBankDetailsResponse>
     suspend fun getSubscription(): DataWrapper<ArrayList<GetSubscriptionListResponse>>
     suspend fun addSubscription(request: SignUpRequest): DataWrapper<Any>
 

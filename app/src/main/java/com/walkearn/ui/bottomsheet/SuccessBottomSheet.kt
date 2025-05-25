@@ -9,10 +9,11 @@ import com.walkearn.data.URLFactory
 import com.walkearn.databinding.SuccessDialogBinding
 import com.walkearn.ui.activity.AuthActivity
 import com.walkearn.ui.activity.HomeActivity
+import com.walkearn.ui.activity.IsolatedActivity
 import com.walkearn.ui.auth.fragment.LoginFragment
 import com.walkearn.ui.auth.viewmodel.LoginViewModel
 import com.walkearn.ui.base.BaseDialogFragment
-import com.walkearn.ui.home.WithdrawCoinFragment
+import com.walkearn.ui.home.VerifyIdentityFragment
 import com.walkearn.utils.extension.hide
 import com.walkearn.utils.extension.loadImageFromServerAny
 import com.walkearn.utils.extension.show
@@ -93,7 +94,7 @@ class SuccessBottomSheet : BaseDialogFragment<SuccessDialogBinding>() {
         buttonBackToLogin.setOnClickListener {
             when {
                 bundle.getBoolean("isForWithdraw") -> {
-                    navigator.load(WithdrawCoinFragment::class.java).replace(true)
+                    navigator.loadActivity(IsolatedActivity::class.java,VerifyIdentityFragment::class.java).start()
                     dismiss()
                 }
 

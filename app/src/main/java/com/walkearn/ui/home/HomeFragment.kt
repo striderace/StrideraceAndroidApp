@@ -1669,6 +1669,8 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.Perm
     private val SYNC_INTERVAL = 2 * 60 * 1000L  // Sync with Google Fit every 2 minutes
     private var lastSyncTime = 0L
 
+    private var totalBalance: Float ?= null
+
     override fun createViewBinding(
         inflater: LayoutInflater, container: ViewGroup?, attachToRoot: Boolean
     ): HomeFragmentBinding {
@@ -2221,7 +2223,6 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.Perm
 
     private fun setUpData() = with(binding) {
         textViewTotalSteps.text = String.format("%s", "0\nTotal Steps")
-        textViewTotalBalance.text = String.format("%s", "0\nTotal Balance")
         textViewLevel.text = String.format("%s", "Bronze Level")
     }
 
@@ -2283,7 +2284,14 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.Perm
         }
 
         layoutTotalBalance.setOnClickListener {
-            navigator.loadActivity(IsolatedActivity::class.java, WalletFragment::class.java).start()
+            navigator.loadActivity(IsolatedActivity::class.java, WalletFragment::class.java)
+                .addBundle(
+                    WalletFragment.createBundle(
+                        totalEarnedCoin = totalBalance ?: 0F,
+                        totalAvailableCoin = session.user?.earning ?: 0F,
+                        totalWithdrawCoin = 0F
+                    )
+                ).start()
         }
 
         layoutReferEarn.setOnClickListener {
@@ -2340,6 +2348,9 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.Perm
                 URLFactory.StatusCode.CODE_SUCCESS -> {
                     responseBody.data?.let {
                         hideLoader()
+                        binding.textViewTotalBalance.text =
+                            String.format("%s", "${it.earning}\nTotal Balance")
+                        totalBalance = it.earning?.toFloat()
                     }
                 }
 

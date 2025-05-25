@@ -141,15 +141,15 @@ fun Number?.numberFormatter(
     }
 }
 
+
 fun Number?.currencyNumberFormatter(
-    format: String = "#0,000",
+    format: String = "#0.00",
     formatWithoutSuffix: String = "#,##0",
 ): String {
-    return DecimalFormat("BDT $format").format(
-        this ?: 0
+    return this.numberFormatter(
+        prefix = "BDT", format = format, formatWithoutSuffix = formatWithoutSuffix
     )
 }
-
 
 /**
  * This method is used to format number.

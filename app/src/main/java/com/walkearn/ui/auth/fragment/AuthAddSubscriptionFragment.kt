@@ -65,6 +65,7 @@ class AuthAddSubscriptionFragment : BaseFragment<AuthAddSubscriptionFragmentBind
     }
 
     override fun bindData() {
+        callGetAdminBankDetailsAPI()
         setUpData()
         setClickListener()
         setImagePicker()
@@ -92,6 +93,11 @@ class AuthAddSubscriptionFragment : BaseFragment<AuthAddSubscriptionFragmentBind
         }
     }
 
+    private fun callGetAdminBankDetailsAPI() {
+        showLoader()
+        loginViewModel.getAdminBankDetails()
+    }
+
     private fun callAddSubscriptionAPI() {
         showLoader()
         signUpRequest.subscriptionId = getSubscriptionListResponse?.id.toString()
@@ -110,6 +116,24 @@ class AuthAddSubscriptionFragment : BaseFragment<AuthAddSubscriptionFragmentBind
                             setResult(Activity.RESULT_OK, intent)
                             finish()
                         }
+                    }
+                }
+
+                else -> {
+                    hideLoader()
+                    showErrorMessage(responseBody.message)
+                }
+            }
+        })
+
+        loginViewModel.getAdminBankDetailsLiveData.observe(this, onChange = { responseBody ->
+            when (responseBody.responseCode) {
+                URLFactory.StatusCode.CODE_SUCCESS -> {
+                    hideLoader()
+                    responseBody.data?.let {
+                        binding.textViewBankName.text = String.format("Bank Name: %s",it.bankName)
+                        binding.textViewAccountNumber.text = String.format("Account Number: %s",it.accountNumber)
+                        binding.textViewIFSC.text = String.format("SWIFT Code: %s",it.ibanNumber)
                     }
                 }
 

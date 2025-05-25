@@ -5,9 +5,11 @@ import com.walkearn.data.pojo.ResponseBody
 import com.walkearn.data.pojo.User
 import com.walkearn.data.pojo.request.LoginRequest
 import com.walkearn.data.pojo.request.SignUpRequest
+import com.walkearn.data.pojo.response.AdminBankDetailsResponse
 import com.walkearn.data.pojo.response.ForgotPasswordResponse
 import com.walkearn.data.pojo.response.GetKeysResponse
 import com.walkearn.data.pojo.response.GetSubscriptionListResponse
+import com.walkearn.data.pojo.response.TotalStepEarnResponse
 import com.walkearn.data.response.OTPSuccessResponse
 import retrofit2.http.Body
 import retrofit2.http.POST
@@ -57,7 +59,10 @@ interface AuthenticationService {
     suspend fun addUpdateBank(@Body request: SignUpRequest): ResponseBody<Any>
 
     @POST(URLFactory.Method.GET_TOTAL_STEP_EARN)
-    suspend fun getTotalStepEarn(): ResponseBody<Any>
+    suspend fun getTotalStepEarn(): ResponseBody<TotalStepEarnResponse>
+
+    @POST(URLFactory.Method.GET_ADMIN_BANK_DETAILS)
+    suspend fun getAdminBankDetails(): ResponseBody<AdminBankDetailsResponse>
 
     @POST(URLFactory.Method.GET_SUBSCRIPTION)
     suspend fun getSubscription(): ResponseBody<ArrayList<GetSubscriptionListResponse>>

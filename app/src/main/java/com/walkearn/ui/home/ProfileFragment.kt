@@ -5,12 +5,14 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.fragment.app.viewModels
 import com.walkearn.R
 import com.walkearn.data.URLFactory
 import com.walkearn.data.response.ProfileGeneralData
 import com.walkearn.databinding.ProfileFragmentBinding
 import com.walkearn.ui.activity.IsolatedActivity
 import com.walkearn.ui.auth.fragment.SubscriptionFragment
+import com.walkearn.ui.auth.viewmodel.LoginViewModel
 import com.walkearn.ui.base.BaseFragment
 import com.walkearn.ui.bottomsheet.SuccessBottomSheet
 import com.walkearn.ui.home.adapter.ProfileGeneralAdapter
@@ -21,6 +23,8 @@ import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
+
+    private val loginViewModel: LoginViewModel by viewModels()
 
     private val profileGeneralAdapter by lazy {
         ProfileGeneralAdapter()
@@ -66,6 +70,7 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
             if (result.resultCode == Activity.RESULT_OK) {
                 result.data?.extras?.getString("bankAddUpdateSuccess")?.let {
                     showMessage(it)
+                    loginViewModel.getUserDetails()
                 }
             }
         }
@@ -83,6 +88,11 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
         inflater: LayoutInflater, container: ViewGroup?, attachToRoot: Boolean
     ): ProfileFragmentBinding {
         return ProfileFragmentBinding.inflate(layoutInflater)
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        observeLiveData()
     }
 
     override fun bindData() {
@@ -279,5 +289,22 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
         super.onResume()
         binding.textViewUserName.text = session.user?.fullname
         binding.imageViewUserProfile.loadImageFromServerAny(session.user?.profileImage)
+    }
+
+    private fun observeLiveData() {
+        loginViewModel.getUserDetailsLiveData.observe(this, onChange = { responseBody ->
+            when (responseBody.responseCode) {
+                URLFactory.StatusCode.CODE_SUCCESS -> {
+                    responseBody.data?.let {
+                        session.user = it
+                    }
+                }
+
+                else -> {
+                    hideLoader()
+                    showErrorMessage(responseBody.message)
+                }
+            }
+        })
     }
 }

@@ -1,18 +1,14 @@
 package com.walkearn.ui.home
 
-import android.graphics.Outline
 import android.os.Bundle
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.view.ViewOutlineProvider
+import androidx.core.os.bundleOf
 import com.walkearn.R
-import com.walkearn.data.response.PushNotificationResponse
-import com.walkearn.databinding.NotificationFragmentBinding
 import com.walkearn.databinding.WalletFragmentBinding
 import com.walkearn.ui.base.BaseFragment
 import com.walkearn.ui.bottomsheet.SuccessBottomSheet
-import com.walkearn.ui.home.adapter.NotificationsAdapter
+import com.walkearn.utils.extension.currencyNumberFormatter
 import com.walkearn.utils.extension.getFont
 import com.walkearn.utils.textdecorator.TextDecorator
 import dagger.hilt.android.AndroidEntryPoint
@@ -20,34 +16,63 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class WalletFragment : BaseFragment<WalletFragmentBinding>() {
 
+    companion object {
+        const val TOTAL_EARNED_COIN = "totalEarnedCoins"
+        const val TOTAL_AVAILABLE = "totalAvailable"
+        const val TOTAL_WITHDRAW = "totalWithdraw"
+
+        fun createBundle(
+            totalEarnedCoin: Float, totalAvailableCoin: Float, totalWithdrawCoin: Float
+        ) = bundleOf(
+            TOTAL_EARNED_COIN to totalEarnedCoin,
+            TOTAL_AVAILABLE to totalAvailableCoin,
+            TOTAL_WITHDRAW to totalWithdrawCoin
+        )
+    }
+
+    private val getTotalEarnedCoins by lazy {
+        arguments?.getFloat(TOTAL_EARNED_COIN)
+    }
+
+    private val getTotalAvailableCoin by lazy {
+        arguments?.getFloat(TOTAL_AVAILABLE)
+    }
+
+    private val getTotalWithdraw by lazy {
+        arguments?.getFloat(TOTAL_WITHDRAW)
+    }
+
     override fun createViewBinding(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        attachToRoot: Boolean
+        inflater: LayoutInflater, container: ViewGroup?, attachToRoot: Boolean
     ): WalletFragmentBinding {
         return WalletFragmentBinding.inflate(layoutInflater)
     }
 
-    override fun bindData() = with(binding){
+    override fun bindData() = with(binding) {
         setUpData()
         setTextDecoration()
         setClickListener()
     }
 
-    private fun setClickListener() = with(binding){
+    private fun setClickListener() = with(binding) {
         buttonRequestWithdraw.setOnClickListener {
             val successBottomSheet = SuccessBottomSheet()
             val bundle = Bundle()
             bundle.putBoolean("isForWithdraw", true)
             successBottomSheet.arguments = bundle
             successBottomSheet.show(childFragmentManager, successBottomSheet.tag)
+
+            //navigator.loadActivity(IsolatedActivity::class.java, WithdrawCoinFragment::class.java).start()
         }
     }
 
     private fun setUpData() = with(binding) {
-        textViewTotalBalance.text = String.format("%s", "500\nTotal Earned Coins")
-        textViewAvailableCoin.text = String.format("%s", "300\nTotal Available")
-        textViewWithdraw.text = String.format("%s", "600\nTotal Withdraw")
+        textViewTotalBalance.text =
+            String.format("%s\nTotal Earned Coins", getTotalEarnedCoins.currencyNumberFormatter())
+        textViewAvailableCoin.text =
+            String.format("%s\nTotal Available", getTotalAvailableCoin.currencyNumberFormatter())
+        textViewWithdraw.text =
+            String.format("%s\nTotal Withdraw", getTotalWithdraw.currencyNumberFormatter())
     }
 
     private fun setTextDecoration() = with(binding) {
@@ -92,10 +117,8 @@ class WalletFragment : BaseFragment<WalletFragmentBinding>() {
         toolbar.showToolbar(false)
 
         setToolbarColor(android.R.color.transparent).showBackButton(true)
-            .setBackButtonIcon(R.drawable.ic_back)
-            .setToolbarTitle(getString(R.string.title_wallet))
-            .setToolbarTitleColor(R.color.white)
-            .build()
+            .setBackButtonIcon(R.drawable.ic_back).setToolbarTitle(getString(R.string.title_wallet))
+            .setToolbarTitleColor(R.color.white).build()
 
         setOnBackButtonClickListener {
             navigator.goBack()

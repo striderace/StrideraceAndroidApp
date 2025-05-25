@@ -106,7 +106,7 @@
                 android:id="@+id/editTextIBANNumber"
                 style="@style/editTextBackground"
                 android:layout_marginTop="@dimen/_10sdp"
-                android:hint="@string/hint_iban_number"
+                android:hint="@string/hint_swift_code"
                 android:imeOptions="actionDone"
                 android:inputType="text"
                 app:layout_constraintEnd_toEndOf="parent"

@@ -32,6 +32,7 @@ class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
 
     private var countryCode = "+91"
     private var countrySortName = "IN"
+    private var countryName = "India"
     private var gson: Gson? = null
     private lateinit var mediaSelectHelper: MediaSelectHelper
 
@@ -42,7 +43,9 @@ class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
                     countryCode = result?.data?.getStringExtra("code").toString()
                     countrySortName =
                         result.data?.getStringExtra("flag")?.lowercase(Locale.ENGLISH).toString()
+                    countryName = result.data?.getStringExtra("name").toString()
                     binding.editTextCountryCode.setText(countryCode)
+                    binding.editTextCountry.setText(countryName)
                 }
             }
         }
@@ -71,6 +74,7 @@ class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
                 countryCode = coutryCode.callingCode ?: "+91"
                 countrySortName = it.uppercase(Locale.US)
                 editTextCountryCode.setText(countryCode)
+                editTextCountry.setText(countryName)
             }
         }
     }

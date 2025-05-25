@@ -24,5 +24,10 @@ data class User(
     @SerializedName("token") var token: String? = null,
     @SerializedName("language") var language: String? = null,
     @SerializedName("device_id") var deviceId: String? = null,
-    @SerializedName("device_type") var deviceType: String? = null
+    @SerializedName("device_type") var deviceType: String? = null,
+    @SerializedName("bank_name") var bankName: String? = null,
+    @SerializedName("account_number") var accountNumber: String? = null,
+    @SerializedName("account_holder_name") var accountHolderName: String? = null,
+    @SerializedName("iban_number") var ibanNumber: String? = null,
+    @SerializedName("is_subscription") var isSubscription: String? = null,
 )

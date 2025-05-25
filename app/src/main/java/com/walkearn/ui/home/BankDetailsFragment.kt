@@ -6,14 +6,11 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.fragment.app.viewModels
-import com.google.gson.Gson
-import com.nishith.photopicker.fileselector.MediaSelectHelper
 import com.walkearn.R
 import com.walkearn.data.URLFactory
 import com.walkearn.data.pojo.request.SignUpRequest
 import com.walkearn.databinding.BankDetailsFragmentBinding
 import com.walkearn.exception.ApplicationException
-import com.walkearn.ui.activity.IsolatedActivity
 import com.walkearn.ui.auth.viewmodel.LoginViewModel
 import com.walkearn.ui.base.BaseFragment
 import com.walkearn.utils.extension.trimmedText
@@ -25,9 +22,7 @@ class BankDetailsFragment : BaseFragment<BankDetailsFragmentBinding>() {
     private val loginViewModel: LoginViewModel by viewModels()
 
     override fun createViewBinding(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        attachToRoot: Boolean
+        inflater: LayoutInflater, container: ViewGroup?, attachToRoot: Boolean
     ): BankDetailsFragmentBinding {
         return BankDetailsFragmentBinding.inflate(layoutInflater)
     }
@@ -38,7 +33,16 @@ class BankDetailsFragment : BaseFragment<BankDetailsFragmentBinding>() {
     }
 
     override fun bindData() {
+        setUpData()
         setClickListener()
+    }
+
+    private fun setUpData() = with(binding) {
+        editTextBankName.setText(session.user?.bankName)
+        editTextAccountNumber.setText(session.user?.accountNumber)
+        editTextConfAccountNumber.setText(session.user?.accountNumber)
+        editTextAccountHolderName.setText(session.user?.accountHolderName)
+        editTextIBANNumber.setText(session.user?.ibanNumber)
     }
 
     private fun setClickListener() = with(binding) {
@@ -59,15 +63,14 @@ class BankDetailsFragment : BaseFragment<BankDetailsFragmentBinding>() {
             validator.submit(editTextConfAccountNumber).checkEmpty()
                 .errorMessage(getString(R.string.validation_message_please_re_enter_account_number))
                 .matchString(editTextAccountNumber.trimmedText)
-                .errorMessage(getString(R.string.validation_account_number_mismatch))
-                .check()
+                .errorMessage(getString(R.string.validation_account_number_mismatch)).check()
 
             validator.submit(editTextAccountHolderName).checkEmpty()
                 .errorMessage(getString(R.string.validation_message_please_enter_account_holder_name))
                 .check()
 
             validator.submit(editTextIBANNumber).checkEmpty()
-                .errorMessage(getString(R.string.validation_message_please_enter_iban_number))
+                .errorMessage(getString(R.string.validation_please_enter_swift_code))
                 .check()
 
             callAddUpdateBankDetailsAPI()
@@ -78,14 +81,16 @@ class BankDetailsFragment : BaseFragment<BankDetailsFragmentBinding>() {
         }
     }
 
-    private fun callAddUpdateBankDetailsAPI()= with(binding) {
+    private fun callAddUpdateBankDetailsAPI() = with(binding) {
         showLoader()
-        loginViewModel.addUpdateBank(SignUpRequest(
-            bankName = editTextBankName.trimmedText,
-            accountNumber = editTextConfAccountNumber.trimmedText,
-            accountHolderName = editTextAccountHolderName.trimmedText,
-            ibanNumber = editTextIBANNumber.trimmedText
-        ))
+        loginViewModel.addUpdateBank(
+            SignUpRequest(
+                bankName = editTextBankName.trimmedText,
+                accountNumber = editTextConfAccountNumber.trimmedText,
+                accountHolderName = editTextAccountHolderName.trimmedText,
+                ibanNumber = editTextIBANNumber.trimmedText
+            )
+        )
     }
 
     private fun observeLiveData() {
@@ -115,8 +120,7 @@ class BankDetailsFragment : BaseFragment<BankDetailsFragmentBinding>() {
         setToolbarColor(android.R.color.transparent).showBackButton(true)
             .setBackButtonIcon(R.drawable.ic_back)
             .setToolbarTitle(getString(R.string.label_bank_details))
-            .setToolbarTitleColor(R.color.white)
-            .build()
+            .setToolbarTitleColor(R.color.white).build()
 
         setOnBackButtonClickListener {
             navigator.goBack()

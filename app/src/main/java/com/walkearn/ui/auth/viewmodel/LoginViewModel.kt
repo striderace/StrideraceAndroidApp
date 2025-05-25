@@ -4,9 +4,11 @@ import androidx.lifecycle.viewModelScope
 import com.walkearn.data.pojo.User
 import com.walkearn.data.pojo.request.LoginRequest
 import com.walkearn.data.pojo.request.SignUpRequest
+import com.walkearn.data.pojo.response.AdminBankDetailsResponse
 import com.walkearn.data.pojo.response.ForgotPasswordResponse
 import com.walkearn.data.pojo.response.GetKeysResponse
 import com.walkearn.data.pojo.response.GetSubscriptionListResponse
+import com.walkearn.data.pojo.response.TotalStepEarnResponse
 import com.walkearn.data.repository.UserRepository
 import com.walkearn.data.response.OTPSuccessResponse
 import com.walkearn.ui.base.APILiveData
@@ -131,11 +133,19 @@ class LoginViewModel @Inject constructor(private val userRepository: UserReposit
         }
     }
 
-    val getTotalStepEarnLiveData = APILiveData<Any>()
+    val getTotalStepEarnLiveData = APILiveData<TotalStepEarnResponse>()
     fun getTotalStepEarn() {
         viewModelScope.launch {
             val result = userRepository.getTotalStepEarn()
             getTotalStepEarnLiveData.value = result
+        }
+    }
+
+    val getAdminBankDetailsLiveData = APILiveData<AdminBankDetailsResponse>()
+    fun getAdminBankDetails() {
+        viewModelScope.launch {
+            val result = userRepository.getAdminBankDetails()
+            getAdminBankDetailsLiveData.value = result
         }
     }
 
