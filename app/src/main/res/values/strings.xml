@@ -129,5 +129,10 @@
     <string name="validation_please_select_subscription_type">Please select subscription type</string>
     <string name="validation_please_enter_valid_otp">Please enter valid OTP</string>
     <string name="validation_please_enter_otp">Please enter OTP</string>
+    <string name="validation_account_number_mismatch">Account number mismatch</string>
+    <string name="label_please_make_a_payment_of_s_to_the_account_provided_below_and_upload_the_payment_screenshot_your_subscription_will_begin_once_the_payment_is_approved_by_the_admin">Please make a payment of %s to the account provided below and upload the payment screenshot. Your subscription will begin once the payment is approved by the admin.</string>
+    <string name="label_upload_payment_success_screenshot">Upload Payment Success Screenshot</string>
+    <string name="label_add_subscription">Add Subscription</string>
+    <string name="validation_please_add_payment_success_screenshot">Please add payment success screenshot</string>
 
 </resources>

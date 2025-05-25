@@ -6,6 +6,7 @@ import com.walkearn.data.pojo.request.LoginRequest
 import com.walkearn.data.pojo.request.SignUpRequest
 import com.walkearn.data.pojo.response.ForgotPasswordResponse
 import com.walkearn.data.pojo.response.GetKeysResponse
+import com.walkearn.data.pojo.response.GetSubscriptionListResponse
 import com.walkearn.data.response.OTPSuccessResponse
 
 interface UserRepository {
@@ -23,5 +24,8 @@ interface UserRepository {
     suspend fun deleteAccount(): DataWrapper<Any>
     suspend fun editProfile(request: SignUpRequest): DataWrapper<User>
     suspend fun getUserDetails(): DataWrapper<User>
+    suspend fun addUpdateBank(request: SignUpRequest): DataWrapper<Any>
+    suspend fun getSubscription(): DataWrapper<ArrayList<GetSubscriptionListResponse>>
+    suspend fun addSubscription(request: SignUpRequest): DataWrapper<Any>
 
 }

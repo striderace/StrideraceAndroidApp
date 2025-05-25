@@ -6,6 +6,7 @@ import com.walkearn.data.pojo.request.LoginRequest
 import com.walkearn.data.pojo.request.SignUpRequest
 import com.walkearn.data.pojo.response.ForgotPasswordResponse
 import com.walkearn.data.pojo.response.GetKeysResponse
+import com.walkearn.data.pojo.response.GetSubscriptionListResponse
 import com.walkearn.data.repository.UserRepository
 import com.walkearn.data.response.OTPSuccessResponse
 import com.walkearn.data.service.AuthenticationService
@@ -66,5 +67,17 @@ class UserLiveDataSource @Inject constructor(private val authenticationService: 
 
     override suspend fun getUserDetails(): DataWrapper<User> {
         return execute { authenticationService.getUserDetails() }
+    }
+
+    override suspend fun addUpdateBank(request: SignUpRequest): DataWrapper<Any> {
+        return execute { authenticationService.addUpdateBank(request) }
+    }
+
+    override suspend fun getSubscription(): DataWrapper<ArrayList<GetSubscriptionListResponse>> {
+        return execute { authenticationService.getSubscription() }
+    }
+
+    override suspend fun addSubscription(request: SignUpRequest): DataWrapper<Any> {
+        return execute { authenticationService.addSubscription(request) }
     }
 }

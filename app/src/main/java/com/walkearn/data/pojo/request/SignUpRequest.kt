@@ -41,4 +41,16 @@ data class SignUpRequest(
     @SerializedName("subject") var subject: String? = null,
 
     @SerializedName("message") var message: String? = null,
+
+    @SerializedName("bank_name") var bankName: String? = null,
+
+    @SerializedName("account_number") var accountNumber: String? = null,
+
+    @SerializedName("account_holder_name") var accountHolderName: String? = null,
+
+    @SerializedName("iban_number") var ibanNumber: String? = null,
+
+    @SerializedName("subscription_id") var subscriptionId: String? = null,
+
+    @SerializedName("image") var paymentSuccessImage: String? = null,
 ) : Parcelable

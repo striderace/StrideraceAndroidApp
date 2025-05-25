@@ -36,8 +36,14 @@ class ContactUsFragment : BaseFragment<ContactUsFragmentBinding>() {
     }
 
     override fun bindData() {
+        setUpData()
         setUpEditText()
         setClickListener()
+    }
+
+    private fun setUpData()= with(binding) {
+        editTextFullName.setText(session.user?.fullname)
+        editTextEmail.setText(session.user?.email)
     }
 
     @SuppressLint("ClickableViewAccessibility")

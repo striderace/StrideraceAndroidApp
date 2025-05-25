@@ -7,6 +7,7 @@ import com.walkearn.data.pojo.request.LoginRequest
 import com.walkearn.data.pojo.request.SignUpRequest
 import com.walkearn.data.pojo.response.ForgotPasswordResponse
 import com.walkearn.data.pojo.response.GetKeysResponse
+import com.walkearn.data.pojo.response.GetSubscriptionListResponse
 import com.walkearn.data.response.OTPSuccessResponse
 import retrofit2.http.Body
 import retrofit2.http.POST
@@ -51,4 +52,13 @@ interface AuthenticationService {
 
     @POST(URLFactory.Method.GET_USER_DETAILS)
     suspend fun getUserDetails(): ResponseBody<User>
+
+    @POST(URLFactory.Method.ADD_UPDATE_BANK)
+    suspend fun addUpdateBank(@Body request: SignUpRequest): ResponseBody<Any>
+
+    @POST(URLFactory.Method.GET_SUBSCRIPTION)
+    suspend fun getSubscription(): ResponseBody<ArrayList<GetSubscriptionListResponse>>
+
+    @POST(URLFactory.Method.ADD_SUBSCRIPTION)
+    suspend fun addSubscription(@Body request: SignUpRequest): ResponseBody<Any>
 }

@@ -6,6 +6,7 @@ import com.walkearn.data.pojo.request.LoginRequest
 import com.walkearn.data.pojo.request.SignUpRequest
 import com.walkearn.data.pojo.response.ForgotPasswordResponse
 import com.walkearn.data.pojo.response.GetKeysResponse
+import com.walkearn.data.pojo.response.GetSubscriptionListResponse
 import com.walkearn.data.repository.UserRepository
 import com.walkearn.data.response.OTPSuccessResponse
 import com.walkearn.ui.base.APILiveData
@@ -119,6 +120,30 @@ class LoginViewModel @Inject constructor(private val userRepository: UserReposit
         viewModelScope.launch {
             val result = userRepository.getUserDetails()
             getUserDetailsLiveData.value = result
+        }
+    }
+
+    val addUpdateBankLiveData = APILiveData<Any>()
+    fun addUpdateBank(request: SignUpRequest) {
+        viewModelScope.launch {
+            val result = userRepository.addUpdateBank(request)
+            addUpdateBankLiveData.value = result
+        }
+    }
+
+    val getSubscriptionLiveData = APILiveData<ArrayList<GetSubscriptionListResponse>>()
+    fun getSubscription() {
+        viewModelScope.launch {
+            val result = userRepository.getSubscription()
+            getSubscriptionLiveData.value = result
+        }
+    }
+
+    val addSubscriptionLiveData = APILiveData<Any>()
+    fun addSubscription(request: SignUpRequest) {
+        viewModelScope.launch {
+            val result = userRepository.addSubscription(request)
+            addSubscriptionLiveData.value = result
         }
     }
 }

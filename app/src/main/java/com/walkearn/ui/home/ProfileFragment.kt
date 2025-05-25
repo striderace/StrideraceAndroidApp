@@ -60,6 +60,24 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
             }
         }
 
+    private val bankAddUpdateSuccessResult =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                result.data?.extras?.getString("bankAddUpdateSuccess")?.let {
+                    showMessage(it)
+                }
+            }
+        }
+
+    private val subscriptionSuccessResult =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                result.data?.extras?.getString("subscriptionSuccess")?.let {
+                    showMessage(it)
+                }
+            }
+        }
+
     override fun createViewBinding(
         inflater: LayoutInflater, container: ViewGroup?, attachToRoot: Boolean
     ): ProfileFragmentBinding {
@@ -135,7 +153,7 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
 
         layoutBankDetails.setOnClickListener {
             navigator.loadActivity(IsolatedActivity::class.java, BankDetailsFragment::class.java)
-                .start()
+                .forResult(bankAddUpdateSuccessResult).start()
         }
 
         profileGeneralAdapter.setOnItemClickListener {
@@ -143,7 +161,7 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
                 "Bronze Level" -> {
                     navigator.loadActivity(
                         IsolatedActivity::class.java, SubscriptionFragment::class.java
-                    ).addBundle(SubscriptionFragment.createBundle(isFromSignUp = false)).start()
+                    ).forResult(subscriptionSuccessResult).addBundle(SubscriptionFragment.createBundle(isFromSignUp = false)).start()
                 }
 
                 "KYC Pending" -> {

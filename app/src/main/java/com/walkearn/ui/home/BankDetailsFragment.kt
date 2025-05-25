@@ -1,15 +1,28 @@
 package com.walkearn.ui.home
 
+import android.app.Activity
+import android.content.Intent
+import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.fragment.app.viewModels
+import com.google.gson.Gson
+import com.nishith.photopicker.fileselector.MediaSelectHelper
 import com.walkearn.R
+import com.walkearn.data.URLFactory
+import com.walkearn.data.pojo.request.SignUpRequest
 import com.walkearn.databinding.BankDetailsFragmentBinding
 import com.walkearn.exception.ApplicationException
+import com.walkearn.ui.activity.IsolatedActivity
+import com.walkearn.ui.auth.viewmodel.LoginViewModel
 import com.walkearn.ui.base.BaseFragment
+import com.walkearn.utils.extension.trimmedText
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class BankDetailsFragment : BaseFragment<BankDetailsFragmentBinding>() {
+
+    private val loginViewModel: LoginViewModel by viewModels()
 
     override fun createViewBinding(
         inflater: LayoutInflater,
@@ -17,6 +30,11 @@ class BankDetailsFragment : BaseFragment<BankDetailsFragmentBinding>() {
         attachToRoot: Boolean
     ): BankDetailsFragmentBinding {
         return BankDetailsFragmentBinding.inflate(layoutInflater)
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        observeLiveData()
     }
 
     override fun bindData() {
@@ -40,6 +58,8 @@ class BankDetailsFragment : BaseFragment<BankDetailsFragmentBinding>() {
 
             validator.submit(editTextConfAccountNumber).checkEmpty()
                 .errorMessage(getString(R.string.validation_message_please_re_enter_account_number))
+                .matchString(editTextAccountNumber.trimmedText)
+                .errorMessage(getString(R.string.validation_account_number_mismatch))
                 .check()
 
             validator.submit(editTextAccountHolderName).checkEmpty()
@@ -50,12 +70,43 @@ class BankDetailsFragment : BaseFragment<BankDetailsFragmentBinding>() {
                 .errorMessage(getString(R.string.validation_message_please_enter_iban_number))
                 .check()
 
-            navigator.goBack()
+            callAddUpdateBankDetailsAPI()
 
 
         } catch (exception: ApplicationException) {
             showErrorMessage(exception.message)
         }
+    }
+
+    private fun callAddUpdateBankDetailsAPI()= with(binding) {
+        showLoader()
+        loginViewModel.addUpdateBank(SignUpRequest(
+            bankName = editTextBankName.trimmedText,
+            accountNumber = editTextConfAccountNumber.trimmedText,
+            accountHolderName = editTextAccountHolderName.trimmedText,
+            ibanNumber = editTextIBANNumber.trimmedText
+        ))
+    }
+
+    private fun observeLiveData() {
+        loginViewModel.addUpdateBankLiveData.observe(this, onChange = { responseBody ->
+            when (responseBody.responseCode) {
+                URLFactory.StatusCode.CODE_SUCCESS -> {
+                    hideLoader()
+                    activity?.apply {
+                        val intent = Intent()
+                        intent.putExtra("bankAddUpdateSuccess", responseBody.message)
+                        setResult(Activity.RESULT_OK, intent)
+                        finish()
+                    }
+                }
+
+                else -> {
+                    hideLoader()
+                    showErrorMessage(responseBody.message)
+                }
+            }
+        })
     }
 
     override fun setUpToolbar() = with(binding.customToolbar) {

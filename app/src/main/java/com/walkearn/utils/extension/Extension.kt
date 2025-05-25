@@ -145,7 +145,7 @@ fun Number?.currencyNumberFormatter(
     format: String = "#0,000",
     formatWithoutSuffix: String = "#,##0",
 ): String {
-    return DecimalFormat("₹ $format").format(
+    return DecimalFormat("BDT $format").format(
         this ?: 0
     )
 }

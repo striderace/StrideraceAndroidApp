@@ -1,18 +1,25 @@
 package com.walkearn.ui.auth.fragment
 
+import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.os.bundleOf
+import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.walkearn.R
+import com.walkearn.data.URLFactory
+import com.walkearn.data.pojo.response.GetSubscriptionListResponse
 import com.walkearn.data.response.HowItWorksResponse
-import com.walkearn.data.response.SubscriptionTypeResponse
 import com.walkearn.databinding.AuthSubscriptionFragmentBinding
+import com.walkearn.ui.activity.IsolatedActivity
 import com.walkearn.ui.auth.adapter.SubscriptionFeatureAdapter
 import com.walkearn.ui.auth.adapter.SubscriptionTypeAdapter
+import com.walkearn.ui.auth.viewmodel.LoginViewModel
 import com.walkearn.ui.base.BaseFragment
 import com.walkearn.ui.bottomsheet.SuccessBottomSheet
 import com.walkearn.utils.extension.hide
@@ -22,14 +29,30 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class SubscriptionFragment : BaseFragment<AuthSubscriptionFragmentBinding>() {
 
+    private val loginViewModel: LoginViewModel by viewModels()
+
     companion object {
         const val IS_FROM_SIGNUP = "isFromSignUp"
 
         fun createBundle(isFromSignUp: Boolean) = bundleOf(IS_FROM_SIGNUP to isFromSignUp)
     }
 
-    private val subscriptionTypeResponseList = ArrayList<SubscriptionTypeResponse>()
+    private var subscriptionTypeResponse = GetSubscriptionListResponse()
     private val howItWorksResponseList = ArrayList<HowItWorksResponse>()
+
+    private val subscriptionSuccessResult =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                result.data?.extras?.getString("subscriptionSuccess")?.let {
+                    activity?.apply {
+                        val intent = Intent()
+                        intent.putExtra("subscriptionSuccess", it)
+                        setResult(Activity.RESULT_OK, intent)
+                        finish()
+                    }
+                }
+            }
+        }
 
     private val getIsFromSignUp by lazy {
         arguments?.getBoolean(IS_FROM_SIGNUP)
@@ -49,7 +72,13 @@ class SubscriptionFragment : BaseFragment<AuthSubscriptionFragmentBinding>() {
         return AuthSubscriptionFragmentBinding.inflate(layoutInflater)
     }
 
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        observeLiveData()
+    }
+
     override fun bindData() {
+        getSubscriptionList()
         setUpRecyclerView()
         setUpData()
         setUpClickListener()
@@ -71,7 +100,11 @@ class SubscriptionFragment : BaseFragment<AuthSubscriptionFragmentBinding>() {
                     successBottomSheet.arguments = bundle
                     successBottomSheet.show(childFragmentManager, successBottomSheet.tag)
                 } else {
-                    navigator.goBack()
+                    navigator.loadActivity(
+                        IsolatedActivity::class.java, AuthAddSubscriptionFragment::class.java
+                    ).forResult(subscriptionSuccessResult).addBundle(
+                        AuthAddSubscriptionFragment.createBundle(subscriptionListResponse = subscriptionTypeResponse)
+                    ).start()
                 }
             }
         }
@@ -83,12 +116,16 @@ class SubscriptionFragment : BaseFragment<AuthSubscriptionFragmentBinding>() {
             successBottomSheet.arguments = bundle
             successBottomSheet.show(childFragmentManager, successBottomSheet.tag)
         }
+
+        subscriptionTypeAdapter.setOnItemClickListener {
+            subscriptionTypeResponse = it
+        }
     }
 
     private fun setUpRecyclerView() = with(binding) {
         recyclerViewSubscriptionType.apply {
             adapter = subscriptionTypeAdapter
-            layoutManager = GridLayoutManager(requireContext(), 2, RecyclerView.VERTICAL, false)
+            layoutManager = GridLayoutManager(requireContext(), 1, RecyclerView.VERTICAL, false)
         }
 
         recyclerView.apply {
@@ -99,56 +136,6 @@ class SubscriptionFragment : BaseFragment<AuthSubscriptionFragmentBinding>() {
 
     private fun setUpData() {
         if (getIsFromSignUp == true) binding.textViewSkip.show() else binding.textViewSkip.hide()
-        subscriptionTypeResponseList.clear()
-        subscriptionTypeResponseList.add(
-            SubscriptionTypeResponse(
-                subscriptionType = "Basic",
-                subscriptionAmount = "$5K",
-                subscriptionPercentage = "(0.4%)"
-            )
-        )
-        subscriptionTypeResponseList.add(
-            SubscriptionTypeResponse(
-                subscriptionType = "Silver",
-                subscriptionAmount = "$10K",
-                subscriptionPercentage = "(0.5%)"
-            )
-        )
-        subscriptionTypeResponseList.add(
-            SubscriptionTypeResponse(
-                subscriptionType = "Bronze",
-                subscriptionAmount = "$25K",
-                subscriptionPercentage = "(0.6%)"
-            )
-        )
-        subscriptionTypeResponseList.add(
-            SubscriptionTypeResponse(
-                subscriptionType = "Gold",
-                subscriptionAmount = "$50K",
-                subscriptionPercentage = "(0.7%)"
-            )
-        )
-        subscriptionTypeResponseList.add(
-            SubscriptionTypeResponse(
-                subscriptionType = "Diamond",
-                subscriptionAmount = "$100K",
-                subscriptionPercentage = "(0.75%)"
-            )
-        )
-        subscriptionTypeResponseList.add(
-            SubscriptionTypeResponse(
-                subscriptionType = "Platinum",
-                subscriptionAmount = "$250K",
-                subscriptionPercentage = "(0.8%)"
-            )
-        )
-        subscriptionTypeResponseList.add(
-            SubscriptionTypeResponse(
-                subscriptionType = "Platinum+",
-                subscriptionAmount = "$500K",
-                subscriptionPercentage = "(1%)"
-            )
-        )
         howItWorksResponseList.clear()
         howItWorksResponseList.add(
             HowItWorksResponse(
@@ -168,8 +155,33 @@ class SubscriptionFragment : BaseFragment<AuthSubscriptionFragmentBinding>() {
                 message = "Lorem Ipsum is simply dummy text of the printing and typesetting industry"
             )
         )
-        subscriptionTypeAdapter.setItems(subscriptionTypeResponseList, 1)
         subscriptionFeatureAdapter.setItems(howItWorksResponseList, 1)
+    }
+
+    private fun getSubscriptionList() {
+        showLoader()
+        loginViewModel.getSubscription()
+    }
+
+    private fun observeLiveData() {
+        loginViewModel.getSubscriptionLiveData.observe(this, onChange = { responseBody ->
+            when (responseBody.responseCode) {
+                URLFactory.StatusCode.CODE_SUCCESS -> {
+                    responseBody.data?.let {
+                        hideLoader()
+                        subscriptionTypeAdapter.setItems(it, 1)
+                        subscriptionTypeAdapter.items?.first()?.isSelected = true
+                        subscriptionTypeResponse =
+                            subscriptionTypeAdapter.items?.first() ?: subscriptionTypeResponse
+                    }
+                }
+
+                else -> {
+                    hideLoader()
+                    showErrorMessage(responseBody.message)
+                }
+            }
+        })
     }
 
     override fun setUpToolbar() = with(toolbar) {

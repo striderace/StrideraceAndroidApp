@@ -36,6 +36,7 @@ object URLFactory {
     object Method {
         const val USER = "user/"
         const val GENERAL = "general/"
+        const val SUBSCRIPTION = "subscription/"
         const val GET_KEYS_LIST = "${GENERAL}get_keys_list"
         const val LOGIN = "${USER}login"
         const val SIGN_UP = "${USER}signup"
@@ -49,6 +50,9 @@ object URLFactory {
         const val DELETE_ACCOUNT = "${USER}delete_account"
         const val EDIT_PROFILE = "${USER}edit_profile"
         const val GET_USER_DETAILS = "${USER}get_user"
+        const val ADD_UPDATE_BANK = "${USER}add_update_bank"
+        const val GET_SUBSCRIPTION = "${SUBSCRIPTION}get_subscription"
+        const val ADD_SUBSCRIPTION = "${SUBSCRIPTION}add_subscription"
     }
 
 }
