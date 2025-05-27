@@ -64,6 +64,12 @@ interface AuthenticationService {
     @POST(URLFactory.Method.GET_ADMIN_BANK_DETAILS)
     suspend fun getAdminBankDetails(): ResponseBody<AdminBankDetailsResponse>
 
+    @POST(URLFactory.Method.DO_KYC)
+    suspend fun doKyc(@Body request: SignUpRequest): ResponseBody<Any>
+
+    @POST(URLFactory.Method.SEND_WITHDRAW_REQUEST)
+    suspend fun sendWithDrawRequest(@Body request: SignUpRequest): ResponseBody<Any>
+
     @POST(URLFactory.Method.GET_SUBSCRIPTION)
     suspend fun getSubscription(): ResponseBody<ArrayList<GetSubscriptionListResponse>>
 

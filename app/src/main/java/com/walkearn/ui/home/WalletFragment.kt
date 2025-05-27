@@ -1,11 +1,18 @@
 package com.walkearn.ui.home
 
+import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.os.bundleOf
+import androidx.fragment.app.viewModels
 import com.walkearn.R
+import com.walkearn.data.URLFactory
 import com.walkearn.databinding.WalletFragmentBinding
+import com.walkearn.ui.activity.IsolatedActivity
+import com.walkearn.ui.auth.viewmodel.LoginViewModel
 import com.walkearn.ui.base.BaseFragment
 import com.walkearn.ui.bottomsheet.SuccessBottomSheet
 import com.walkearn.utils.extension.currencyNumberFormatter
@@ -15,6 +22,8 @@ import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class WalletFragment : BaseFragment<WalletFragmentBinding>() {
+
+    private val loginViewModel: LoginViewModel by viewModels()
 
     companion object {
         const val TOTAL_EARNED_COIN = "totalEarnedCoins"
@@ -42,10 +51,31 @@ class WalletFragment : BaseFragment<WalletFragmentBinding>() {
         arguments?.getFloat(TOTAL_WITHDRAW)
     }
 
+    private var successMessage: String? = null
+
+    private val withDrawSuccessResult =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                result.data?.extras?.getString("withDrawSuccess")?.let {
+                    activity?.apply {
+                        val intent = Intent()
+                        intent.putExtra("withDrawSuccess", it)
+                        setResult(Activity.RESULT_OK, intent)
+                        finish()
+                    }
+                }
+            }
+        }
+
     override fun createViewBinding(
         inflater: LayoutInflater, container: ViewGroup?, attachToRoot: Boolean
     ): WalletFragmentBinding {
         return WalletFragmentBinding.inflate(layoutInflater)
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        observeLiveData()
     }
 
     override fun bindData() = with(binding) {
@@ -56,13 +86,25 @@ class WalletFragment : BaseFragment<WalletFragmentBinding>() {
 
     private fun setClickListener() = with(binding) {
         buttonRequestWithdraw.setOnClickListener {
-            val successBottomSheet = SuccessBottomSheet()
-            val bundle = Bundle()
-            bundle.putBoolean("isForWithdraw", true)
-            successBottomSheet.arguments = bundle
-            successBottomSheet.show(childFragmentManager, successBottomSheet.tag)
-
-            //navigator.loadActivity(IsolatedActivity::class.java, WithdrawCoinFragment::class.java).start()
+            if (session.user?.isKyc == "1") {
+                navigator.loadActivity(
+                    IsolatedActivity::class.java, WithdrawCoinFragment::class.java
+                ).forResult(withDrawSuccessResult).start()
+            } else {
+                val successBottomSheet = SuccessBottomSheet {
+                    activity?.apply {
+                        val intent = Intent()
+                        intent.putExtra("withDrawSuccess", it)
+                        setResult(Activity.RESULT_OK, intent)
+                        finish()
+                    }
+                }
+                val bundle = Bundle()
+                bundle.putBoolean("isForWithdraw", true)
+                successBottomSheet.arguments = bundle
+                successBottomSheet.show(childFragmentManager, successBottomSheet.tag)
+            }
+            //
         }
     }
 
@@ -123,5 +165,25 @@ class WalletFragment : BaseFragment<WalletFragmentBinding>() {
         setOnBackButtonClickListener {
             navigator.goBack()
         }
+    }
+
+    private fun observeLiveData() {
+        loginViewModel.getUserDetailsLiveData.observe(this, onChange = { responseBody ->
+            when (responseBody.responseCode) {
+                URLFactory.StatusCode.CODE_SUCCESS -> {
+                    hideLoader()
+                    responseBody.data?.let {
+                        session.user = it
+                        session.userSession = it.token.toString()
+                        showMessage(successMessage.toString())
+                    }
+                }
+
+                else -> {
+                    hideLoader()
+                    showErrorMessage(responseBody.message)
+                }
+            }
+        })
     }
 }

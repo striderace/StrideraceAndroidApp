@@ -55,4 +55,14 @@ data class SignUpRequest(
     @SerializedName("subscription_id") var subscriptionId: String? = null,
 
     @SerializedName("image") var paymentSuccessImage: String? = null,
+
+    @SerializedName("country") var country: String? = null,
+
+    @SerializedName("address") var address: String? = null,
+
+    @SerializedName("dob") var dob: String? = null,
+
+    @SerializedName("upload_doc") var uploadKycDoc: String? = null,
+
+    @SerializedName("amount") var amount: String? = null,
 ) : Parcelable

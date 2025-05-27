@@ -1,13 +1,18 @@
 package com.walkearn.ui.home
 
+import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.fragment.app.viewModels
 import com.walkearn.R
+import com.walkearn.data.URLFactory
+import com.walkearn.data.pojo.request.SignUpRequest
 import com.walkearn.databinding.WithdrawCoinFragmentBinding
 import com.walkearn.exception.ApplicationException
+import com.walkearn.ui.auth.viewmodel.LoginViewModel
 import com.walkearn.ui.base.BaseFragment
-import com.walkearn.ui.bottomsheet.SuccessBottomSheet
 import com.walkearn.utils.extension.currencyNumberFormatter
 import com.walkearn.utils.extension.getFont
 import com.walkearn.utils.extension.trimmedText
@@ -17,10 +22,17 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class WithdrawCoinFragment : BaseFragment<WithdrawCoinFragmentBinding>() {
 
+    private val loginViewModel: LoginViewModel by viewModels()
+
     override fun createViewBinding(
         inflater: LayoutInflater, container: ViewGroup?, attachToRoot: Boolean
     ): WithdrawCoinFragmentBinding {
         return WithdrawCoinFragmentBinding.inflate(layoutInflater)
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        observeLiveData()
     }
 
     override fun bindData() {
@@ -34,7 +46,10 @@ class WithdrawCoinFragment : BaseFragment<WithdrawCoinFragmentBinding>() {
             validator.submit(editTextCoin).checkEmpty()
                 .errorMessage(getString(R.string.validation_please_enter_withdraw_coin)).check()
 
-            if (editTextCoin.trimmedText > session.user?.earning.toString()) {
+            if (editTextCoin.trimmedText > session.user?.earning.toString() || editTextCoin.trimmedText.startsWith(
+                    "0"
+                )
+            ) {
                 throw ApplicationException(getString(R.string.validation_please_enter_valid_withdraw_coin))
             }
 
@@ -57,11 +72,13 @@ class WithdrawCoinFragment : BaseFragment<WithdrawCoinFragmentBinding>() {
                 .errorMessage(getString(R.string.validation_message_please_enter_iban_number))
                 .check()
 
-            val successBottomSheet = SuccessBottomSheet()
+            callWithDrawRequestAPI()
+
+            /*val successBottomSheet = SuccessBottomSheet()
             val bundle = Bundle()
             bundle.putBoolean("isRequestSentForWithdraw", true)
             successBottomSheet.arguments = bundle
-            successBottomSheet.show(childFragmentManager, successBottomSheet.tag)
+            successBottomSheet.show(childFragmentManager, successBottomSheet.tag)*/
 
 
         } catch (exception: ApplicationException) {
@@ -109,5 +126,34 @@ class WithdrawCoinFragment : BaseFragment<WithdrawCoinFragmentBinding>() {
         setOnBackButtonClickListener {
             navigator.goBack()
         }
+    }
+
+    private fun callWithDrawRequestAPI() = with(binding) {
+        showLoader()
+        loginViewModel.sendWithDrawRequest(
+            SignUpRequest(
+                amount = editTextCoin.trimmedText
+            )
+        )
+    }
+
+    private fun observeLiveData() {
+        loginViewModel.sendWithDrawRequestLiveData.observe(this, onChange = { responseBody ->
+            when (responseBody.responseCode) {
+                URLFactory.StatusCode.CODE_SUCCESS -> {
+                    activity?.apply {
+                        val intent = Intent()
+                        intent.putExtra("withDrawSuccess", responseBody.message)
+                        setResult(Activity.RESULT_OK, intent)
+                        finish()
+                    }
+                }
+
+                else -> {
+                    hideLoader()
+                    showErrorMessage(responseBody.message)
+                }
+            }
+        })
     }
 }

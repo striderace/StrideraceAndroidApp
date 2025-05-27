@@ -53,6 +53,8 @@ object URLFactory {
         const val ADD_UPDATE_BANK = "${USER}add_update_bank"
         const val GET_TOTAL_STEP_EARN = "${USER}total_step_n_earn"
         const val GET_ADMIN_BANK_DETAILS = "${USER}get_admin_bank"
+        const val DO_KYC = "${USER}do_kyc"
+        const val SEND_WITHDRAW_REQUEST = "${USER}send_withdraw_request"
         const val GET_SUBSCRIPTION = "${SUBSCRIPTION}get_subscription"
         const val ADD_SUBSCRIPTION = "${SUBSCRIPTION}add_subscription"
     }

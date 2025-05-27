@@ -94,7 +94,7 @@ class SubscriptionFragment : BaseFragment<AuthSubscriptionFragmentBinding>() {
                 showErrorMessage(getString(R.string.validation_please_select_subscription_type))
             } else {
                 if (getIsFromSignUp == true) {
-                    val successBottomSheet = SuccessBottomSheet()
+                    val successBottomSheet = SuccessBottomSheet{}
                     val bundle = Bundle()
                     bundle.putBoolean("isSignUp", true)
                     successBottomSheet.arguments = bundle
@@ -110,7 +110,7 @@ class SubscriptionFragment : BaseFragment<AuthSubscriptionFragmentBinding>() {
         }
 
         textViewSkip.setOnClickListener {
-            val successBottomSheet = SuccessBottomSheet()
+            val successBottomSheet = SuccessBottomSheet{}
             val bundle = Bundle()
             bundle.putBoolean("isSignUp", true)
             successBottomSheet.arguments = bundle

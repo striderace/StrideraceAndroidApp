@@ -9,32 +9,50 @@ import android.telephony.TelephonyManager
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.fragment.app.viewModels
 import com.google.gson.Gson
 import com.nishith.photopicker.fileselector.MediaSelectHelper
 import com.nishith.photopicker.fileselector.MediaSelectHelper.Constant.CROP_SQUARE
 import com.nishith.photopicker.fileselector.MediaSelector
+import com.rktech.s3manager.S3Manager
+import com.rktech.s3manager.interfaces.S3SingleTransferListener
 import com.walkearn.R
+import com.walkearn.data.URLFactory
 import com.walkearn.data.pojo.CountryCode
+import com.walkearn.data.pojo.request.SignUpRequest
 import com.walkearn.databinding.VerifyIdentityFragmentBinding
 import com.walkearn.exception.ApplicationException
 import com.walkearn.ui.activity.IsolatedActivity
+import com.walkearn.ui.auth.viewmodel.LoginViewModel
 import com.walkearn.ui.base.BaseFragment
 import com.walkearn.ui.manager.ActivityStarter
+import com.walkearn.utils.DialogUtils
+import com.walkearn.utils.Formatter
 import com.walkearn.utils.countrycode.fragment.CountryCodeFragment
 import com.walkearn.utils.extension.hide
 import com.walkearn.utils.extension.loadImageFromServerAny
+import com.walkearn.utils.extension.trimmedText
 import dagger.hilt.android.AndroidEntryPoint
+import java.io.File
 import java.nio.charset.Charset
 import java.util.Locale
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
+
+    private val loginViewModel: LoginViewModel by viewModels()
 
     private var countryCode = "+91"
     private var countrySortName = "IN"
     private var countryName = "India"
     private var gson: Gson? = null
     private lateinit var mediaSelectHelper: MediaSelectHelper
+    private var selectDocImage: String? = null
+    private var signUpRequest = SignUpRequest()
+
+    @Inject
+    lateinit var s3Manager: S3Manager
 
     private val getContent =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -60,6 +78,7 @@ class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
         super.onCreate(savedInstanceState)
         gson = Gson()
         mediaSelectHelper = MediaSelectHelper(activity as IsolatedActivity)
+        observeLiveData()
     }
 
     override fun bindData() {
@@ -95,6 +114,18 @@ class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
             mediaSelectHelper.canSelectMultipleImages(false)
             mediaSelectHelper.selectOptionsForImagePicker(true, cropType = CROP_SQUARE)
         }
+
+        editTextDateOfBirth.setOnClickListener {
+            DialogUtils.getDatePickerDialog(
+                requireContext()
+            ) { formattedDate, _ ->
+                editTextDateOfBirth.setText(
+                    Formatter.format(
+                        formattedDate, Formatter.DD_MMM_YYYY, Formatter.YYYY_MM_DD
+                    )?.uppercase()
+                )
+            }.show(childFragmentManager, "")
+        }
     }
 
     private fun validate() = with(binding) {
@@ -119,7 +150,7 @@ class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
             validator.submit(editTextDateOfBirth).checkEmpty()
                 .errorMessage(getString(R.string.validation_please_select_date_of_birth)).check()
 
-            navigator.goBack()
+            uploadKycDocument()
 
 
         } catch (exception: ApplicationException) {
@@ -185,10 +216,68 @@ class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
         mediaSelectHelper.registerCallback(object : MediaSelector {
             override fun onImageUri(uri: Uri) {
                 uri.path?.let {
+                    selectDocImage = it
                     imageViewAdd.hide()
                     imageViewDocument.loadImageFromServerAny(it)
                 }
             }
         }, childFragmentManager)
+    }
+
+    private fun uploadKycDocument() {
+        showLoader()
+        selectDocImage?.let {
+            s3Manager.uploadFile(file = File(it),
+                directory = "user",
+                s3SingleTransferListener = object : S3SingleTransferListener {
+                    override fun onCompleted(fileName: String) {
+                        signUpRequest.uploadKycDoc = fileName
+                        callDoKycAPI()
+                    }
+
+                    override fun onError(id: Int, exception: Exception?) {
+                        hideLoader()
+                        showMessage("Failed to upload user image. Try again.")
+                    }
+
+                    override fun onProgress(progress: Int) {
+                        //
+                    }
+
+                })
+        } ?: run {
+            callDoKycAPI()
+        }
+    }
+
+    private fun callDoKycAPI() = with(binding) {
+        signUpRequest.fullName = editTextFullName.trimmedText
+        signUpRequest.countryCode = editTextCountryCode.trimmedText
+        signUpRequest.phone = editTextMobile.trimmedText
+        signUpRequest.country = editTextCountry.trimmedText
+        signUpRequest.address = editTextAddress.trimmedText
+        signUpRequest.dob = editTextDateOfBirth.trimmedText
+        loginViewModel.doKyc(signUpRequest)
+    }
+
+    private fun observeLiveData() {
+        loginViewModel.doKycLiveData.observe(this, onChange = { responseBody ->
+            when (responseBody.responseCode) {
+                URLFactory.StatusCode.CODE_SUCCESS -> {
+                    hideLoader()
+                    activity?.apply {
+                        val intent = Intent()
+                        intent.putExtra("kycSuccess", responseBody.message)
+                        setResult(Activity.RESULT_OK, intent)
+                        finish()
+                    }
+                }
+
+                else -> {
+                    hideLoader()
+                    showErrorMessage(responseBody.message)
+                }
+            }
+        })
     }
 }

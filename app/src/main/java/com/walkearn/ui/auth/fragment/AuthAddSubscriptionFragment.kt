@@ -99,7 +99,6 @@ class AuthAddSubscriptionFragment : BaseFragment<AuthAddSubscriptionFragmentBind
     }
 
     private fun callAddSubscriptionAPI() {
-        showLoader()
         signUpRequest.subscriptionId = getSubscriptionListResponse?.id.toString()
         loginViewModel.addSubscription(signUpRequest)
     }
@@ -171,6 +170,7 @@ class AuthAddSubscriptionFragment : BaseFragment<AuthAddSubscriptionFragmentBind
     }
 
     private fun uploadPaymentScreenShot() {
+        showLoader()
         paymentSuccessImage?.let {
             s3Manager.uploadFile(file = File(it),
                 directory = "subscription",

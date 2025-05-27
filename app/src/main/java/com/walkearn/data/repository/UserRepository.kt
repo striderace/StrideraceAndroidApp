@@ -29,6 +29,8 @@ interface UserRepository {
     suspend fun addUpdateBank(request: SignUpRequest): DataWrapper<Any>
     suspend fun getTotalStepEarn(): DataWrapper<TotalStepEarnResponse>
     suspend fun getAdminBankDetails(): DataWrapper<AdminBankDetailsResponse>
+    suspend fun doKyc(request: SignUpRequest): DataWrapper<Any>
+    suspend fun sendWithDrawRequest(request: SignUpRequest): DataWrapper<Any>
     suspend fun getSubscription(): DataWrapper<ArrayList<GetSubscriptionListResponse>>
     suspend fun addSubscription(request: SignUpRequest): DataWrapper<Any>
 

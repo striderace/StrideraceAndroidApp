@@ -1,8 +1,11 @@
 package com.walkearn.ui.bottomsheet
 
+import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.viewModels
 import com.walkearn.R
 import com.walkearn.data.URLFactory
@@ -20,9 +23,19 @@ import com.walkearn.utils.extension.show
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
-class SuccessBottomSheet : BaseDialogFragment<SuccessDialogBinding>() {
+class SuccessBottomSheet(onKycSuccess: (message: String) -> Unit) : BaseDialogFragment<SuccessDialogBinding>() {
 
     private val loginViewModel: LoginViewModel by viewModels()
+
+    private val kycSuccessResult =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                result.data?.extras?.getString("kycSuccess")?.let {
+                    onKycSuccess.invoke(it)
+                    dismiss()
+                }
+            }
+        }
 
     var bundle = Bundle()
     override fun createViewBinding(
@@ -94,8 +107,9 @@ class SuccessBottomSheet : BaseDialogFragment<SuccessDialogBinding>() {
         buttonBackToLogin.setOnClickListener {
             when {
                 bundle.getBoolean("isForWithdraw") -> {
-                    navigator.loadActivity(IsolatedActivity::class.java,VerifyIdentityFragment::class.java).start()
-                    dismiss()
+                    navigator.loadActivity(
+                        IsolatedActivity::class.java, VerifyIdentityFragment::class.java
+                    ).forResult(kycSuccessResult).start()
                 }
 
                 bundle.getBoolean("isRequestSentForWithdraw") -> {

@@ -149,6 +149,22 @@ class LoginViewModel @Inject constructor(private val userRepository: UserReposit
         }
     }
 
+    val doKycLiveData = APILiveData<Any>()
+    fun doKyc(request: SignUpRequest) {
+        viewModelScope.launch {
+            val result = userRepository.doKyc(request)
+            doKycLiveData.value = result
+        }
+    }
+
+    val sendWithDrawRequestLiveData = APILiveData<Any>()
+    fun sendWithDrawRequest(request: SignUpRequest) {
+        viewModelScope.launch {
+            val result = userRepository.sendWithDrawRequest(request)
+            sendWithDrawRequestLiveData.value = result
+        }
+    }
+
     val getSubscriptionLiveData = APILiveData<ArrayList<GetSubscriptionListResponse>>()
     fun getSubscription() {
         viewModelScope.launch {

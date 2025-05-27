@@ -4,6 +4,7 @@ import CommonUtils
 import PermissionManager
 import Permissions
 import android.animation.ValueAnimator
+import android.app.Activity
 import android.app.Activity.RESULT_OK
 import android.content.Intent
 import android.os.Bundle
@@ -14,6 +15,7 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.viewModels
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
@@ -1669,7 +1671,16 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.Perm
     private val SYNC_INTERVAL = 2 * 60 * 1000L  // Sync with Google Fit every 2 minutes
     private var lastSyncTime = 0L
 
-    private var totalBalance: Float ?= null
+    private var totalBalance: Float? = null
+
+    private val withDrawSuccessResult =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == RESULT_OK) {
+                result.data?.extras?.getString("withDrawSuccess")?.let {
+                    showMessage(it)
+                }
+            }
+        }
 
     override fun createViewBinding(
         inflater: LayoutInflater, container: ViewGroup?, attachToRoot: Boolean
@@ -2291,7 +2302,7 @@ class HomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.Perm
                         totalAvailableCoin = session.user?.earning ?: 0F,
                         totalWithdrawCoin = 0F
                     )
-                ).start()
+                ).forResult(withDrawSuccessResult).start()
         }
 
         layoutReferEarn.setOnClickListener {

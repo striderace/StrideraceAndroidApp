@@ -84,6 +84,24 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
             }
         }
 
+    private val kycSuccessResult =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                result.data?.extras?.getString("kycSuccess")?.let {
+                    showMessage(it)
+                }
+            }
+        }
+
+    private val withDrawSuccessResult =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                result.data?.extras?.getString("withDrawSuccess")?.let {
+                    showMessage(it)
+                }
+            }
+        }
+
     override fun createViewBinding(
         inflater: LayoutInflater, container: ViewGroup?, attachToRoot: Boolean
     ): ProfileFragmentBinding {
@@ -116,8 +134,8 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
                         message = "Upgrade to earn more per step!"
                     ),
                     ProfileGeneralData(
-                        icon = R.drawable.ic_pending,
-                        title = "KYC Pending",
+                        icon = if (session.user?.isKyc == "1") R.drawable.image_confirmed else R.drawable.ic_pending,
+                        title = if (session.user?.isKyc == "1") "KYC" else "KYC Pending",
                         message = "Required for secure withdrawals."
                     ),
                     ProfileGeneralData(
@@ -159,7 +177,7 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
     private fun setClickListener() = with(binding) {
         textViewWithdraw.setOnClickListener {
             navigator.loadActivity(IsolatedActivity::class.java, WithdrawCoinFragment::class.java)
-                .start()
+                .forResult(withDrawSuccessResult).start()
         }
 
         textViewEditProfile.setOnClickListener {
@@ -184,7 +202,7 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
                 "KYC Pending" -> {
                     navigator.loadActivity(
                         IsolatedActivity::class.java, VerifyIdentityFragment::class.java
-                    ).start()
+                    ).forResult(kycSuccessResult).start()
                 }
 
                 "Refer & Earn" -> {
@@ -254,7 +272,7 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
         profileLogoutAndDeleteAdapter.setOnItemClickListener {
             when (it.title) {
                 "Delete Account" -> {
-                    val successBottomSheet = SuccessBottomSheet()
+                    val successBottomSheet = SuccessBottomSheet{}
                     val bundle = Bundle()
                     bundle.putBoolean("isForDeleteAccount", true)
                     successBottomSheet.arguments = bundle
@@ -262,7 +280,7 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
                 }
 
                 "Logout" -> {
-                    val successBottomSheet = SuccessBottomSheet()
+                    val successBottomSheet = SuccessBottomSheet{}
                     val bundle = Bundle()
                     bundle.putBoolean("isForLogout", true)
                     successBottomSheet.arguments = bundle

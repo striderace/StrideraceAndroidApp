@@ -139,7 +139,7 @@ class CreatePasswordFragment : BaseFragment<AuthCreatePasswordFragmentBinding>()
             when (responseBody.responseCode) {
                 URLFactory.StatusCode.CODE_SUCCESS -> {
                     hideLoader()
-                    val successBottomSheet = SuccessBottomSheet()
+                    val successBottomSheet = SuccessBottomSheet{}
                     val bundle = Bundle()
                     bundle.putBoolean("isSignUp", false)
                     successBottomSheet.arguments = bundle

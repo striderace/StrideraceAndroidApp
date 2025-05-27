@@ -16,6 +16,22 @@
     <string name="label_take_video">Take Video</string>
     <string name="label_select_video">Select Video</string>
 
+    <string name="years_ago">yrs ago</string>
+    <string name="year_ago">yr ago</string>
+    <string name="months_ago">mths ago</string>
+    <string name="month_ago">mth ago</string>
+    <string name="weeks_ago">wks ago</string>
+    <string name="week_ago">wk ago</string>
+    <string name="days_ago">days ago</string>
+    <string name="day_ago">day ago</string>
+    <string name="hours_ago">hrs ago</string>
+    <string name="hour_ago">hr ago</string>
+    <string name="minutes_ago">mins ago</string>
+    <string name="minute_ago">min ago</string>
+    <string name="seconds_ago">sec ago</string>
+    <string name="second_ago">sec ago</string>
+    <string name="just_now">Just now</string>
+
     <string name="btn_ok">Ok</string>
     <string name="btn_cancel">Cancel</string>
     <string name="label_by_clicking_you_agree_to_terms_of_services_amp_nprivacy_policy">By Clicking you agree to Terms of Services &amp;\nPrivacy Policy</string>
@@ -138,5 +154,6 @@
     <string name="validation_please_enter_valid_withdraw_coin">Please enter valid withdraw coin</string>
     <string name="hint_swift_code">Swift Code</string>
     <string name="validation_please_enter_swift_code">Please enter swift code</string>
+    <string name="label_select_date">Select Date</string>
 
 </resources>

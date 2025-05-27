@@ -208,6 +208,7 @@ class EditProfileFragment : BaseFragment<EditProfileFragmentBinding>() {
     }
 
     private fun uploadUserImage() {
+        showLoader()
         userImage?.let {
             s3Manager.uploadFile(file = File(it),
                 directory = "user",
@@ -233,7 +234,6 @@ class EditProfileFragment : BaseFragment<EditProfileFragmentBinding>() {
     }
 
     private fun callEditProfileAPI() = with(binding) {
-        showLoader()
         signUpRequest.fullName = editTextFullName.trimmedText
         signUpRequest.shortCode = countrySortName
         signUpRequest.countryCode = editTextCountryCode.trimmedText

@@ -172,7 +172,7 @@ class OTPVerificationFragment : BaseFragment<AuthOtpVerificationFragmentBinding>
                         hideLoader()
                         session.user = it
                         session.userSession = it.token.toString()
-                        val successBottomSheet = SuccessBottomSheet()
+                        val successBottomSheet = SuccessBottomSheet{}
                         val bundle = Bundle()
                         bundle.putBoolean("isSignUp", true)
                         successBottomSheet.arguments = bundle

@@ -83,6 +83,14 @@ class UserLiveDataSource @Inject constructor(private val authenticationService: 
         return execute { authenticationService.getAdminBankDetails() }
     }
 
+    override suspend fun doKyc(request: SignUpRequest): DataWrapper<Any> {
+        return execute { authenticationService.doKyc(request) }
+    }
+
+    override suspend fun sendWithDrawRequest(request: SignUpRequest): DataWrapper<Any> {
+        return execute { authenticationService.sendWithDrawRequest(request) }
+    }
+
     override suspend fun getSubscription(): DataWrapper<ArrayList<GetSubscriptionListResponse>> {
         return execute { authenticationService.getSubscription() }
     }
