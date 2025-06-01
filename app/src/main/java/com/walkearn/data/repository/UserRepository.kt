@@ -2,6 +2,7 @@ package com.walkearn.data.repository
 
 import com.walkearn.data.pojo.DataWrapper
 import com.walkearn.data.pojo.User
+import com.walkearn.data.pojo.request.AddStepRequest
 import com.walkearn.data.pojo.request.LoginRequest
 import com.walkearn.data.pojo.request.SignUpRequest
 import com.walkearn.data.pojo.response.AdminBankDetailsResponse
@@ -22,6 +23,7 @@ interface UserRepository {
     suspend fun resetPassword(request: SignUpRequest): DataWrapper<Any>
     suspend fun contactUs(request: SignUpRequest): DataWrapper<Any>
     suspend fun changePassword(request: SignUpRequest): DataWrapper<Any>
+    suspend fun addSteps(request: AddStepRequest): DataWrapper<Any>
     suspend fun logout(): DataWrapper<Any>
     suspend fun deleteAccount(): DataWrapper<Any>
     suspend fun editProfile(request: SignUpRequest): DataWrapper<User>

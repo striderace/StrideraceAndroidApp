@@ -2,6 +2,7 @@ package com.walkearn.data.datasource
 
 import com.walkearn.data.pojo.DataWrapper
 import com.walkearn.data.pojo.User
+import com.walkearn.data.pojo.request.AddStepRequest
 import com.walkearn.data.pojo.request.LoginRequest
 import com.walkearn.data.pojo.request.SignUpRequest
 import com.walkearn.data.pojo.response.AdminBankDetailsResponse
@@ -53,6 +54,10 @@ class UserLiveDataSource @Inject constructor(private val authenticationService: 
 
     override suspend fun changePassword(request: SignUpRequest): DataWrapper<Any> {
         return execute { authenticationService.changePassword(request) }
+    }
+
+    override suspend fun addSteps(request: AddStepRequest): DataWrapper<Any> {
+        return execute { authenticationService.addSteps(request) }
     }
 
     override suspend fun logout(): DataWrapper<Any> {

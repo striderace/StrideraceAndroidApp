@@ -57,6 +57,12 @@ class AppPreferences @Inject constructor(context: Context) {
         editor.apply()
     }
 
+    fun putInt(name: String, value: Int) {
+        val editor = sharedPreferences.edit()
+        editor!!.putInt(name, value)
+        editor.apply()
+    }
+
     fun getFloat(name: String): Float {
         return sharedPreferences.getFloat(name, 0f)
     }

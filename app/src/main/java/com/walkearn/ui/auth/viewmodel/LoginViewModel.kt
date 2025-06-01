@@ -2,6 +2,7 @@ package com.walkearn.ui.auth.viewmodel
 
 import androidx.lifecycle.viewModelScope
 import com.walkearn.data.pojo.User
+import com.walkearn.data.pojo.request.AddStepRequest
 import com.walkearn.data.pojo.request.LoginRequest
 import com.walkearn.data.pojo.request.SignUpRequest
 import com.walkearn.data.pojo.response.AdminBankDetailsResponse
@@ -90,6 +91,14 @@ class LoginViewModel @Inject constructor(private val userRepository: UserReposit
         viewModelScope.launch {
             val result = userRepository.changePassword(request)
             changePasswordLiveData.value = result
+        }
+    }
+
+    val addStepsLiveData = APILiveData<Any>()
+    fun addSteps(request: AddStepRequest) {
+        viewModelScope.launch {
+            val result = userRepository.addSteps(request)
+            addStepsLiveData.value = result
         }
     }
 
