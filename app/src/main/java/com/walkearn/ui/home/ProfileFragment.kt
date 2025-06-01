@@ -1,11 +1,14 @@
 package com.walkearn.ui.home
 
 import android.app.Activity
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.viewModels
+import com.walkearn.BuildConfig
 import com.walkearn.R
 import com.walkearn.data.URLFactory
 import com.walkearn.data.response.ProfileGeneralData
@@ -176,8 +179,16 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
 
     private fun setClickListener() = with(binding) {
         textViewWithdraw.setOnClickListener {
-            navigator.loadActivity(IsolatedActivity::class.java, WithdrawCoinFragment::class.java)
-                .forResult(withDrawSuccessResult).start()
+            if (session.user?.isKyc == "1") {
+                navigator.loadActivity(IsolatedActivity::class.java, WithdrawCoinFragment::class.java)
+                    .forResult(withDrawSuccessResult).start()
+            } else {
+                val successBottomSheet = SuccessBottomSheet {}
+                val bundle = Bundle()
+                bundle.putBoolean("isFromProfileKyc", true)
+                successBottomSheet.arguments = bundle
+                successBottomSheet.show(childFragmentManager, successBottomSheet.tag)
+            }
         }
 
         textViewEditProfile.setOnClickListener {
@@ -219,6 +230,26 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
                     navigator.loadActivity(
                         IsolatedActivity::class.java, ChangePasswordFragment::class.java
                     ).forResult(changePasswordSuccessResult).start()
+                }
+
+                "Rate App" -> {
+                    startActivity(
+                        Intent(
+                            Intent.ACTION_VIEW,
+                            Uri.parse("https://play.google.com/store/apps/details?id=${BuildConfig.APPLICATION_ID}")
+                        )
+                    )
+                }
+
+                "Share App" -> {
+                    val shareIntent = Intent(Intent.ACTION_SEND)
+                    shareIntent.type = "text/plain"
+                    shareIntent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.app_name))
+                    var shareMessage = "Let me recommend you this application\n\n"
+                    shareMessage =
+                        "${shareMessage}https://play.google.com/store/apps/details?id=${BuildConfig.APPLICATION_ID}".trimIndent()
+                    shareIntent.putExtra(Intent.EXTRA_TEXT, shareMessage)
+                    startActivity(Intent.createChooser(shareIntent, "Select one"))
                 }
 
                 "Contact Us" -> {

@@ -15,6 +15,8 @@ import com.walkearn.ui.auth.viewmodel.LoginViewModel
 import com.walkearn.ui.base.BaseFragment
 import com.walkearn.utils.extension.currencyNumberFormatter
 import com.walkearn.utils.extension.getFont
+import com.walkearn.utils.extension.hide
+import com.walkearn.utils.extension.show
 import com.walkearn.utils.extension.trimmedText
 import com.walkearn.utils.textdecorator.TextDecorator
 import dagger.hilt.android.AndroidEntryPoint
@@ -93,6 +95,15 @@ class WithdrawCoinFragment : BaseFragment<WithdrawCoinFragmentBinding>() {
     }
 
     private fun setUpData() = with(binding) {
+        if (session.user?.bankName.isNullOrEmpty()) {
+            layoutBankDetails.hide()
+            buttonRequestWithdraw.hide()
+            textViewAddBankDetailsMessage.show()
+        } else {
+            layoutBankDetails.show()
+            buttonRequestWithdraw.show()
+            textViewAddBankDetailsMessage.hide()
+        }
         textViewTotalBalance.text =
             String.format("%s Total Available", session.user?.earning.currencyNumberFormatter())
         editTextCoin.setText(session.user?.earning.toString())

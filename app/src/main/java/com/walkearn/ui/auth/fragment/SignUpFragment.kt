@@ -282,6 +282,7 @@ class SignUpFragment : BaseFragment<AuthFragmentSignupBinding>() {
         signUpRequest.password = editTextConfirmPassword.trimmedText
         signUpRequest.deviceType = "A"
         signUpRequest.deviceId = "0"
+        signUpRequest.referralCode = editTextReferralCode.trimmedText
     }
 
     private fun callCheckDuplicationAPI() = with(binding) {

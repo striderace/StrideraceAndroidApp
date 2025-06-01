@@ -1,7 +1,13 @@
 package com.walkearn.ui.home
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context.CLIPBOARD_SERVICE
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import android.widget.Toast
+import com.walkearn.BuildConfig
 import com.walkearn.R
 import com.walkearn.data.response.HowItWorksResponse
 import com.walkearn.databinding.ReferAndEarnFragmentBinding
@@ -17,9 +23,7 @@ class ReferAndEarnFragment : BaseFragment<ReferAndEarnFragmentBinding>() {
     }
 
     override fun createViewBinding(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        attachToRoot: Boolean
+        inflater: LayoutInflater, container: ViewGroup?, attachToRoot: Boolean
     ): ReferAndEarnFragmentBinding {
         return ReferAndEarnFragmentBinding.inflate(layoutInflater)
     }
@@ -53,15 +57,44 @@ class ReferAndEarnFragment : BaseFragment<ReferAndEarnFragmentBinding>() {
     }
 
     private fun setClickListener() = with(binding) {
+        buttonInViteNow.setOnClickListener {
+            inviteUser()
+        }
 
+        textViewReferralCode.setOnClickListener {
+            copyCode()
+        }
+    }
+
+    private fun inviteUser() {
+        val message = StringBuilder().apply {
+            append("Hello, 👋\n\n")
+            append("Please refer my code to earn more 🎉\n\n")
+            append("Referral Code: ${session.user?.referralCode}\n\n")
+            append("Download the ${getString(R.string.app_name)} now.\n\n")
+            append("Play Store: https://play.google.com/store/apps/details?id=${BuildConfig.APPLICATION_ID}\n") // Replace with your actual package name
+        }.toString()
+        val sendIntent = Intent().apply {
+            action = Intent.ACTION_SEND
+            putExtra(Intent.EXTRA_TEXT, message)
+            type = "text/*"
+        }
+        startActivity(Intent.createChooser(sendIntent, "Invite Now"))
+    }
+
+    private fun copyCode() = with(binding) {
+        val textToCopy = textViewReferralCode.text.toString()
+        val clipboard = requireContext().getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
+        val clip = ClipData.newPlainText("Copied Text", textToCopy)
+        clipboard.setPrimaryClip(clip)
+        Toast.makeText(requireContext(), "Text copied to clipboard!", Toast.LENGTH_SHORT).show()
     }
 
     override fun setUpToolbar() = with(binding.customToolbar) {
         toolbar.showToolbar(false)
 
         setToolbarColor(android.R.color.transparent).showBackButton(true)
-            .setBackButtonIcon(R.drawable.ic_back)
-            .build()
+            .setBackButtonIcon(R.drawable.ic_back).build()
 
         setOnBackButtonClickListener {
             navigator.goBack()

@@ -65,4 +65,6 @@ data class SignUpRequest(
     @SerializedName("upload_doc") var uploadKycDoc: String? = null,
 
     @SerializedName("amount") var amount: String? = null,
+
+    @SerializedName("referral_code") var referralCode: String? = null,
 ) : Parcelable

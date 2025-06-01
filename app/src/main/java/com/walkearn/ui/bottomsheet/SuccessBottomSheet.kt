@@ -1,7 +1,6 @@
 package com.walkearn.ui.bottomsheet
 
 import android.app.Activity
-import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -23,7 +22,8 @@ import com.walkearn.utils.extension.show
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
-class SuccessBottomSheet(onKycSuccess: (message: String) -> Unit) : BaseDialogFragment<SuccessDialogBinding>() {
+class SuccessBottomSheet(onKycSuccess: (message: String) -> Unit) :
+    BaseDialogFragment<SuccessDialogBinding>() {
 
     private val loginViewModel: LoginViewModel by viewModels()
 
@@ -65,7 +65,7 @@ class SuccessBottomSheet(onKycSuccess: (message: String) -> Unit) : BaseDialogFr
                 buttonBackToLogin.text = "Explore App"
             }
 
-            bundle.getBoolean("isForWithdraw") -> {
+            bundle.getBoolean("isForWithdraw") || bundle.getBoolean("isFromProfileKyc") -> {
                 buttonCancel.show()
                 imageViewSuccess.loadImageFromServerAny(R.drawable.ic_star)
                 textViewSuccess.text = "Withdraw the Coin?"
@@ -110,6 +110,10 @@ class SuccessBottomSheet(onKycSuccess: (message: String) -> Unit) : BaseDialogFr
                     navigator.loadActivity(
                         IsolatedActivity::class.java, VerifyIdentityFragment::class.java
                     ).forResult(kycSuccessResult).start()
+                }
+
+                bundle.getBoolean("isFromProfileKyc") -> {
+                    dismiss()
                 }
 
                 bundle.getBoolean("isRequestSentForWithdraw") -> {
