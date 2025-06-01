@@ -6,6 +6,7 @@ import android.view.View
 import com.walkearn.R
 import com.walkearn.databinding.HomeAcitivtyBinding
 import com.walkearn.ui.base.BaseActivity
+import com.walkearn.ui.home.NewHomeFragment
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -25,7 +26,7 @@ class HomeActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setUpToolbar()
-        load(HomeFragment::class.java).replace(false)
+        load(NewHomeFragment::class.java).replace(false)
     }
 
     private fun setUpToolbar() = with(homeAcitivtyBinding) {

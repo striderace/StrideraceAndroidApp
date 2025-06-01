@@ -3,6 +3,7 @@ package com.walkearn.data.service
 import com.walkearn.data.URLFactory
 import com.walkearn.data.pojo.ResponseBody
 import com.walkearn.data.pojo.User
+import com.walkearn.data.pojo.request.AddStepRequest
 import com.walkearn.data.pojo.request.LoginRequest
 import com.walkearn.data.pojo.request.SignUpRequest
 import com.walkearn.data.pojo.response.AdminBankDetailsResponse
@@ -42,6 +43,9 @@ interface AuthenticationService {
 
     @POST(URLFactory.Method.CHANGE_PASSWORD)
     suspend fun changePassword(@Body request: SignUpRequest): ResponseBody<Any>
+
+    @POST(URLFactory.Method.ADD_STEPS)
+    suspend fun addSteps(@Body request: AddStepRequest): ResponseBody<Any>
 
     @POST(URLFactory.Method.LOGOUT)
     suspend fun logout(): ResponseBody<Any>

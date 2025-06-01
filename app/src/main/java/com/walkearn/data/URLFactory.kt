@@ -48,6 +48,7 @@ object URLFactory {
         const val CHANGE_PASSWORD = "${USER}change_password"
         const val LOGOUT = "${USER}logout"
         const val DELETE_ACCOUNT = "${USER}delete_account"
+        const val ADD_STEPS = "${USER}add_step"
         const val EDIT_PROFILE = "${USER}edit_profile"
         const val GET_USER_DETAILS = "${USER}get_user"
         const val ADD_UPDATE_BANK = "${USER}add_update_bank"

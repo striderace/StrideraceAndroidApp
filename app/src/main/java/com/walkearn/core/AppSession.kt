@@ -43,9 +43,23 @@ constructor(
         set(userSession) = appPreferences.putString(Session.USER_SESSION, userSession)
 
 
+    override var lastSessionDate: String
+        get() = appPreferences.getString(Session.LAST_SESSION_DATE)
+        set(lastSessionDate) = appPreferences.putString(Session.LAST_SESSION_DATE, lastSessionDate)
+
+
     override var userId: String
         get() = appPreferences.getString(Session.USER_ID)
         set(userId) = appPreferences.putString(Session.USER_ID, userId)
+
+
+    override var sessionStepCount: Float
+        get() = appPreferences.getFloat(Session.SESSION_STEP_COUNT)
+        set(sessionStepCount) = appPreferences.putFloat(Session.SESSION_STEP_COUNT, sessionStepCount)
+
+    override var totalStepCountFromAPI: Int
+        get() = appPreferences.getInt(Session.TOTAL_STEPS_FROM_API)
+        set(totalStepCountFromAPI) = appPreferences.putInt(Session.TOTAL_STEPS_FROM_API, totalStepCountFromAPI)
 
 
     override/* open below comment after Firebase integration *///token = FirebaseInstanceId.getInstance().getToken();

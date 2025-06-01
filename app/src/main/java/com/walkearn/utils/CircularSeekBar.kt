@@ -21,9 +21,6 @@ import androidx.core.content.res.ResourcesCompat
 import com.walkearn.R
 import kotlin.math.*
 
-/**
- * @author Alexander Malishev
- */
 class CircularSeekBar @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
@@ -407,6 +404,7 @@ class CircularSeekBar @JvmOverloads constructor(
     }
 
     override fun onTouch(view: View, motionEvent: MotionEvent): Boolean {
+        return true
         val x = motionEvent.x - mOvalRect.centerX()
         val y = motionEvent.y - mOvalRect.centerY()
         return when (motionEvent.action) {
