@@ -6,35 +6,34 @@ import Permissions
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.animation.ValueAnimator
-import android.app.Activity
 import android.app.Activity.RESULT_OK
+import android.content.ComponentName
+import android.content.Context
 import android.content.Intent
+import android.content.ServiceConnection
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
+import android.os.IBinder
 import android.os.Looper
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import android.view.animation.AccelerateDecelerateInterpolator
 import android.view.animation.DecelerateInterpolator
-import android.view.animation.LinearInterpolator
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.RequiresApi
 import androidx.fragment.app.viewModels
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
-import com.google.android.gms.fitness.Fitness
 import com.google.android.gms.fitness.FitnessOptions
-import com.google.android.gms.fitness.data.*
-import com.google.android.gms.fitness.request.OnDataPointListener
-import com.google.android.gms.fitness.request.SensorRequest
-import com.google.android.gms.fitness.result.DataReadResponse
-import com.google.android.gms.tasks.OnSuccessListener
+import com.google.android.gms.fitness.data.DataType
 import com.walkearn.R
 import com.walkearn.data.URLFactory
 import com.walkearn.data.pojo.FitnessDataResponseModel
 import com.walkearn.data.pojo.request.AddStepRequest
 import com.walkearn.databinding.HomeFragmentBinding
+import com.walkearn.di.App
 import com.walkearn.ui.activity.IsolatedActivity
 import com.walkearn.ui.auth.fragment.SubscriptionFragment
 import com.walkearn.ui.auth.viewmodel.LoginViewModel
@@ -43,49 +42,114 @@ import com.walkearn.utils.extension.getFont
 import com.walkearn.utils.extension.loadImageFromServerAny
 import com.walkearn.utils.textdecorator.TextDecorator
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
-import java.util.Calendar
 import java.util.Date
 import java.util.Locale
-import java.util.concurrent.TimeUnit
 import javax.annotation.Nullable
 import kotlin.math.abs
 
-// Key improvements for smoother step updates
-
 @AndroidEntryPoint
-class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.PermissionListener, OnSuccessListener<Any> {
+class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.PermissionListener {
 
     private val loginViewModel: LoginViewModel by viewModels()
-
     private val TAG = "HomeFragment"
+
+    // Google Fit
     private var fitnessOptions: FitnessOptions? = null
-    private var fitnessDataResponseModel: FitnessDataResponseModel? = null
-    private var historyStepCount = 0f
-    private var realtimeStepCount = 0f
-    private var lastDisplayedTotal = 0f
-    private var sensorRegistered = false
-    private var baselineSteps = 0f
-    private var currentDate: String = ""
+    private val GOOGLE_FIT_PERMISSIONS_REQUEST_CODE = 1
 
+    // Service connection
+    private var stepTrackingService: StepTrackingService? = null
+    private var isServiceBound = false
+
+    // UI update
     private val handler = Handler(Looper.getMainLooper())
-    private var isHandlerRunning = false
-
-    // Improved step tracking variables
-    private var totalPendingSteps = 0f
-    private var lastProcessedSteps = 0f
-    private var currentlyAnimating = false
+    private var lastDisplayedSteps = 0f
     private var stepAnimator: ValueAnimator? = null
-
-    private var sensorListener: OnDataPointListener? = null
-    private var sessionActive = false
     private val sessionStepLimit = 200f
 
-    private val UPDATE_INTERVAL_MS = 100L // Balanced update interval
+    // Data
     private var totalBalance: Float? = null
+    private var fitnessDataResponseModel: FitnessDataResponseModel? = null
 
-    // Google Fit permission request code
-    private val GOOGLE_FIT_PERMISSIONS_REQUEST_CODE = 1
+    private val serviceConnection = object : ServiceConnection {
+        override fun onServiceConnected(name: ComponentName?, service: IBinder?) {
+            Log.d(TAG, "Service connected")
+            val binder = service as StepTrackingService.LocalBinder
+            stepTrackingService = binder.getService()
+            isServiceBound = true
+
+            // Initialize fitness if available
+            if (fitnessOptions != null) {
+                stepTrackingService?.initializeFitness(fitnessOptions!!, getGoogleAccount())
+            }
+
+            // Sync UI with service state
+            //if (isAdded && !isDetached){
+                syncUIWithService()
+
+           // }
+
+            // Set up callbacks
+            setupServiceCallbacks()
+        }
+
+        override fun onServiceDisconnected(name: ComponentName?) {
+            Log.d(TAG, "Service disconnected")
+            stepTrackingService = null
+            isServiceBound = false
+            // Don't change global state here - let service handle its own lifecycle
+        }
+    }
+
+    private fun syncUIWithService() {
+        stepTrackingService?.let { service ->
+            val serviceSessionActive = service.isSessionActive()
+            val currentServiceSteps = service.getCurrentStepCount()
+
+            // Update session with service data
+            session.sessionStepCount = currentServiceSteps
+
+            // Update UI state based on service state
+            binding.imageViewPlayPause.isSelected = serviceSessionActive
+            updateStepCountUI()
+
+            Log.d(TAG, "UI synced with service - session active: $serviceSessionActive, steps: $currentServiceSteps")
+        }
+    }
+
+    private fun setupServiceCallbacks() {
+        if (isAdded && !isDetached){
+            stepTrackingService?.setStepUpdateCallback { currentSteps ->
+                if (isAdded && !isDetached) {
+                    handler.post {
+                        session.sessionStepCount = currentSteps
+                        updateStepCountUISmooth()
+
+                        if (currentSteps >= sessionStepLimit) {
+                            // Stop session and service when limit reached
+                            stepTrackingService?.stopSession()
+                            stopAndDisconnectService()
+                            binding.imageViewPlayPause.isSelected = false
+                            Toast.makeText(requireContext(), "Congratulations! You reached 200 steps!", Toast.LENGTH_LONG).show()
+                        }
+                    }
+                }
+            }
+        }
+
+
+        stepTrackingService?.setApiCallback {
+            if (isAdded && !isDetached) {
+                handler.post {
+                    callAddStepToAPI()
+                }
+            }
+        }
+    }
 
     private val withDrawSuccessResult =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -99,14 +163,6 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         observeLiveData()
-    }
-
-    private fun callGetUserDetailsAPI() {
-        loginViewModel.getUserDetails()
-    }
-
-    private fun callGetTotalStepEarnAPI() {
-        loginViewModel.getTotalStepEarn()
     }
 
     private fun observeLiveData() {
@@ -129,7 +185,6 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
                         callGetTotalStepEarnAPI()
                     }
                 }
-
                 else -> {
                     hideLoader()
                     showErrorMessage(responseBody.message)
@@ -147,13 +202,12 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
 
                         binding.textViewTotalSteps.text =
                             String.format("%s", "${it.totalStep}\nTotal Steps")
-                        session.totalStepCountFromAPI = it.totalStep?.toInt()?:0
+                        session.totalStepCountFromAPI = it.totalStep?.toInt() ?: 0
                         setTextDecoration()
 
                         totalBalance = it.earning?.toFloat()
                     }
                 }
-
                 else -> {
                     hideLoader()
                     showErrorMessage(responseBody.message)
@@ -165,6 +219,12 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
             when (responseBody.responseCode) {
                 URLFactory.StatusCode.CODE_SUCCESS -> {
                     callGetTotalStepEarnAPI()
+                    // Reset session steps after successful API call
+                    if (session.sessionStepCount >= sessionStepLimit) {
+                        session.sessionStepCount = 0f
+                        session.lastSessionDate = getCurrentDate()
+                        updateStepCountUI()
+                    }
                 }
                 else -> {
                     hideLoader()
@@ -178,32 +238,53 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
         return HomeFragmentBinding.inflate(inflater, container, attachToRoot)
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     override fun bindData() {
         fitnessDataResponseModel = FitnessDataResponseModel()
+
         setUpData()
         setTextDecoration()
-        currentDate = getCurrentDate()
         checkAndResetDailySession()
         setClickListener()
         updateStepCountUI()
 
-        // Delay permission check to ensure UI is ready
+        // Check if service is already running and connect to it
+        checkAndConnectToExistingService()
+
+        // Check permissions after UI setup
         handler.postDelayed({
             checkPermissions()
         }, 300)
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
+    private fun checkAndConnectToExistingService() {
+        // Check if the service is already running
+        val serviceIntent = Intent(requireContext(), StepTrackingService::class.java)
+        try {
+            // Try to bind to existing service
+            val bindResult = requireContext().bindService(serviceIntent, serviceConnection, 0)
+            if (bindResult) {
+                Log.d(TAG, "Successfully bound to existing service")
+            } else {
+                Log.d(TAG, "No existing service found")
+                // Set initial UI state when no service is running
+                binding.imageViewPlayPause.isSelected = false
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error trying to bind to existing service: ${e.message}")
+            binding.imageViewPlayPause.isSelected = false
+        }
+    }
+
     private fun setUpData() = with(binding) {
         val currentSteps = session.sessionStepCount.toInt()
-        textViewTotalSteps.text = String.format("%d\nTotal Steps", currentSteps)
         textViewLevel.text = String.format("%s", "Bronze Level")
         roundSeekBar.progress = currentSteps.toLong()
-        lastDisplayedTotal = currentSteps.toFloat()
+        lastDisplayedSteps = currentSteps.toFloat()
     }
 
     private fun setTextDecoration() = with(binding) {
-
-
         TextDecorator.decorate(
             textViewTotalSteps, textViewTotalSteps.text.toString()
         ).setTextColor(
@@ -254,9 +335,13 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
     }
 
     private fun checkGoogleFitPermission() {
-        fitnessOptions = FitnessOptions.builder()
-            .addDataType(DataType.TYPE_STEP_COUNT_DELTA, FitnessOptions.ACCESS_READ)
-            .addDataType(DataType.AGGREGATE_STEP_COUNT_DELTA, FitnessOptions.ACCESS_READ).build()
+        if (fitnessOptions == null) {
+            fitnessOptions = FitnessOptions.builder()
+                .addDataType(DataType.TYPE_STEP_COUNT_DELTA, FitnessOptions.ACCESS_READ)
+                .addDataType(DataType.TYPE_STEP_COUNT_CUMULATIVE, FitnessOptions.ACCESS_READ)
+                .addDataType(DataType.AGGREGATE_STEP_COUNT_DELTA, FitnessOptions.ACCESS_READ)
+                .build()
+        }
 
         try {
             val account: GoogleSignInAccount = getGoogleAccount()
@@ -266,11 +351,13 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
                     this, GOOGLE_FIT_PERMISSIONS_REQUEST_CODE, account, fitnessOptions!!
                 )
             } else {
-                getTodayStepHistory()
+                // Initialize service with fitness options if connected
+                if (isServiceBound && stepTrackingService != null) {
+                    stepTrackingService?.initializeFitness(fitnessOptions!!, account)
+                }
             }
         } catch (e: Exception) {
             Log.e(TAG, "Error checking Google Fit permissions: ${e.message}")
-            // Show error message to user
             Toast.makeText(
                 requireContext(),
                 "Error connecting to Google Fit. Please try again.",
@@ -283,14 +370,13 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
         return GoogleSignIn.getAccountForExtension(requireContext(), fitnessOptions!!)
     }
 
-    // Handle Google Fit permission result
-    override fun onActivityResult(
-        requestCode: Int, resultCode: Int, @Nullable data: Intent?
-    ) {
+    override fun onActivityResult(requestCode: Int, resultCode: Int, @Nullable data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (resultCode == RESULT_OK && requestCode == GOOGLE_FIT_PERMISSIONS_REQUEST_CODE) {
-            Log.d(TAG, "Google Fit permissions granted, starting data reading")
-            getTodayStepHistory()
+            Log.d(TAG, "Google Fit permissions granted")
+            if (isServiceBound && stepTrackingService != null && fitnessOptions != null) {
+                stepTrackingService?.initializeFitness(fitnessOptions!!, getGoogleAccount())
+            }
         } else {
             Log.e(TAG, "Google Fit permission not granted, resultCode: $resultCode")
             Toast.makeText(
@@ -310,151 +396,11 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
             this, this, requestCode, permissions, grantResults
         )
     }
-    private fun getTodayStepHistory() {
-        try {
-            val startTime = getStartOfDay()
-            val endTime = System.currentTimeMillis()
 
-            Log.d(TAG, "Reading step history from $startTime to $endTime")
-
-            val readRequest = com.google.android.gms.fitness.request.DataReadRequest.Builder()
-                .aggregate(DataType.TYPE_STEP_COUNT_DELTA, DataType.AGGREGATE_STEP_COUNT_DELTA)
-                .bucketByTime(1, TimeUnit.DAYS)
-                .setTimeRange(startTime, endTime, TimeUnit.MILLISECONDS)
-                .build()
-
-            Fitness.getHistoryClient(requireActivity(), getGoogleAccount()).readData(readRequest)
-                .addOnSuccessListener { response ->
-                    var totalSteps = 0f
-                    for (bucket in response.buckets) {
-                        val stepsDataSet = bucket.getDataSet(DataType.AGGREGATE_STEP_COUNT_DELTA)
-                        for (dataPoint in stepsDataSet?.dataPoints!!) {
-                            totalSteps += dataPoint.getValue(Field.FIELD_STEPS).asInt()
-                        }
-                    }
-                    historyStepCount = totalSteps
-                    Log.d(TAG, "Retrieved step history: $historyStepCount")
-                    subscribeToRealTimeUpdates()
-                }
-                .addOnFailureListener { exception ->
-                    Log.e(TAG, "Failed to load step history: ${exception.localizedMessage}", exception)
-                    historyStepCount = 0f
-                    subscribeToRealTimeUpdates()
-                }
-        } catch (e: Exception) {
-            Log.e(TAG, "Error in getTodayStepHistory: ${e.message}", e)
-            subscribeToRealTimeUpdates()
-        }
-    }
-
-    private fun getStartOfDay(): Long {
-        val calendar = Calendar.getInstance()
-        calendar.set(Calendar.HOUR_OF_DAY, 0)
-        calendar.set(Calendar.MINUTE, 0)
-        calendar.set(Calendar.SECOND, 0)
-        calendar.set(Calendar.MILLISECOND, 0)
-        return calendar.timeInMillis
-    }
-
-    private fun subscribeToRealTimeUpdates() {
-        if (sensorRegistered) return
-
-        try {
-            Log.d(TAG, "Subscribing to real-time step updates...")
-
-            sensorListener = OnDataPointListener { dataPoint ->
-                if (sessionActive) {
-                    val stepDelta = dataPoint.getValue(Field.FIELD_STEPS).asInt()
-                    if (stepDelta > 0) {
-                        synchronized(this) {
-                            totalPendingSteps += stepDelta.toFloat()
-                        }
-                        Log.d(TAG, "Step delta received: $stepDelta, Total pending: $totalPendingSteps")
-                    }
-                }
-            }
-
-            Fitness.getSensorsClient(requireActivity(), getGoogleAccount())
-                .add(
-                    SensorRequest.Builder()
-                        .setDataType(DataType.TYPE_STEP_COUNT_DELTA)
-                        .setSamplingRate(1, TimeUnit.SECONDS)
-                        .setFastestRate(500, TimeUnit.MILLISECONDS)
-                        .setAccuracyMode(SensorRequest.ACCURACY_MODE_HIGH)
-                        .build(),
-                    sensorListener!!
-                )
-                .addOnSuccessListener {
-                    sensorRegistered = true
-                    Log.d(TAG, "Sensor registered successfully")
-                }
-                .addOnFailureListener { exception ->
-                    Log.e(TAG, "Failed to register sensor: ${exception.localizedMessage}", exception)
-                }
-        } catch (e: Exception) {
-            Log.e(TAG, "Error in subscribeToRealTimeUpdates: ${e.message}", e)
-        }
-    }
-
-    private fun startHandler() {
-        if (isHandlerRunning) return
-        isHandlerRunning = true
-        handler.postDelayed(updateRunnable, UPDATE_INTERVAL_MS)
-    }
-
-    private fun stopHandler() {
-        isHandlerRunning = false
-        handler.removeCallbacks(updateRunnable)
-    }
-
-    private val updateRunnable = object : Runnable {
-        override fun run() {
-            if (!sessionActive || !isAdded || isDetached) {
-                stopHandler()
-                return
-            }
-
-            synchronized(this@NewHomeFragment) {
-                if (totalPendingSteps > 0) {
-                    val availableSteps = sessionStepLimit - session.sessionStepCount
-                    val stepsToAdd = minOf(totalPendingSteps, availableSteps, 1f) // Add max 1 step at a time for smoothness
-
-                    if (stepsToAdd > 0) {
-                        session.sessionStepCount += stepsToAdd
-                        session.sessionStepCount = session.sessionStepCount.coerceAtMost(sessionStepLimit)
-                        session.lastSessionDate = getCurrentDate()
-
-                        totalPendingSteps -= stepsToAdd
-
-                        Log.d(TAG, "Added steps: $stepsToAdd, Session total: ${session.sessionStepCount}")
-
-                        if (session.sessionStepCount >= sessionStepLimit) {
-                            sessionActive = false
-                            binding.imageViewPlayPause.isSelected = false
-                            handler.post {
-                                Toast.makeText(requireContext(), "Congratulations! You reached 200 steps!", Toast.LENGTH_LONG).show()
-                            }
-                            callAddStepToAPI()
-                        }
-
-                        updateStepCountUISmooth()
-                    }
-                }
-            }
-
-            if (isHandlerRunning) {
-                handler.postDelayed(this, UPDATE_INTERVAL_MS)
-            }
-        }
-    }
-
+    @RequiresApi(Build.VERSION_CODES.O)
     private fun setClickListener() = with(binding) {
         imageViewPlayPause.setOnClickListener {
-            if (!sessionActive) {
-                startSession()
-            } else {
-                stopSession()
-            }
+            handlePlayPauseClick()
         }
 
         imageViewNotification.setOnClickListener {
@@ -497,119 +443,197 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
         }
     }
 
-    private fun startSession() {
-        if (session.sessionStepCount >= sessionStepLimit) {
-            //Toast.makeText(requireContext(), "Daily step limit of 200 reached!", Toast.LENGTH_SHORT).show()
+    @RequiresApi(Build.VERSION_CODES.O)
+    private fun handlePlayPauseClick() {
+        val isCurrentlyActive = stepTrackingService?.isSessionActive() ?: false
+
+        if (isCurrentlyActive) {
+            // Stop session and service
+            stepTrackingService?.stopSession()
+            stopAndDisconnectService()
+            binding.imageViewPlayPause.isSelected = false
+            Log.d(TAG, "Session and service stopped by user")
             callAddStepToAPI()
+        } else {
+            // Start service and session
+            if (!isServiceBound) {
+                connectToService()
+                // Wait for service connection before starting session
+                handler.postDelayed({
+                    startSessionAfterConnection()
+                }, 500)
+            } else {
+                startSessionAfterConnection()
+            }
+        }
+    }
+
+    private fun startSessionAfterConnection() {
+        if (!isServiceBound || stepTrackingService == null) {
+            Log.w(TAG, "Service not ready")
+            Toast.makeText(requireContext(), "Step tracking service is not ready", Toast.LENGTH_SHORT).show()
             return
         }
 
-        sessionActive = true
-        binding.imageViewPlayPause.isSelected = true
-
-        // Reset pending steps when starting new session
-        synchronized(this) {
-            totalPendingSteps = 0f
-            lastProcessedSteps = session.sessionStepCount
+        if (!stepTrackingService!!.isReadyToStart()) {
+            Log.w(TAG, "Service not ready to start - fitness not initialized")
+            Toast.makeText(requireContext(), "Please wait for fitness initialization", Toast.LENGTH_SHORT).show()
+            return
         }
 
-        Fitness.getHistoryClient(requireActivity(), getGoogleAccount())
-            .readDailyTotal(DataType.TYPE_STEP_COUNT_CUMULATIVE)
-            .addOnSuccessListener { dataSet ->
-                val totalSteps = dataSet.dataPoints.firstOrNull()?.getValue(Field.FIELD_STEPS)?.asInt()?.toFloat() ?: 0f
-                baselineSteps = totalSteps
-                Toast.makeText(requireContext(), "Step counting started!", Toast.LENGTH_SHORT).show()
-                Log.d(TAG, "Session started with baseline: $baselineSteps")
-            }
-            .addOnFailureListener { exception ->
-                baselineSteps = historyStepCount + realtimeStepCount
-                Toast.makeText(requireContext(), "Step counting started!", Toast.LENGTH_SHORT).show()
-                Log.e(TAG, "Failed to get baseline steps: ${exception.message}")
-            }
-
-        startHandler()
+        val started = stepTrackingService?.startSession() ?: false
+        if (started) {
+            binding.imageViewPlayPause.isSelected = true
+            Log.d(TAG, "Session started by user")
+        } else {
+            Log.w(TAG, "Failed to start session")
+            //Toast.makeText(requireContext(), "Failed to start step tracking", Toast.LENGTH_SHORT).show()
+            // If failed to start, stop the service
+            stopAndDisconnectService()
+        }
     }
 
-    private fun stopSession() {
-        sessionActive = false
-        binding.imageViewPlayPause.isSelected = false
-        session.lastSessionDate = getCurrentDate()
-        stopHandler()
+    @RequiresApi(Build.VERSION_CODES.O)
+    private fun connectToService() {
+        if (!isServiceBound) {
+            val intent = Intent(requireContext(), StepTrackingService::class.java)
+            // Start as foreground service
+            requireActivity().startForegroundService(intent)
+            requireContext().bindService(intent, serviceConnection, Context.BIND_AUTO_CREATE)
+            Log.d(TAG, "Starting and connecting to step tracking service")
+        }
+    }
 
-        //Toast.makeText(requireContext(), "Step counting stopped. Steps saved: ${session.sessionStepCount.toInt()}", Toast.LENGTH_SHORT).show()
-        updateStepCountUI()
-        callAddStepToAPI()
+    private fun stopAndDisconnectService() {
+        if (isServiceBound) {
+            try {
+                // Unbind from service
+                requireContext().unbindService(serviceConnection)
+                isServiceBound = false
+                stepTrackingService = null
+                Log.d(TAG, "Unbound from service")
+            } catch (e: Exception) {
+                Log.e(TAG, "Error unbinding from service: ${e.message}")
+            }
+        }
+
+        // Stop the service completely
+        try {
+            val intent = Intent(requireContext(), StepTrackingService::class.java)
+            requireContext().stopService(intent)
+            Log.d(TAG, "Service stopped")
+        } catch (e: Exception) {
+            Log.e(TAG, "Error stopping service: ${e.message}")
+        }
+    }
+
+    private fun disconnectFromService() {
+        if (isServiceBound) {
+            try {
+                // Only unbind, don't stop the service - let it continue running
+                requireContext().unbindService(serviceConnection)
+                isServiceBound = false
+                stepTrackingService = null
+                Log.d(TAG, "Disconnected from service (service continues running)")
+            } catch (e: Exception) {
+                Log.e(TAG, "Error disconnecting from service: ${e.message}")
+            }
+        }
+    }
+
+    private fun callGetUserDetailsAPI() {
+        loginViewModel.getUserDetails()
+    }
+
+    private fun callGetTotalStepEarnAPI() {
+        loginViewModel.getTotalStepEarn()
     }
 
     private fun callAddStepToAPI() {
-        if (session.totalStepCountFromAPI != 0){
-            val newSteps = session.sessionStepCount.toInt().minus(session.totalStepCountFromAPI)
-            loginViewModel.addSteps(AddStepRequest(total_step = newSteps.toString()))
-        }else{
-            loginViewModel.addSteps(AddStepRequest(total_step = session.sessionStepCount.toInt().toString()))
+        if (session.sessionStepCount <= 0) {
+            Log.d(TAG, "No steps to sync")
+            return
+        }
+
+        val stepsToSync = if (session.totalStepCountFromAPI > 0) {
+            val newSteps = session.sessionStepCount.toInt() - session.totalStepCountFromAPI
+            maxOf(0, newSteps)
+        } else {
+            session.sessionStepCount.toInt()
+        }
+
+        if (stepsToSync > 0) {
+            Log.d(TAG, "Syncing $stepsToSync steps to API")
+            loginViewModel.addSteps(AddStepRequest(total_step = stepsToSync.toString()))
+        } else {
+            Log.d(TAG, "No new steps to sync")
         }
     }
 
     private fun updateStepCountUISmooth() {
         if (!isAdded || isDetached) return
 
-        val displaySteps = session.sessionStepCount.coerceAtMost(sessionStepLimit)
+      //  if (isVisible){
+            val displaySteps = session.sessionStepCount.coerceAtMost(sessionStepLimit)
 
-        // Update text immediately
-        //binding.textViewTotalSteps.text = String.format("%d\nTotal Steps", displaySteps.toInt())
+            // Cancel any existing animation
+            stepAnimator?.cancel()
 
-        // Cancel any existing animation
-        stepAnimator?.cancel()
+            val diff = abs(displaySteps - lastDisplayedSteps)
+            if (diff >= 0.1f) {
+                stepAnimator = ValueAnimator.ofFloat(lastDisplayedSteps, displaySteps)
+                stepAnimator?.duration = 200
+                stepAnimator?.interpolator = DecelerateInterpolator()
 
-        val diff = abs(displaySteps - lastDisplayedTotal)
-        if (diff >= 0.1f) {
-            stepAnimator = ValueAnimator.ofFloat(lastDisplayedTotal, displaySteps)
-            stepAnimator?.duration = 200 // Fixed duration for consistency
-            stepAnimator?.interpolator = DecelerateInterpolator()
+                stepAnimator?.addUpdateListener { animation ->
+                    if (isAdded && !isDetached) {
+                        val animatedValue = animation.animatedValue as Float
+                        binding.roundSeekBar.progress = animatedValue.toLong()
+                    }
+                }
 
-            stepAnimator?.addUpdateListener { animation ->
-                val animatedValue = animation.animatedValue as Float
-                binding.roundSeekBar.progress = animatedValue.toLong()
+                stepAnimator?.addListener(object : AnimatorListenerAdapter() {
+                    override fun onAnimationEnd(animation: Animator) {
+                        if (isAdded && !isDetached) {
+                            if (binding != null)
+                            binding.roundSeekBar.progress = displaySteps.toLong()
+                        }
+                        lastDisplayedSteps = displaySteps
+                        stepAnimator = null
+                    }
+
+                    override fun onAnimationCancel(animation: Animator) {
+                        if (isAdded && !isDetached ) {
+                            binding.roundSeekBar.progress = displaySteps.toLong()
+                        }
+                        lastDisplayedSteps = displaySteps
+                        stepAnimator = null
+                    }
+                })
+
+                stepAnimator?.start()
+            } else {
+                binding.roundSeekBar.progress = displaySteps.toLong()
+                lastDisplayedSteps = displaySteps
             }
-
-            stepAnimator?.addListener(object : AnimatorListenerAdapter() {
-                override fun onAnimationEnd(animation: Animator) {
-                    binding.roundSeekBar.progress = displaySteps.toLong()
-                    lastDisplayedTotal = displaySteps
-                    stepAnimator = null
-                }
-
-                override fun onAnimationCancel(animation: Animator) {
-                    binding.roundSeekBar.progress = displaySteps.toLong()
-                    lastDisplayedTotal = displaySteps
-                    stepAnimator = null
-                }
-            })
-
-            stepAnimator?.start()
-        } else {
-            binding.roundSeekBar.progress = displaySteps.toLong()
-            lastDisplayedTotal = displaySteps
-        }
+      //  }
     }
 
     private fun updateStepCountUI() {
         if (!isAdded || isDetached) return
 
-        // Cancel any ongoing animation
         stepAnimator?.cancel()
         stepAnimator = null
 
         val displaySteps = session.sessionStepCount.coerceAtMost(sessionStepLimit)
         val remainingSteps = (sessionStepLimit - displaySteps).toInt()
 
-       // binding.textViewTotalSteps.text = String.format("%d\nTotal Steps", displaySteps.toInt())
         binding.roundSeekBar.progress = displaySteps.toLong()
-        lastDisplayedTotal = displaySteps
+        lastDisplayedSteps = displaySteps
 
         val statusText = when {
             displaySteps >= sessionStepLimit -> "Daily Goal Completed!"
-            sessionActive -> "Counting... ($remainingSteps steps remaining)"
+            stepTrackingService?.isSessionActive() == true -> "Counting... ($remainingSteps steps remaining)"
             displaySteps > 0 -> "Paused at ${displaySteps.toInt()} steps"
             else -> "Tap to start counting steps"
         }
@@ -634,12 +658,16 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
         CommonUtils.openSettingForPermission(requireActivity())
     }
 
-    override fun onSuccess(result: Any) {}
-
     override fun onResume() {
         super.onResume()
         Log.d(TAG, "onResume called")
         checkAndResetDailySession()
+
+        // Only sync UI if service is currently bound
+        if (isServiceBound && stepTrackingService != null) {
+            syncUIWithService()
+        }
+
         updateStepCountUI()
         callGetUserDetailsAPI()
     }
@@ -653,25 +681,18 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
         super.onDestroyView()
         Log.d(TAG, "onDestroyView called")
 
-        stopHandler()
-        stepAnimator?.cancel()
-        stepAnimator = null
+        // Cancel animation immediately to prevent null pointer exceptions
+        CoroutineScope(Dispatchers.Main).launch {
+            stepAnimator?.cancel()
+            stepAnimator = null
+        }
 
-        if (sensorRegistered && sensorListener != null) {
-            try {
-                Fitness.getSensorsClient(requireActivity(), getGoogleAccount())
-                    .remove(sensorListener!!)
-                    .addOnSuccessListener {
-                        sensorRegistered = false
-                        sensorListener = null
-                        Log.d(TAG, "Sensor listener removed successfully")
-                    }
-                    .addOnFailureListener { exception ->
-                        Log.e(TAG, "Failed to remove sensor listener: ${exception.localizedMessage}")
-                    }
-            } catch (e: Exception) {
-                Log.e(TAG, "Error removing sensor listener: ${e.message}")
-            }
+        // If service is bound but session is not active, stop the service
+        if (isServiceBound && stepTrackingService?.isSessionActive() != true) {
+            stopAndDisconnectService()
+        } else if (isServiceBound) {
+            // If session is active, just disconnect but keep service running
+            disconnectFromService()
         }
     }
 }

@@ -9,6 +9,12 @@
     <string name="title_home">Home</string>
     <string name="label_99_plus">99+</string>
 
+    <string name="label_notification_permission">Notification Permission</string>
+    <string name="label_please_enable_notification_permission_to_receive_notifications">Please enable notification permission to receive notifications.</string>
+    <string name="label_open_settings">Open Settings</string>
+    <string name="label_cancel">Cancel</string>
+
+
     <string name="label_camera">Camera</string>
     <string name="label_gallery">Gallery</string>
     <string name="label_take_photo">Take Photo</string>

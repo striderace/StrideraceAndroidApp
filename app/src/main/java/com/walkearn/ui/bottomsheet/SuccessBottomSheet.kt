@@ -1,6 +1,7 @@
 package com.walkearn.ui.bottomsheet
 
 import android.app.Activity
+import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -163,6 +164,8 @@ class SuccessBottomSheet(onKycSuccess: (message: String) -> Unit) :
             when (responseBody.responseCode) {
                 URLFactory.StatusCode.CODE_SUCCESS -> {
                     hideLoader()
+                    val sharedPrefs = requireActivity().getSharedPreferences("step_tracking_prefs", Context.MODE_PRIVATE)
+                    sharedPrefs.edit().clear().apply()
                     logout()
                 }
 
@@ -177,6 +180,8 @@ class SuccessBottomSheet(onKycSuccess: (message: String) -> Unit) :
             when (responseBody.responseCode) {
                 URLFactory.StatusCode.CODE_SUCCESS -> {
                     hideLoader()
+                    val sharedPrefs = requireActivity().getSharedPreferences("step_tracking_prefs", Context.MODE_PRIVATE)
+                    sharedPrefs.edit().clear().apply()
                     logout()
                 }
 
