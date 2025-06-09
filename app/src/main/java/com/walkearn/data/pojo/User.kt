@@ -29,6 +29,8 @@ data class User(
     @SerializedName("account_number") var accountNumber: String? = null,
     @SerializedName("account_holder_name") var accountHolderName: String? = null,
     @SerializedName("iban_number") var ibanNumber: String? = null,
+    @SerializedName("nagad") var nagad: String? = null,
+    @SerializedName("bkash") var bkash: String? = null,
     @SerializedName("is_subscription") var isSubscription: String? = null,
-    @SerializedName("is_kyc") var isKyc: String? = null,
+    @SerializedName("is_kyc") var isKyc: String? = null
 )

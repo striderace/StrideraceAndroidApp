@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.walkearn.utils.roundedconstraint.RoundedConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/_10sdp"
+    app:backgroundColor="@android:color/transparent"
+    app:cornerAll="@dimen/_12sdp"
+    app:gradientStrokeColors="@array/rainbow_gradient"
+    app:gradientStrokeOrientation="TR_BL"
+    app:gradientStrokeType="LINEAR"
+    app:strokeLineWidth="1dp"
+    app:useGradientStroke="true">
+
+    <com.makeramen.roundedimageview.RoundedImageView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/ok_bg_image"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:riv_corner_radius="@dimen/_12sdp" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/_14sdp">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/textViewQuestionNumber"
+            style="@style/semiBold.16.white"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
+            app:layout_constraintHorizontal_bias="0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="1" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/textViewQuestion"
+            style="@style/semiBold.16.white"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_5sdp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0"
+            app:layout_constraintStart_toEndOf="@id/textViewQuestionNumber"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Get Your Referral Code" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/textViewAnswer"
+            style="@style/regular.14"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:layout_marginEnd="@dimen/_5sdp"
+            android:textColor="@color/whiteOpacity50"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0"
+            app:layout_constraintStart_toStartOf="@id/textViewQuestion"
+            app:layout_constraintTop_toBottomOf="@id/textViewQuestion"
+            app:layout_constraintVertical_bias="0"
+            tools:text="ou’ll get a unique referral code after signing up or logging in." />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.walkearn.utils.roundedconstraint.RoundedConstraintLayout>

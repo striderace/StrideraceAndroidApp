@@ -152,7 +152,7 @@
     <string name="validation_please_enter_valid_otp">Please enter valid OTP</string>
     <string name="validation_please_enter_otp">Please enter OTP</string>
     <string name="validation_account_number_mismatch">Account number mismatch</string>
-    <string name="label_please_make_a_payment_of_s_to_the_account_provided_below_and_upload_the_payment_screenshot_your_subscription_will_begin_once_the_payment_is_approved_by_the_admin">Please make a payment of %s to the bank account provided below and upload the payment screenshot. Your subscription will begin once the payment is approved by the admin.</string>
+    <string name="label_please_make_a_payment_of_s_to_the_account_provided_below_and_upload_the_payment_screenshot_your_subscription_will_begin_once_the_payment_is_approved_by_the_admin">Please make a payment of %s to the bank details, bKash, Nagad or crypto (any one) provided below and upload the payment screenshot. Your subscription will begin once the payment is approved by the admin.</string>
     <string name="label_upload_payment_success_screenshot">Upload Payment Success Screenshot</string>
     <string name="label_add_subscription">Add Subscription</string>
     <string name="validation_please_add_payment_success_screenshot">Please add payment success screenshot</string>
@@ -161,5 +161,15 @@
     <string name="hint_swift_code">Swift Code</string>
     <string name="validation_please_enter_swift_code">Please enter swift code</string>
     <string name="label_select_date">Select Date</string>
+    <string name="label_add_your_bkash_or_nagad_number_to_get_amount_in_your_account">Add your bKash or Nagad number to get amount in your account</string>
+    <string name="hint_bkash_number">bKash Number</string>
+    <string name="hint_nagad_number">Nagad Number</string>
+    <string name="validation_please_enter_bkash_number">Please enter bKash number</string>
+    <string name="validation_please_enter_nagad_number">Please enter nagad number</string>
+    <string name="title_bkash_or_nagad_details">bKash or Nagad Details</string>
+    <string name="label_bkash_or_nagad">bKash or Nagad</string>
+    <string name="label_crypto">Crypto</string>
+    <string name="validation_please_upload_id_proof">Please upload ID Proof</string>
+    <string name="label_faqs">FAQs</string>
 
 </resources>

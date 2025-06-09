@@ -130,9 +130,15 @@ class AuthAddSubscriptionFragment : BaseFragment<AuthAddSubscriptionFragmentBind
                 URLFactory.StatusCode.CODE_SUCCESS -> {
                     hideLoader()
                     responseBody.data?.let {
-                        binding.textViewBankName.text = String.format("Bank Name: %s",it.bankName)
-                        binding.textViewAccountNumber.text = String.format("Account Number: %s",it.accountNumber)
-                        binding.textViewIFSC.text = String.format("SWIFT Code: %s",it.ibanNumber)
+                        binding.textViewBankName.text = String.format("Bank Name: %s", it.bankName)
+                        binding.textViewAccountNumber.text =
+                            String.format("Account Number: %s", it.accountNumber)
+                        binding.textViewIFSC.text = String.format("SWIFT Code: %s", it.ibanNumber)
+                        binding.textViewBkashDetails.text = String.format("bKash: %s", it.bkash)
+                        binding.textViewNagadDetails.text = String.format("Nagad: %s", it.nagad)
+                        binding.textViewUSDT.text = String.format("USDT: %s", it.usdt)
+                        binding.textViewBTC.text = String.format("USDT: %s", it.btc)
+                        binding.textViewETH.text = String.format("ETH: %s", it.eth)
                     }
                 }
 

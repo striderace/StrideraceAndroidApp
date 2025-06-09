@@ -11,6 +11,7 @@ import com.walkearn.data.pojo.response.GetKeysResponse
 import com.walkearn.data.pojo.response.GetSubscriptionListResponse
 import com.walkearn.data.pojo.response.TotalStepEarnResponse
 import com.walkearn.data.repository.UserRepository
+import com.walkearn.data.response.FaqResponse
 import com.walkearn.data.response.OTPSuccessResponse
 import com.walkearn.ui.base.APILiveData
 import com.walkearn.ui.base.BaseViewModel
@@ -27,6 +28,14 @@ class LoginViewModel @Inject constructor(private val userRepository: UserReposit
         viewModelScope.launch {
             val result = userRepository.getKeysList()
             getKeysListLiveData.value = result
+        }
+    }
+
+    val getFaqLiveData = APILiveData<ArrayList<FaqResponse>>()
+    fun getFaq() {
+        viewModelScope.launch {
+            val result = userRepository.getFaq()
+            getFaqLiveData.value = result
         }
     }
 
@@ -171,6 +180,14 @@ class LoginViewModel @Inject constructor(private val userRepository: UserReposit
         viewModelScope.launch {
             val result = userRepository.sendWithDrawRequest(request)
             sendWithDrawRequestLiveData.value = result
+        }
+    }
+
+    val addPaymentOptionLiveData = APILiveData<Any>()
+    fun addPaymentOption(request: SignUpRequest) {
+        viewModelScope.launch {
+            val result = userRepository.addPaymentOption(request)
+            addPaymentOptionLiveData.value = result
         }
     }
 

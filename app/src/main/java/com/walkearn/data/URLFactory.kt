@@ -38,6 +38,7 @@ object URLFactory {
         const val GENERAL = "general/"
         const val SUBSCRIPTION = "subscription/"
         const val GET_KEYS_LIST = "${GENERAL}get_keys_list"
+        const val GET_FAQ = "${GENERAL}get_faq"
         const val LOGIN = "${USER}login"
         const val SIGN_UP = "${USER}signup"
         const val CHECK_DUPLICATION = "${USER}check_duplication"
@@ -56,6 +57,7 @@ object URLFactory {
         const val GET_ADMIN_BANK_DETAILS = "${USER}get_admin_bank"
         const val DO_KYC = "${USER}do_kyc"
         const val SEND_WITHDRAW_REQUEST = "${USER}send_withdraw_request"
+        const val ADD_PAYMENT_OPTION = "${USER}add_payment_option"
         const val GET_SUBSCRIPTION = "${SUBSCRIPTION}get_subscription"
         const val ADD_SUBSCRIPTION = "${SUBSCRIPTION}add_subscription"
     }

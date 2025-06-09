@@ -11,6 +11,7 @@ import com.walkearn.data.pojo.response.GetKeysResponse
 import com.walkearn.data.pojo.response.GetSubscriptionListResponse
 import com.walkearn.data.pojo.response.TotalStepEarnResponse
 import com.walkearn.data.repository.UserRepository
+import com.walkearn.data.response.FaqResponse
 import com.walkearn.data.response.OTPSuccessResponse
 import com.walkearn.data.service.AuthenticationService
 import javax.inject.Inject
@@ -22,6 +23,10 @@ class UserLiveDataSource @Inject constructor(private val authenticationService: 
 
     override suspend fun getKeysList(): DataWrapper<GetKeysResponse> {
         return execute { authenticationService.getKeysList() }
+    }
+
+    override suspend fun getFaq(): DataWrapper<ArrayList<FaqResponse>> {
+        return execute { authenticationService.getFaq() }
     }
 
     override suspend fun login(request: LoginRequest): DataWrapper<User> {
@@ -94,6 +99,10 @@ class UserLiveDataSource @Inject constructor(private val authenticationService: 
 
     override suspend fun sendWithDrawRequest(request: SignUpRequest): DataWrapper<Any> {
         return execute { authenticationService.sendWithDrawRequest(request) }
+    }
+
+    override suspend fun addPaymentOption(request: SignUpRequest): DataWrapper<Any> {
+        return execute { authenticationService.addPaymentOption(request) }
     }
 
     override suspend fun getSubscription(): DataWrapper<ArrayList<GetSubscriptionListResponse>> {

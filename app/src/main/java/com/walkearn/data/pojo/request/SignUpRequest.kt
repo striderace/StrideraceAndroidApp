@@ -14,7 +14,7 @@ data class SignUpRequest(
 
     @SerializedName("fullname") var fullName: String? = null,
 
-    @SerializedName("profile_image") var profileImage: String ?= null,
+    @SerializedName("profile_image") var profileImage: String? = null,
 
     @SerializedName("password") var password: String? = null,
 
@@ -67,4 +67,8 @@ data class SignUpRequest(
     @SerializedName("amount") var amount: String? = null,
 
     @SerializedName("referral_code") var referralCode: String? = null,
+
+    @SerializedName("nagad") var nagad: String? = null,
+
+    @SerializedName("bkash") var bkash: String? = null,
 ) : Parcelable

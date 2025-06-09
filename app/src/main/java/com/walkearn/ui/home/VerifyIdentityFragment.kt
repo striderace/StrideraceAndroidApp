@@ -150,6 +150,10 @@ class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
             validator.submit(editTextDateOfBirth).checkEmpty()
                 .errorMessage(getString(R.string.validation_please_select_date_of_birth)).check()
 
+            if (selectDocImage.isNullOrEmpty()) {
+                throw ApplicationException(getString(R.string.validation_please_upload_id_proof))
+            }
+
             uploadKycDocument()
 
 

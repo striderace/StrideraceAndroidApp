@@ -11,6 +11,7 @@ import com.walkearn.data.pojo.response.ForgotPasswordResponse
 import com.walkearn.data.pojo.response.GetKeysResponse
 import com.walkearn.data.pojo.response.GetSubscriptionListResponse
 import com.walkearn.data.pojo.response.TotalStepEarnResponse
+import com.walkearn.data.response.FaqResponse
 import com.walkearn.data.response.OTPSuccessResponse
 import retrofit2.http.Body
 import retrofit2.http.POST
@@ -19,6 +20,9 @@ interface AuthenticationService {
 
     @POST(URLFactory.Method.GET_KEYS_LIST)
     suspend fun getKeysList(): ResponseBody<GetKeysResponse>
+
+    @POST(URLFactory.Method.GET_FAQ)
+    suspend fun getFaq(): ResponseBody<ArrayList<FaqResponse>>
 
     @POST(URLFactory.Method.LOGIN)
     suspend fun login(@Body request: LoginRequest): ResponseBody<User>
@@ -73,6 +77,9 @@ interface AuthenticationService {
 
     @POST(URLFactory.Method.SEND_WITHDRAW_REQUEST)
     suspend fun sendWithDrawRequest(@Body request: SignUpRequest): ResponseBody<Any>
+
+    @POST(URLFactory.Method.ADD_PAYMENT_OPTION)
+    suspend fun addPaymentOption(@Body request: SignUpRequest): ResponseBody<Any>
 
     @POST(URLFactory.Method.GET_SUBSCRIPTION)
     suspend fun getSubscription(): ResponseBody<ArrayList<GetSubscriptionListResponse>>

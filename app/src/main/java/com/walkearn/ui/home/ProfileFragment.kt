@@ -78,6 +78,16 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
             }
         }
 
+    private val bKashNagadAddUpdateSuccessResult =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                result.data?.extras?.getString("bKashNagadAddUpdateSuccess")?.let {
+                    showMessage(it)
+                    loginViewModel.getUserDetails()
+                }
+            }
+        }
+
     private val subscriptionSuccessResult =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             if (result.resultCode == Activity.RESULT_OK) {
@@ -180,8 +190,9 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
     private fun setClickListener() = with(binding) {
         textViewWithdraw.setOnClickListener {
             if (session.user?.isKyc == "1") {
-                navigator.loadActivity(IsolatedActivity::class.java, WithdrawCoinFragment::class.java)
-                    .forResult(withDrawSuccessResult).start()
+                navigator.loadActivity(
+                    IsolatedActivity::class.java, WithdrawCoinFragment::class.java
+                ).forResult(withDrawSuccessResult).start()
             } else {
                 val successBottomSheet = SuccessBottomSheet {}
                 val bundle = Bundle()
@@ -199,6 +210,11 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
         layoutBankDetails.setOnClickListener {
             navigator.loadActivity(IsolatedActivity::class.java, BankDetailsFragment::class.java)
                 .forResult(bankAddUpdateSuccessResult).start()
+        }
+
+        layoutBkashNagad.setOnClickListener {
+            navigator.loadActivity(IsolatedActivity::class.java, BkashNagadFragment::class.java)
+                .forResult(bKashNagadAddUpdateSuccessResult).start()
         }
 
         profileGeneralAdapter.setOnItemClickListener {
@@ -279,13 +295,8 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
                 }
 
                 "FAQs" -> {
-                    navigator.loadActivity(
-                        IsolatedActivity::class.java, WebViewFragment::class.java
-                    ).addBundle(
-                        WebViewFragment.createBundle(
-                            title = "FAQs", url = URLFactory.CMS.FAQ
-                        )
-                    ).start()
+                    navigator.loadActivity(IsolatedActivity::class.java, FAQFragment::class.java)
+                        .start()
                 }
 
                 "About Us" -> {
@@ -303,7 +314,7 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
         profileLogoutAndDeleteAdapter.setOnItemClickListener {
             when (it.title) {
                 "Delete Account" -> {
-                    val successBottomSheet = SuccessBottomSheet{}
+                    val successBottomSheet = SuccessBottomSheet {}
                     val bundle = Bundle()
                     bundle.putBoolean("isForDeleteAccount", true)
                     successBottomSheet.arguments = bundle
@@ -311,7 +322,7 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
                 }
 
                 "Logout" -> {
-                    val successBottomSheet = SuccessBottomSheet{}
+                    val successBottomSheet = SuccessBottomSheet {}
                     val bundle = Bundle()
                     bundle.putBoolean("isForLogout", true)
                     successBottomSheet.arguments = bundle

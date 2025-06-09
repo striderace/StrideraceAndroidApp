@@ -263,7 +263,7 @@
                 style="@style/regular.12.white"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Please add your bank details from the Profile section to proceed with the coin withdrawal."
+                android:text="Please add your bank details and bKash or Nagad details from the Profile section to proceed with the coin withdrawal."
                 android:textAlignment="center"
                 app:layout_constrainedWidth="true"
                 android:layout_marginHorizontal="@dimen/_10sdp"

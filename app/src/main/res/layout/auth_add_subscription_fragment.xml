@@ -109,6 +109,83 @@
                 tools:text="IFSC: BOB123" />
 
             <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/textViewBkashOrNagad"
+                style="@style/golosRegular14White"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:text="@string/label_bkash_or_nagad"
+                app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
+                app:layout_constraintStart_toStartOf="@id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@id/textViewIFSC" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/textViewBkashDetails"
+                style="@style/golosRegular14WhiteOpacity52"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_7sdp"
+                app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
+                app:layout_constraintStart_toStartOf="@id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@id/textViewBkashOrNagad"
+                tools:text="bKash: 4544554454" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/textViewNagadDetails"
+                style="@style/golosRegular14WhiteOpacity52"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_7sdp"
+                app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
+                app:layout_constraintStart_toStartOf="@id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@id/textViewBkashDetails"
+                tools:text="Nagad: 4544554454" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/textViewCrypto"
+                style="@style/golosRegular14White"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:text="@string/label_crypto"
+                app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
+                app:layout_constraintStart_toStartOf="@id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@id/textViewNagadDetails" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/textViewUSDT"
+                style="@style/golosRegular14WhiteOpacity52"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_7sdp"
+                app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
+                app:layout_constraintStart_toStartOf="@id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@id/textViewCrypto"
+                tools:text="USDT: BOB123" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/textViewBTC"
+                style="@style/golosRegular14WhiteOpacity52"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_7sdp"
+                app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
+                app:layout_constraintStart_toStartOf="@id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@id/textViewUSDT"
+                tools:text="BTC: BOB123" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/textViewETH"
+                style="@style/golosRegular14WhiteOpacity52"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_7sdp"
+                app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
+                app:layout_constraintStart_toStartOf="@id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@id/textViewBTC"
+                tools:text="ETH: BOB123" />
+
+            <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/textViewUploadDocument"
                 style="@style/golosRegular14White"
                 android:layout_width="0dp"
@@ -118,7 +195,7 @@
                 android:text="@string/label_upload_payment_success_screenshot"
                 app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
                 app:layout_constraintStart_toStartOf="@id/guideLineStart"
-                app:layout_constraintTop_toBottomOf="@id/textViewIFSC" />
+                app:layout_constraintTop_toBottomOf="@id/textViewETH" />
 
             <com.makeramen.roundedimageview.RoundedImageView
                 android:id="@+id/imageViewDocument"

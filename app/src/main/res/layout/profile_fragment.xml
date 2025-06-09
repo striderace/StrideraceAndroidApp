@@ -173,7 +173,6 @@
                         android:layout_marginStart="@dimen/_15sdp"
                         android:ellipsize="end"
                         android:maxLines="2"
-                        tools:text="BDT 200"
                         android:textColor="@color/colorPrimary"
                         app:layout_constrainedWidth="true"
                         app:layout_constraintBottom_toTopOf="@id/textViewTotalBalance"
@@ -181,7 +180,8 @@
                         app:layout_constraintHorizontal_bias="0"
                         app:layout_constraintStart_toEndOf="@id/imageViewCoin"
                         app:layout_constraintTop_toTopOf="@id/imageViewCoin"
-                        app:layout_constraintVertical_chainStyle="spread_inside" />
+                        app:layout_constraintVertical_chainStyle="spread_inside"
+                        tools:text="BDT 200" />
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:id="@+id/textViewTotalBalance"
@@ -291,7 +291,7 @@
             </com.walkearn.utils.roundedconstraint.RoundedConstraintLayout>
 
             <com.walkearn.utils.roundedconstraint.RoundedConstraintLayout
-                android:id="@+id/layoutSettings"
+                android:id="@+id/layoutBkashNagad"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_16sdp"
@@ -303,6 +303,70 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/layoutBankDetails"
+                app:strokeLineWidth="1dp"
+                app:useGradientStroke="true">
+
+                <com.makeramen.roundedimageview.RoundedImageView
+                    android:id="@+id/imageViewBackLayerBkashNagad"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ok_bg_image"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:riv_corner_radius="@dimen/_12sdp" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="@dimen/_21sdp">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/textViewTitleBkashNagad"
+                        style="@style/regular.14.white"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_16sdp"
+                        android:ellipsize="end"
+                        android:maxLines="2"
+                        android:text="bKash or Nagad Details"
+                        app:layout_constrainedWidth="true"
+                        app:layout_constraintEnd_toStartOf="@id/imageViweArrowBkashNagad"
+                        app:layout_constraintHorizontal_bias="0"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintVertical_chainStyle="spread_inside" />
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/imageViweArrowBkashNagad"
+                        style="@style/regular.12.black"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/_16sdp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:srcCompat="@drawable/ic_right_arrow"
+                        app:tint="#838884" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.walkearn.utils.roundedconstraint.RoundedConstraintLayout>
+
+            <com.walkearn.utils.roundedconstraint.RoundedConstraintLayout
+                android:id="@+id/layoutSettings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_16sdp"
+                app:backgroundColor="@android:color/transparent"
+                app:cornerAll="@dimen/_12sdp"
+                app:gradientStrokeColors="@array/rainbow_gradient"
+                app:gradientStrokeOrientation="TR_BL"
+                app:gradientStrokeType="LINEAR"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/layoutBkashNagad"
                 app:strokeLineWidth="1dp"
                 app:useGradientStroke="true">
 

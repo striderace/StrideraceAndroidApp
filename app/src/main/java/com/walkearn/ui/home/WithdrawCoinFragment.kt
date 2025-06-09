@@ -95,7 +95,11 @@ class WithdrawCoinFragment : BaseFragment<WithdrawCoinFragmentBinding>() {
     }
 
     private fun setUpData() = with(binding) {
-        if (session.user?.bankName.isNullOrEmpty()) {
+        val isBankMissing = session.user?.bankName.isNullOrEmpty()
+        val isBkashMissing = session.user?.bkash.isNullOrEmpty()
+        val isNagadMissing = session.user?.nagad.isNullOrEmpty()
+        val isMobileWalletMissing = isBkashMissing && isNagadMissing
+        if (isBankMissing || isMobileWalletMissing) {
             layoutBankDetails.hide()
             buttonRequestWithdraw.hide()
             textViewAddBankDetailsMessage.show()
