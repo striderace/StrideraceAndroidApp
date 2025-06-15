@@ -139,20 +139,26 @@ class SubscriptionFragment : BaseFragment<AuthSubscriptionFragmentBinding>() {
         howItWorksResponseList.clear()
         howItWorksResponseList.add(
             HowItWorksResponse(
-                title = "Lorem Ipsum is simply",
-                message = "Lorem Ipsum is simply dummy text of the printing and typesetting industry"
+                title = "Subscription Validity",
+                message = "Each subscription is valid for 1 year (365 days) from the date of purchase."
             )
         )
         howItWorksResponseList.add(
             HowItWorksResponse(
-                title = "Lorem Ipsum is simply",
-                message = "Lorem Ipsum is simply dummy text of the printing and typesetting industry"
+                title = "Multiple Subscription",
+                message = "Users can purchase multiple subscriptions."
             )
         )
         howItWorksResponseList.add(
             HowItWorksResponse(
-                title = "Lorem Ipsum is simply",
-                message = "Lorem Ipsum is simply dummy text of the printing and typesetting industry"
+                title = "Start Earning After Subscription",
+                message = "You can only start earning Taka by walking after an active subscription is purchased."
+            )
+        )
+        howItWorksResponseList.add(
+            HowItWorksResponse(
+                title = "Subscription Activation",
+                message = "Your subscription will be activated once the admin approves it after successful payment."
             )
         )
         subscriptionFeatureAdapter.setItems(howItWorksResponseList, 1)

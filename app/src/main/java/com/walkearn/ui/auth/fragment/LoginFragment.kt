@@ -119,7 +119,7 @@ class LoginFragment : BaseFragment<AuthFragmentLoginBinding>() {
         showLoader()
         loginViewModel.login(
             LoginRequest(
-                deviceId = "0",
+                deviceId = session.deviceToken,
                 deviceType = "A",
                 email = editTextEmail.trimmedText,
                 password = editTextPassword.trimmedText

@@ -80,7 +80,7 @@
                         android:layout_marginTop="@dimen/_20sdp"
                         android:hint="@string/hint_enter_withdraw_coin"
                         android:imeOptions="actionDone"
-                        android:inputType="number"
+                        android:inputType="numberDecimal"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
@@ -133,7 +133,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_5sdp"
                         android:lineSpacingExtra="@dimen/_3sdp"
-                        android:text="Lorem Ipsum is simply dummy text of the printing and typesetting industry."
+                        android:text="You can withdraw minimum BDT 1"
                         android:textColor="@color/whiteOpacity50"
                         app:layout_constrainedWidth="true"
                         app:layout_constraintEnd_toEndOf="parent"

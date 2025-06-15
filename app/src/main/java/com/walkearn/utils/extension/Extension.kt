@@ -25,7 +25,11 @@ import com.bumptech.glide.Glide
 import com.google.android.material.timepicker.MaterialTimePicker
 import com.walkearn.R
 import org.apache.commons.lang3.StringEscapeUtils
+import java.math.BigDecimal
+import java.math.RoundingMode
 import java.text.DecimalFormat
+import java.text.DecimalFormatSymbols
+import java.util.Locale
 import kotlin.math.floor
 import kotlin.math.log10
 import kotlin.math.pow
@@ -142,13 +146,27 @@ fun Number?.numberFormatter(
 }
 
 
-fun Number?.currencyNumberFormatter(
+/*fun Number?.currencyNumberFormatter(
     format: String = "#0.00",
     formatWithoutSuffix: String = "#,##0",
 ): String {
     return this.numberFormatter(
         prefix = "BDT", format = format, formatWithoutSuffix = formatWithoutSuffix
     )
+}*/
+
+fun Number?.currencyNumberFormatter(
+    format: String = "#0.00", formatWithoutSuffix: String = "#,##0"
+): String {
+    if (this == null) return ""
+
+    val value = BigDecimal(this.toString()).setScale(2, RoundingMode.DOWN)
+
+    val decimalFormatSymbols = DecimalFormatSymbols(Locale.US)
+    val decimalFormat = DecimalFormat(format, decimalFormatSymbols)
+    decimalFormat.roundingMode = RoundingMode.DOWN
+
+    return "BDT ${decimalFormat.format(value)}"
 }
 
 /**

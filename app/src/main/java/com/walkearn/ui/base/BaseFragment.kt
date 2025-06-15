@@ -247,6 +247,7 @@ abstract class BaseFragment<T : ViewBinding> : Fragment() {
     fun logout() {
         session.user = null
         session.isLoggedIn = false
+        session.deviceToken = ""
         session.clearSession()
         navigator.loadActivity(AuthActivity::class.java).byFinishingAll().start()
     }

@@ -73,6 +73,7 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
 
     // Data
     private var totalBalance: Float? = null
+    private var totalWithDraw: Float? = null
     private var fitnessDataResponseModel: FitnessDataResponseModel? = null
 
     private val serviceConnection = object : ServiceConnection {
@@ -204,8 +205,8 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
                             String.format("%s", "${it.totalStep}\nTotal Steps")
                         session.totalStepCountFromAPI = it.totalStep?.toInt() ?: 0
                         setTextDecoration()
-
                         totalBalance = it.earning?.toFloat()
+                        totalWithDraw = it.totalWithdraw?.toFloat()
                     }
                 }
                 else -> {
@@ -427,7 +428,7 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
                     WalletFragment.createBundle(
                         totalEarnedCoin = totalBalance ?: 0F,
                         totalAvailableCoin = session.user?.earning ?: 0F,
-                        totalWithdrawCoin = 0F
+                        totalWithdrawCoin = totalWithDraw ?: 0F
                     )
                 ).forResult(withDrawSuccessResult).start()
         }

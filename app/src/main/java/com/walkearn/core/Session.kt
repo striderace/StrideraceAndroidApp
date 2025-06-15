@@ -16,6 +16,8 @@ interface Session {
 
     val deviceId: String
 
+    var deviceToken: String
+
     var sessionStepCount: Float
 
     var totalStepCountFromAPI: Int
@@ -47,5 +49,6 @@ interface Session {
         const val IS_LOGGED_IN = "isLoggedIn"
         const val S3_CREDENTIALS = "s3Credentials"
         const val GOOGLE_KEYS = "googleKeys"
+        const val DEVICE_TOKEN = "deviceToken"
     }
 }

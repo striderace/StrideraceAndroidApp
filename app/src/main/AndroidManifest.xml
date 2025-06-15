@@ -31,6 +31,14 @@
         android:usesCleartextTraffic="true"
         tools:replace="android:allowBackup">
 
+        <service
+            android:name=".utils.NotificationService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
         <!-- Add this meta-data for Google Fit -->
         <property
             android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"

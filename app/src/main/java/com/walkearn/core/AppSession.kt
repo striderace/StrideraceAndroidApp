@@ -99,6 +99,12 @@ constructor(
             appPreferences.putParcelable(Session.GOOGLE_KEYS, value)
         }
 
+    override var deviceToken: String
+        get() = appPreferences.getString(Session.DEVICE_TOKEN)
+        set(value) {
+            appPreferences.putString(Session.DEVICE_TOKEN, value)
+        }
+
     override//  return StringUtils.equalsIgnoreCase(appPreferences.getString(Common.LANGUAGE), "ar") ? LANGUAGE_ARABIC : LANGUAGE_ENGLISH;
     val language: String
         get() = "en"

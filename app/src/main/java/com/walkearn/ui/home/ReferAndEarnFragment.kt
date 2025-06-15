@@ -40,16 +40,16 @@ class ReferAndEarnFragment : BaseFragment<ReferAndEarnFragmentBinding>() {
             howIWorksAdapter.setItems(
                 arrayListOf(
                     HowItWorksResponse(
-                        title = "1. Get Your Referral Code",
-                        message = "ou’ll get a unique referral code after signing up or logging in."
+                        title = "1. Invite & Earn",
+                        message = "Share your referral code or link with friends. When they sign up and purchase a subscription, you both earn bonus Taka."
                     ),
                     HowItWorksResponse(
-                        title = "2. Share Your Code",
-                        message = "ou’ll get a unique referral code after signing up or logging in."
+                        title = "2. Referral Reward Amount",
+                        message = "You will receive 3% of subscription amount for each successful referral."
                     ),
                     HowItWorksResponse(
-                        title = "3. Friend Signs Up & Subscribes",
-                        message = "You both get rewards based on their subscription amount!"
+                        title = "3. Reward Release Time",
+                        message = "Referral rewards will be credited within 24-48 hours after the referred user's payment is confirmed."
                     ),
                 ), 1
             )

@@ -8,6 +8,7 @@ import android.content.Context
 import android.graphics.Color
 import android.graphics.Rect
 import android.os.Bundle
+import android.util.Log
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
@@ -24,7 +25,10 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatEditText
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
+import com.google.android.gms.tasks.OnCompleteListener
 import com.google.android.material.snackbar.Snackbar
+import com.google.firebase.FirebaseApp
+import com.google.firebase.messaging.FirebaseMessaging
 import com.walkearn.R
 import com.walkearn.core.Session
 import com.walkearn.exception.ApplicationException
@@ -71,6 +75,8 @@ abstract class BaseActivity : AppCompatActivity(), HasToolbar, Navigator {
 
         setContentView(view)
 
+        FirebaseApp.initializeApp(this)
+        createFirebaseToken()
         /*if (toolbar != null)
             setSupportActionBar(toolbar)*/
 
@@ -404,6 +410,33 @@ abstract class BaseActivity : AppCompatActivity(), HasToolbar, Navigator {
             }
 
             snackbar.show()
+        }
+    }
+
+    private fun createFirebaseToken() {
+        try {
+            Log.e("FCM_TOKEN", "TRY")
+            FirebaseMessaging.getInstance().token.addOnCompleteListener(OnCompleteListener { task ->
+                Log.e("FCM_TOKEN SUCCESS", task.isSuccessful.toString())
+                if (!task.isSuccessful) {
+                    Log.e("FCM_TOKEN", task.isSuccessful.toString())
+                    return@OnCompleteListener
+                }
+                //Get new Instance ID token
+                val token = task.result
+                Log.e("FCM_TOKEN", token)
+                try {
+                    Log.e("FCM_TOKEN TRY", token)
+
+                    appSession.deviceToken = token
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+            })
+        } catch (e: Exception) {
+            Log.e("FCM_TOKEN", "CATCH")
+            Log.e("FCM_TOKEN ERROR", e.message.toString())
+            e.printStackTrace()
         }
     }
 
