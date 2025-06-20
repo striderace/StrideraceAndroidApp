@@ -3,7 +3,6 @@ package com.walkearn.ui.activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
-import com.walkearn.ui.home.HomeFragment
 import android.os.Bundle
 import android.provider.Settings
 import android.view.View

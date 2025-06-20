@@ -88,9 +88,10 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
                 stepTrackingService?.initializeFitness(fitnessOptions!!, getGoogleAccount())
             }
 
+            syncUIWithService()
             // Sync UI with service state
             //if (isAdded && !isDetached){
-                syncUIWithService()
+
 
            // }
 
