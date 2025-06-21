@@ -33,6 +33,7 @@ class SubscriptionTypeAdapter :
     }
 
     override fun createDataHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+        lastItemSelectedPos = getItemIndex(items?.find { it.isSelected })
         return ViewHolder(parent.toBinding())
     }
 }

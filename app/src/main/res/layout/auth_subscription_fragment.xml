@@ -17,6 +17,20 @@
         app:srcCompat="@drawable/ic_back" />
 
     <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/textViewToolbarTitle"
+        style="@style/semiBold.16.white"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:text="@string/label_add_subscription"
+        android:textAlignment="center"
+        app:layout_constraintBottom_toBottomOf="@id/imageViewBack"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/imageViewBack" />
+
+    <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/textViewSkip"
         style="@style/medium.14.white"
         android:layout_width="wrap_content"
