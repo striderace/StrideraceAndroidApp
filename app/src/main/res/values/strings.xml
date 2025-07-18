@@ -171,5 +171,7 @@
     <string name="label_crypto">Crypto</string>
     <string name="validation_please_upload_id_proof">Please upload ID Proof</string>
     <string name="label_faqs">FAQs</string>
+    <string name="label_bkash">bKash</string>
+    <string name="label_nagad">Nagad</string>
 
 </resources>

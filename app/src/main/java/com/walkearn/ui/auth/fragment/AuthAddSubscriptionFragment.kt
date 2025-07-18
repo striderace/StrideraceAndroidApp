@@ -1,11 +1,15 @@
 package com.walkearn.ui.auth.fragment
 
 import android.app.Activity
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.core.os.bundleOf
 import androidx.fragment.app.viewModels
 import com.nishith.photopicker.fileselector.MediaSelectHelper
@@ -23,9 +27,12 @@ import com.walkearn.ui.base.BaseFragment
 import com.walkearn.utils.extension.currencyNumberFormatter
 import com.walkearn.utils.extension.hide
 import com.walkearn.utils.extension.loadImageFromServerAny
+import com.walkearn.utils.extension.trimmedText
+import com.walkearn.utils.textdecorator.TextDecorator
 import dagger.hilt.android.AndroidEntryPoint
 import java.io.File
 import javax.inject.Inject
+
 
 @Suppress("DEPRECATION")
 @AndroidEntryPoint
@@ -91,6 +98,48 @@ class AuthAddSubscriptionFragment : BaseFragment<AuthAddSubscriptionFragmentBind
             mediaSelectHelper.canSelectMultipleImages(false)
             mediaSelectHelper.selectOptionsForImagePicker(true)
         }
+
+        textViewBkashDetails.setOnClickListener {
+            val cm: ClipboardManager =
+                requireContext().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+            cm.text = textViewBkashDetails.getText()
+            Toast.makeText(context, "Copied to clipboard", Toast.LENGTH_SHORT).show()
+        }
+
+        textViewNagadDetails.setOnClickListener {
+            val cm: ClipboardManager =
+                requireContext().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+            cm.text = textViewBkashDetails.getText()
+            Toast.makeText(context, "Copied to clipboard", Toast.LENGTH_SHORT).show()
+        }
+
+        textViewUSDT.setOnClickListener {
+            val text = textViewUSDT.text.toString()
+            val value = text.substringAfter(":").trim()
+            val cm =
+                requireContext().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+            cm.setPrimaryClip(ClipData.newPlainText("USDT:", value))
+            Toast.makeText(context, "Copied to clipboard", Toast.LENGTH_SHORT).show()
+        }
+
+        textViewBTC.setOnClickListener {
+            val text = textViewBTC.text.toString()
+            val value = text.substringAfter(":").trim()
+            val cm =
+                requireContext().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+            cm.setPrimaryClip(ClipData.newPlainText("BTC:", value))
+            Toast.makeText(context, "Copied to clipboard", Toast.LENGTH_SHORT).show()
+        }
+
+        textViewETH.setOnClickListener {
+            val text = textViewETH.text.toString()
+            val value = text.substringAfter(":").trim()
+            val cm =
+                requireContext().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+            cm.setPrimaryClip(ClipData.newPlainText("ETH:", value))
+            Toast.makeText(context, "Copied to clipboard", Toast.LENGTH_SHORT).show()
+        }
+
     }
 
     private fun callGetAdminBankDetailsAPI() {
@@ -134,11 +183,20 @@ class AuthAddSubscriptionFragment : BaseFragment<AuthAddSubscriptionFragmentBind
                         binding.textViewAccountNumber.text =
                             String.format("Account Number: %s", it.accountNumber)
                         binding.textViewIFSC.text = String.format("SWIFT Code: %s", it.ibanNumber)
-                        binding.textViewBkashDetails.text = String.format("bKash: %s", it.bkash)
-                        binding.textViewNagadDetails.text = String.format("Nagad: %s", it.nagad)
-                        binding.textViewUSDT.text = String.format("USDT: %s", it.usdt)
-                        binding.textViewBTC.text = String.format("USDT: %s", it.btc)
-                        binding.textViewETH.text = String.format("ETH: %s", it.eth)
+                        binding.textViewBkashDetails.text = it.bkash.toString()
+                        binding.textViewNagadDetails.text = it.nagad.toString()
+                        binding.textViewUSDT.text = String.format("USDT (TRC 20 Only):\n%s", it.usdt)
+                        binding.textViewBTC.text = String.format("BTC:\n%s", it.btc)
+                        binding.textViewETH.text = String.format("ETH:\n%s", it.eth)
+
+                        TextDecorator.decorate(
+                            binding.textViewUSDT,
+                            binding.textViewUSDT.trimmedText
+                        ).setTextColor(R.color.white, "USDT (TRC 20 Only):").build()
+                        TextDecorator.decorate(binding.textViewBTC, binding.textViewBTC.trimmedText)
+                            .setTextColor(R.color.white, "BTC:").build()
+                        TextDecorator.decorate(binding.textViewETH, binding.textViewETH.trimmedText)
+                            .setTextColor(R.color.white, "ETH:").build()
                     }
                 }
 

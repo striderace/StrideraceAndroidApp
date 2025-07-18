@@ -33,7 +33,6 @@ import com.walkearn.data.URLFactory
 import com.walkearn.data.pojo.FitnessDataResponseModel
 import com.walkearn.data.pojo.request.AddStepRequest
 import com.walkearn.databinding.HomeFragmentBinding
-import com.walkearn.di.App
 import com.walkearn.ui.activity.IsolatedActivity
 import com.walkearn.ui.auth.fragment.SubscriptionFragment
 import com.walkearn.ui.auth.viewmodel.LoginViewModel
@@ -93,7 +92,7 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
             //if (isAdded && !isDetached){
 
 
-           // }
+            // }
 
             // Set up callbacks
             setupServiceCallbacks()
@@ -119,12 +118,15 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
             binding.imageViewPlayPause.isSelected = serviceSessionActive
             updateStepCountUI()
 
-            Log.d(TAG, "UI synced with service - session active: $serviceSessionActive, steps: $currentServiceSteps")
+            Log.d(
+                TAG,
+                "UI synced with service - session active: $serviceSessionActive, steps: $currentServiceSteps"
+            )
         }
     }
 
     private fun setupServiceCallbacks() {
-        if (isAdded && !isDetached){
+        if (isAdded && !isDetached) {
             stepTrackingService?.setStepUpdateCallback { currentSteps ->
                 if (isAdded && !isDetached) {
                     handler.post {
@@ -136,7 +138,11 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
                             stepTrackingService?.stopSession()
                             stopAndDisconnectService()
                             binding.imageViewPlayPause.isSelected = false
-                            Toast.makeText(requireContext(), "Congratulations! You reached 200 steps!", Toast.LENGTH_LONG).show()
+                            Toast.makeText(
+                                requireContext(),
+                                "Congratulations! You reached 200 steps!",
+                                Toast.LENGTH_LONG
+                            ).show()
                         }
                     }
                 }
@@ -177,7 +183,8 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
                         binding.textViewUserGreetings.text =
                             String.format("Hello! %s", it.fullname?.split(" ")?.get(0) ?: "")
                         TextDecorator.decorate(
-                            binding.textViewUserGreetings, binding.textViewUserGreetings.text.toString()
+                            binding.textViewUserGreetings,
+                            binding.textViewUserGreetings.text.toString()
                         ).setTextColor(
                             R.color.white, "Hello!"
                         ).setTypeface(
@@ -187,6 +194,7 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
                         callGetTotalStepEarnAPI()
                     }
                 }
+
                 else -> {
                     hideLoader()
                     showErrorMessage(responseBody.message)
@@ -210,6 +218,7 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
                         totalWithDraw = it.totalWithdraw?.toFloat()
                     }
                 }
+
                 else -> {
                     hideLoader()
                     showErrorMessage(responseBody.message)
@@ -228,6 +237,7 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
                         updateStepCountUI()
                     }
                 }
+
                 else -> {
                     hideLoader()
                     showErrorMessage(responseBody.message)
@@ -236,7 +246,11 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
         })
     }
 
-    override fun createViewBinding(inflater: LayoutInflater, container: ViewGroup?, attachToRoot: Boolean): HomeFragmentBinding {
+    override fun createViewBinding(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        attachToRoot: Boolean
+    ): HomeFragmentBinding {
         return HomeFragmentBinding.inflate(inflater, container, attachToRoot)
     }
 
@@ -254,9 +268,9 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
         checkAndConnectToExistingService()
 
         // Check permissions after UI setup
-        handler.postDelayed({
+        /*handler.postDelayed({
             checkPermissions()
-        }, 300)
+        }, 300)*/
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
@@ -316,7 +330,7 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
     }
 
     private fun checkAndResetDailySession() {
-        val lastSessionDate = session.lastSessionDate ?: ""
+        val lastSessionDate = session.lastSessionDate
         val today = getCurrentDate()
 
         if (lastSessionDate != today) {
@@ -461,7 +475,7 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
             if (!isServiceBound) {
                 connectToService()
                 // Wait for service connection before starting session
-                handler.postDelayed({
+                Handler(Looper.getMainLooper()).postDelayed({
                     startSessionAfterConnection()
                 }, 500)
             } else {
@@ -473,13 +487,21 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
     private fun startSessionAfterConnection() {
         if (!isServiceBound || stepTrackingService == null) {
             Log.w(TAG, "Service not ready")
-            Toast.makeText(requireContext(), "Step tracking service is not ready", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                requireContext(),
+                "Step tracking service is not ready",
+                Toast.LENGTH_SHORT
+            ).show()
             return
         }
 
         if (!stepTrackingService!!.isReadyToStart()) {
             Log.w(TAG, "Service not ready to start - fitness not initialized")
-            Toast.makeText(requireContext(), "Please wait for fitness initialization", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                requireContext(),
+                "Please wait for fitness initialization",
+                Toast.LENGTH_SHORT
+            ).show()
             return
         }
 
@@ -575,50 +597,49 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
     private fun updateStepCountUISmooth() {
         if (!isAdded || isDetached) return
 
-      //  if (isVisible){
-            val displaySteps = session.sessionStepCount.coerceAtMost(sessionStepLimit)
+        //  if (isVisible){
+        val displaySteps = session.sessionStepCount.coerceAtMost(sessionStepLimit)
 
-            // Cancel any existing animation
-            stepAnimator?.cancel()
+        // Cancel any existing animation
+        stepAnimator?.cancel()
 
-            val diff = abs(displaySteps - lastDisplayedSteps)
-            if (diff >= 0.1f) {
-                stepAnimator = ValueAnimator.ofFloat(lastDisplayedSteps, displaySteps)
-                stepAnimator?.duration = 200
-                stepAnimator?.interpolator = DecelerateInterpolator()
+        val diff = abs(displaySteps - lastDisplayedSteps)
+        if (diff >= 0.1f) {
+            stepAnimator = ValueAnimator.ofFloat(lastDisplayedSteps, displaySteps)
+            stepAnimator?.duration = 200
+            stepAnimator?.interpolator = DecelerateInterpolator()
 
-                stepAnimator?.addUpdateListener { animation ->
+            stepAnimator?.addUpdateListener { animation ->
+                if (isAdded && !isDetached) {
+                    val animatedValue = animation.animatedValue as Float
+                    binding.roundSeekBar.progress = animatedValue.toLong()
+                }
+            }
+
+            stepAnimator?.addListener(object : AnimatorListenerAdapter() {
+                override fun onAnimationEnd(animation: Animator) {
                     if (isAdded && !isDetached) {
-                        val animatedValue = animation.animatedValue as Float
-                        binding.roundSeekBar.progress = animatedValue.toLong()
+                        if (binding != null) binding.roundSeekBar.progress = displaySteps.toLong()
                     }
+                    lastDisplayedSteps = displaySteps
+                    stepAnimator = null
                 }
 
-                stepAnimator?.addListener(object : AnimatorListenerAdapter() {
-                    override fun onAnimationEnd(animation: Animator) {
-                        if (isAdded && !isDetached) {
-                            if (binding != null)
-                            binding.roundSeekBar.progress = displaySteps.toLong()
-                        }
-                        lastDisplayedSteps = displaySteps
-                        stepAnimator = null
+                override fun onAnimationCancel(animation: Animator) {
+                    if (isAdded && !isDetached) {
+                        binding.roundSeekBar.progress = displaySteps.toLong()
                     }
+                    lastDisplayedSteps = displaySteps
+                    stepAnimator = null
+                }
+            })
 
-                    override fun onAnimationCancel(animation: Animator) {
-                        if (isAdded && !isDetached ) {
-                            binding.roundSeekBar.progress = displaySteps.toLong()
-                        }
-                        lastDisplayedSteps = displaySteps
-                        stepAnimator = null
-                    }
-                })
-
-                stepAnimator?.start()
-            } else {
-                binding.roundSeekBar.progress = displaySteps.toLong()
-                lastDisplayedSteps = displaySteps
-            }
-      //  }
+            stepAnimator?.start()
+        } else {
+            binding.roundSeekBar.progress = displaySteps.toLong()
+            lastDisplayedSteps = displaySteps
+        }
+        //  }
     }
 
     private fun updateStepCountUI() {
@@ -645,14 +666,18 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
 
     override fun onPermissionsGranted(perms: List<String>) {
         Log.d(TAG, "Permissions granted: ${perms.joinToString()}")
-        handler.postDelayed({
+        checkGoogleFitPermission()/*handler.postDelayed({
             checkGoogleFitPermission()
-        }, 300)
+        }, 300)*/
     }
 
     override fun onPermissionsDenied(perms: List<String>) {
         Log.d(TAG, "Permissions denied: ${perms.joinToString()}")
-        Toast.makeText(requireContext(), "Location permission is required for step tracking", Toast.LENGTH_LONG).show()
+        Toast.makeText(
+            requireContext(),
+            "Location permission is required for step tracking",
+            Toast.LENGTH_LONG
+        ).show()
     }
 
     override fun onPermissionNeverAsked(perms: List<String>) {
@@ -672,6 +697,9 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
 
         updateStepCountUI()
         callGetUserDetailsAPI()
+        Handler(Looper.getMainLooper()).postDelayed({
+            checkPermissions()
+        }, 500)
     }
 
     override fun onPause() {

@@ -36,7 +36,11 @@ class AuthActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         permissionUtil = PermissionUtilNew(this)
-
+        try {
+            // Your startup logic
+        } catch (e: Exception) {
+            Logger.logError("AuthStartupError", "Error during app start", e)
+        }
         getNotificationPermission()
         setUpToolbar()
         load(AuthTutorialFragment::class.java).replace(false)

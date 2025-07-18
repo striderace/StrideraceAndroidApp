@@ -35,7 +35,11 @@ class HomeActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         permissionUtil = PermissionUtilNew(this)
-
+        try {
+            // Your startup logic
+        } catch (e: Exception) {
+            Logger.logError("HomeStartupError", "Error during app start", e)
+        }
         getNotificationPermission()
         setUpToolbar()
         load(NewHomeFragment::class.java).replace(false)

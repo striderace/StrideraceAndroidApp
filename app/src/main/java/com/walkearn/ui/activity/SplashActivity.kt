@@ -6,6 +6,7 @@ import android.os.Handler
 import android.os.Looper
 import android.view.View
 import androidx.activity.viewModels
+import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.walkearn.data.URLFactory
 import com.walkearn.databinding.SplashActivityBinding
 import com.walkearn.ui.auth.viewmodel.LoginViewModel
@@ -29,6 +30,13 @@ class SplashActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        FirebaseCrashlytics.getInstance().log("App started")
+        FirebaseCrashlytics.getInstance().setCustomKey("UserID","WalkNEarn")
+        try {
+            // Your startup logic
+        } catch (e: Exception) {
+            Logger.logError("SplashStartupError", "Error during app start", e)
+        }
         observeLiveData()
         callGetKeysAPI()
     }
