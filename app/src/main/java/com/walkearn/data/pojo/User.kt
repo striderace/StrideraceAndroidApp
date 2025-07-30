@@ -18,6 +18,7 @@ data class User(
     @SerializedName("last_login") var lastLogin: String? = null,
     @SerializedName("referral_code") var referralCode: String? = null,
     @SerializedName("referral_id") var referralId: String? = null,
+    @SerializedName("referral_eaning") var referralEaning: Float? = null,
     @SerializedName("status") var status: String? = null,
     @SerializedName("insertdate") var insertdate: String? = null,
     @SerializedName("updatetime") var updatetime: String? = null,
@@ -32,5 +33,6 @@ data class User(
     @SerializedName("nagad") var nagad: String? = null,
     @SerializedName("bkash") var bkash: String? = null,
     @SerializedName("is_subscription") var isSubscription: String? = null,
-    @SerializedName("is_kyc") var isKyc: String? = null
+    @SerializedName("is_kyc") var isKyc: String? = null,
+    @SerializedName("subscription_name") var subscriptionName: String? = null,
 )

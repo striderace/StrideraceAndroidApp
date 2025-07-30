@@ -1,60 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.walkearn.utils.roundedconstraint.RoundedConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/constraintLayout"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginTop="@dimen/_10sdp"
-    app:backgroundColor="@android:color/transparent"
-    app:cornerAll="@dimen/_12sdp"
-    app:gradientStrokeColors="@array/rainbow_gradient"
-    app:gradientStrokeOrientation="TR_BL"
-    app:gradientStrokeType="LINEAR"
-    app:strokeLineWidth="1dp"
-    app:useGradientStroke="true">
+    android:background="@drawable/ic_bg_notification"
+    android:padding="@dimen/_10sdp">
 
-    <com.makeramen.roundedimageview.RoundedImageView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:scaleType="centerCrop"
-        android:src="@drawable/ok_bg_image"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:riv_corner_radius="@dimen/_12sdp" />
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="match_parent"
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/textViewTitle"
+        style="@style/regular.13.white"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:padding="@dimen/_14sdp">
+        android:ellipsize="end"
+        android:includeFontPadding="false"
+        android:maxLines="2"
+        android:text="Accuracy of Information"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/textViewTitle"
-            style="@style/semiBold.16.white"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Get Your Referral Code"
-            app:layout_constraintHorizontal_bias="0"
-            android:maxLines="2"
-            android:ellipsize="end"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/textViewDescription"
+        style="@style/regular.13"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:textColor="@color/whiteOpacity50"
+        android:includeFontPadding="false"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/textViewTitle"
+        tools:text="Ensure that all the details you provide (such as personal information, KYC documents, and payment details) are accurate and up to date." />
 
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/textViewDescription"
-            style="@style/regular.14"
-            android:layout_width="wrap_content"
-            android:layout_marginTop="@dimen/_10sdp"
-            android:layout_height="wrap_content"
-            android:text="ou’ll get a unique referral code after signing up or logging in."
-            app:layout_constraintHorizontal_bias="0"
-            android:maxLines="2"
-            android:textColor="@color/whiteOpacity50"
-            android:ellipsize="end"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/textViewTitle" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-</com.walkearn.utils.roundedconstraint.RoundedConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

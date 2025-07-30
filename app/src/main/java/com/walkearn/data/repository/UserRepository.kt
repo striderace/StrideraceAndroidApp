@@ -9,7 +9,9 @@ import com.walkearn.data.pojo.response.AdminBankDetailsResponse
 import com.walkearn.data.pojo.response.ForgotPasswordResponse
 import com.walkearn.data.pojo.response.GetKeysResponse
 import com.walkearn.data.pojo.response.GetSubscriptionListResponse
+import com.walkearn.data.pojo.response.ReferralLogListResponse
 import com.walkearn.data.pojo.response.TotalStepEarnResponse
+import com.walkearn.data.pojo.response.WithDrawListResponse
 import com.walkearn.data.response.FaqResponse
 import com.walkearn.data.response.OTPSuccessResponse
 
@@ -36,6 +38,8 @@ interface UserRepository {
     suspend fun doKyc(request: SignUpRequest): DataWrapper<Any>
     suspend fun sendWithDrawRequest(request: SignUpRequest): DataWrapper<Any>
     suspend fun addPaymentOption(request: SignUpRequest): DataWrapper<Any>
+    suspend fun getWithdrawLog(request: SignUpRequest): DataWrapper<ArrayList<WithDrawListResponse>>
+    suspend fun getReferralLog(request: SignUpRequest): DataWrapper<ArrayList<ReferralLogListResponse>>
     suspend fun getSubscription(): DataWrapper<ArrayList<GetSubscriptionListResponse>>
     suspend fun addSubscription(request: SignUpRequest): DataWrapper<Any>
 

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/_10sdp"
+    android:paddingVertical="@dimen/_2sdp">
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/textViewReferTo"
+        style="@style/semiBold.12.white"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/_5sdp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        app:layout_constraintEnd_toStartOf="@id/textViewCoins"
+        app:layout_constraintHorizontal_bias="0"
+        app:layout_constraintHorizontal_chainStyle="spread_inside"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="Refer to Tonny" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/textViewCoins"
+        style="@style/semiBold.12.white"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="2"
+        app:layout_constraintBottom_toBottomOf="@id/textViewReferTo"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0"
+        app:layout_constraintStart_toEndOf="@id/textViewReferTo"
+        app:layout_constraintTop_toTopOf="@id/textViewReferTo"
+        tools:text="BDT 10" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/textViewPercentage"
+        style="@style/semiBold.12.white"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/_5sdp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/textViewDate"
+        app:layout_constraintStart_toStartOf="@id/textViewReferTo"
+        app:layout_constraintTop_toBottomOf="@id/textViewReferTo"
+        tools:text="5% of Subscription" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/textViewDate"
+        style="@style/regular.10.white"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:ellipsize="end"
+        android:maxLines="2"
+        app:layout_constraintBottom_toBottomOf="@id/textViewPercentage"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="1"
+        app:layout_constraintStart_toEndOf="@id/textViewPercentage"
+        app:layout_constraintTop_toTopOf="@id/textViewPercentage"
+        tools:text="20th July, 2025" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

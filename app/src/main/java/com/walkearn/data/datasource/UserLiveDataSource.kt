@@ -9,7 +9,9 @@ import com.walkearn.data.pojo.response.AdminBankDetailsResponse
 import com.walkearn.data.pojo.response.ForgotPasswordResponse
 import com.walkearn.data.pojo.response.GetKeysResponse
 import com.walkearn.data.pojo.response.GetSubscriptionListResponse
+import com.walkearn.data.pojo.response.ReferralLogListResponse
 import com.walkearn.data.pojo.response.TotalStepEarnResponse
+import com.walkearn.data.pojo.response.WithDrawListResponse
 import com.walkearn.data.repository.UserRepository
 import com.walkearn.data.response.FaqResponse
 import com.walkearn.data.response.OTPSuccessResponse
@@ -103,6 +105,14 @@ class UserLiveDataSource @Inject constructor(private val authenticationService: 
 
     override suspend fun addPaymentOption(request: SignUpRequest): DataWrapper<Any> {
         return execute { authenticationService.addPaymentOption(request) }
+    }
+
+    override suspend fun getWithdrawLog(request: SignUpRequest): DataWrapper<ArrayList<WithDrawListResponse>> {
+        return execute { authenticationService.getWithdrawLog(request) }
+    }
+
+    override suspend fun getReferralLog(request: SignUpRequest): DataWrapper<ArrayList<ReferralLogListResponse>> {
+        return execute { authenticationService.getReferralLog(request) }
     }
 
     override suspend fun getSubscription(): DataWrapper<ArrayList<GetSubscriptionListResponse>> {

@@ -473,7 +473,15 @@
         <item name="android:textSize">@dimen/_12ssp</item>
     </style>
 
+    <style name="regular.10">
+        <item name="android:textSize">@dimen/_10ssp</item>
+    </style>
+
     <style name="semiBold.12.white">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="regular.10.white">
         <item name="android:textColor">@color/white</item>
     </style>
 

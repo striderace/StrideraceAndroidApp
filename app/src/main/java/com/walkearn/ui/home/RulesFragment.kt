@@ -48,6 +48,18 @@ class RulesFragment : BaseFragment<NotificationFragmentBinding>() {
                         message = "Steps are counted only when the app is actively tracking. Your total step count resets every 12 A.M. daily."
                     ),
                     RulesResponse(
+                        title = "How to earn the coins?",
+                        message = "To begin earning, users must first purchase a subscription. Once the subscription is purchased and approved by the admin, users can start earning by walking."
+                    ),
+                    RulesResponse(
+                        title = "How coins credit calculation works?",
+                        message = "Once the user purchases a subscription, coins will be credited based on the return percentage of that subscription. For example, if the user purchases the Basic Plan for BDT 2000, it offers a return of 0.3% per step. So, for 10 steps: 10 steps × 0.3 = BDT 3."
+                    ),
+                    RulesResponse(
+                        title = "Can I purchase multiple subscription?",
+                        message = "You can purchase multiple subscriptions at any time. If you purchase the Basic Plan twice, the return percentage will be multiplied accordingly. For example, purchasing the Basic Plan (BDT 2000 with a 0.3% return) twice means a total of BDT 4000 with a 0.6% return. In this case, for 10 steps: 10 steps × 0.6 = BDT 6 will be credited."
+                    ),
+                    RulesResponse(
                         title = "Coin Earning Limits",
                         message = "The number of coins you can earn each day is based on your physical activity. Coin earning may be capped depending on system settings."
                     ),

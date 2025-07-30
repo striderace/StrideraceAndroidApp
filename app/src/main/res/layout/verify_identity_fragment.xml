@@ -148,12 +148,14 @@
 
             <com.makeramen.roundedimageview.RoundedImageView
                 android:id="@+id/imageViewDocument"
-                android:layout_width="140dp"
-                android:layout_height="120dp"
+                android:layout_width="0dp"
+                android:layout_height="100dp"
                 android:layout_marginTop="@dimen/_10sdp"
                 android:scaleType="centerCrop"
                 app:riv_corner_radius="@dimen/_5sdp"
+                android:layout_marginEnd="@dimen/_5sdp"
                 android:background="@drawable/bg_edittext"
+                app:layout_constraintEnd_toStartOf="@id/imageViewDocumentBack"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/textViewUploadDocument" />
 
@@ -167,6 +169,29 @@
                 app:layout_constraintTop_toTopOf="@id/imageViewDocument"
                 app:srcCompat="@drawable/ic_add" />
 
+            <com.makeramen.roundedimageview.RoundedImageView
+                android:id="@+id/imageViewDocumentBack"
+                android:layout_width="0dp"
+                android:layout_height="100dp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:scaleType="centerCrop"
+                app:riv_corner_radius="@dimen/_5sdp"
+                android:layout_marginStart="@dimen/_5sdp"
+                android:background="@drawable/bg_edittext"
+                app:layout_constraintStart_toEndOf="@id/imageViewDocument"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/textViewUploadDocument" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/imageViewAddBack"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintBottom_toBottomOf="@id/imageViewDocumentBack"
+                app:layout_constraintEnd_toEndOf="@id/imageViewDocumentBack"
+                app:layout_constraintStart_toStartOf="@id/imageViewDocumentBack"
+                app:layout_constraintTop_toTopOf="@id/imageViewDocumentBack"
+                app:srcCompat="@drawable/ic_add" />
+
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/textViewIdProof"
                 style="@style/golosRegular12White"
@@ -174,10 +199,22 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_10sdp"
                 android:gravity="center"
-                android:text="@string/label_id_proof"
+                android:text="@string/id_proof_front"
                 app:layout_constraintEnd_toEndOf="@id/imageViewDocument"
                 app:layout_constraintStart_toStartOf="@id/imageViewDocument"
                 app:layout_constraintTop_toBottomOf="@id/imageViewDocument" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/textViewIdProofBack"
+                style="@style/golosRegular12White"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:gravity="center"
+                android:text="@string/id_proof_back"
+                app:layout_constraintEnd_toEndOf="@id/imageViewDocumentBack"
+                app:layout_constraintStart_toStartOf="@id/imageViewDocumentBack"
+                app:layout_constraintTop_toBottomOf="@id/imageViewDocumentBack" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/buttonSubmit"

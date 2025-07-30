@@ -1,11 +1,13 @@
 package com.walkearn.ui.home
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.viewModels
 import com.walkearn.BuildConfig
@@ -102,6 +104,7 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
             if (result.resultCode == Activity.RESULT_OK) {
                 result.data?.extras?.getString("kycSuccess")?.let {
                     showMessage(it)
+                    loginViewModel.getUserDetails()
                 }
             }
         }
@@ -143,18 +146,19 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
                 arrayListOf(
                     ProfileGeneralData(
                         icon = R.drawable.ic_crown,
-                        title = "Bronze Level",
+                        title = session.user?.subscriptionName.toString()
+                            .ifEmpty { "Subscription Pending" },
                         message = "Upgrade to earn more per step!"
                     ),
                     ProfileGeneralData(
                         icon = if (session.user?.isKyc == "1") R.drawable.image_confirmed else R.drawable.ic_pending,
-                        title = if (session.user?.isKyc == "1") "KYC" else "KYC Pending",
+                        title = if (session.user?.isKyc == "1") "KYC" else if (session.user?.isKyc == "2") "KYC Requested" else "KYC Pending",
                         message = "Required for secure withdrawals."
                     ),
                     ProfileGeneralData(
                         icon = R.drawable.image_refer_earn,
-                        title = "Refer & Earn",
-                        message = "Invite friends to join and earn rewards when they subscribe!"
+                        title = "Your Promocode",
+                        message = "Invite friends to join and earn rewards when they subscribe with your promocode!"
                     ),
                 ), 1
             )
@@ -172,6 +176,7 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
                     ProfileGeneralData(title = "FAQs"),
                     ProfileGeneralData(title = "About Us"),
                     ProfileGeneralData(title = "Contact Us"),
+                    ProfileGeneralData(title = "Live Chat on Telegram")
                 ), 1
             )
         }
@@ -217,22 +222,32 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
                 .forResult(bKashNagadAddUpdateSuccessResult).start()
         }
 
-        profileGeneralAdapter.setOnItemClickListener {
-            when (it.title) {
-                "Bronze Level" -> {
+        profileGeneralAdapter.setOnItemClickPositionListener { item, position ->
+            when (position) {
+                0 -> {
                     navigator.loadActivity(
                         IsolatedActivity::class.java, SubscriptionFragment::class.java
                     ).forResult(subscriptionSuccessResult)
                         .addBundle(SubscriptionFragment.createBundle(isFromSignUp = false)).start()
                 }
 
-                "KYC Pending" -> {
-                    navigator.loadActivity(
-                        IsolatedActivity::class.java, VerifyIdentityFragment::class.java
-                    ).forResult(kycSuccessResult).start()
+                1 -> {
+                    if (session.user?.isKyc == "0") {
+                        navigator.loadActivity(
+                            IsolatedActivity::class.java, VerifyIdentityFragment::class.java
+                        ).forResult(kycSuccessResult).start()
+                    } else {
+                        if (session.user?.isKyc == "2") {
+                            Toast.makeText(
+                                requireContext(),
+                                "KYC Requested. Please wait for admin approval.",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                    }
                 }
 
-                "Refer & Earn" -> {
+                2 -> {
                     navigator.loadActivity(
                         IsolatedActivity::class.java, ReferAndEarnFragment::class.java
                     ).start()
@@ -272,6 +287,24 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
                     navigator.loadActivity(
                         IsolatedActivity::class.java, ContactUsFragment::class.java
                     ).forResult(contactSuccessResult).start()
+                }
+
+                "Live Chat on Telegram" -> {
+                    val username = "GDP_support_center"
+                    val telegramIntent = Intent(Intent.ACTION_VIEW).apply {
+                        data = Uri.parse("https://t.me/$username")
+                        setPackage("org.telegram.messenger")
+                    }
+
+                    try {
+                        startActivity(telegramIntent)
+                    } catch (e: ActivityNotFoundException) {
+                        val playStoreIntent = Intent(Intent.ACTION_VIEW).apply {
+                            data =
+                                Uri.parse("https://play.google.com/store/apps/details?id=org.telegram.messenger")
+                        }
+                        startActivity(playStoreIntent)
+                    }
                 }
 
                 "Terms & Conditions" -> {

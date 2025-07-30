@@ -9,7 +9,9 @@ import com.walkearn.data.pojo.response.AdminBankDetailsResponse
 import com.walkearn.data.pojo.response.ForgotPasswordResponse
 import com.walkearn.data.pojo.response.GetKeysResponse
 import com.walkearn.data.pojo.response.GetSubscriptionListResponse
+import com.walkearn.data.pojo.response.ReferralLogListResponse
 import com.walkearn.data.pojo.response.TotalStepEarnResponse
+import com.walkearn.data.pojo.response.WithDrawListResponse
 import com.walkearn.data.repository.UserRepository
 import com.walkearn.data.response.FaqResponse
 import com.walkearn.data.response.OTPSuccessResponse
@@ -188,6 +190,22 @@ class LoginViewModel @Inject constructor(private val userRepository: UserReposit
         viewModelScope.launch {
             val result = userRepository.addPaymentOption(request)
             addPaymentOptionLiveData.value = result
+        }
+    }
+
+    val getWithDrawLogLiveData = APILiveData<ArrayList<WithDrawListResponse>>()
+    fun getWithDrawLog(request: SignUpRequest) {
+        viewModelScope.launch {
+            val result = userRepository.getWithdrawLog(request)
+            getWithDrawLogLiveData.value = result
+        }
+    }
+
+    val getReferralLogLiveData = APILiveData<ArrayList<ReferralLogListResponse>>()
+    fun getReferralLog(request: SignUpRequest) {
+        viewModelScope.launch {
+            val result = userRepository.getReferralLog(request)
+            getReferralLogLiveData.value = result
         }
     }
 

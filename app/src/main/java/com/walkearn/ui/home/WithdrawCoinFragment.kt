@@ -48,7 +48,7 @@ class WithdrawCoinFragment : BaseFragment<WithdrawCoinFragmentBinding>() {
             validator.submit(editTextCoin).checkEmpty()
                 .errorMessage(getString(R.string.validation_please_enter_withdraw_coin)).check()
 
-            if (editTextCoin.trimmedText > session.user?.earning.toString() || editTextCoin.trimmedText.startsWith(
+            if (editTextCoin.trimmedText.toFloat() > session.user?.earning.toString().toFloat() || editTextCoin.trimmedText.startsWith(
                     "0"
                 )
             ) {

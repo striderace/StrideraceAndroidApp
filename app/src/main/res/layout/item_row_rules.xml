@@ -6,15 +6,14 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginTop="@dimen/_10sdp"
-    android:background="@drawable/ic_bg_notifications"
-    android:padding="@dimen/_14sdp">
+    android:background="@drawable/ic_bg_notification"
+    android:padding="@dimen/_10sdp">
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/textViewTitle"
-        style="@style/regular.14.white"
-        android:layout_width="wrap_content"
+        style="@style/regular.13.white"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/_10sdp"
         android:ellipsize="end"
         android:includeFontPadding="false"
         android:maxLines="2"
@@ -27,15 +26,12 @@
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/textViewSubTitle"
-        style="@style/regular.14"
-        android:layout_width="wrap_content"
+        style="@style/regular.13"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/_10sdp"
-        android:layout_marginTop="@dimen/_10sdp"
-        android:ellipsize="end"
+        android:layout_marginTop="@dimen/_5sdp"
         android:textColor="@color/whiteOpacity50"
         android:includeFontPadding="false"
-        android:maxLines="4"
         app:layout_constrainedWidth="true"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0"

@@ -37,6 +37,7 @@ import com.walkearn.ui.activity.IsolatedActivity
 import com.walkearn.ui.auth.fragment.SubscriptionFragment
 import com.walkearn.ui.auth.viewmodel.LoginViewModel
 import com.walkearn.ui.base.BaseFragment
+import com.walkearn.ui.bottomsheet.StepCountCompletedBottomSheet
 import com.walkearn.utils.extension.getFont
 import com.walkearn.utils.extension.loadImageFromServerAny
 import com.walkearn.utils.textdecorator.TextDecorator
@@ -182,6 +183,12 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
                         session.userSession = it.token.toString()
                         binding.textViewUserGreetings.text =
                             String.format("Hello! %s", it.fullname?.split(" ")?.get(0) ?: "")
+                        binding.textViewLevel.text =
+                            it.subscriptionName.toString().ifEmpty {
+                                String.format(
+                                    "%s", "Subscription Pending"
+                                )
+                            }
                         TextDecorator.decorate(
                             binding.textViewUserGreetings,
                             binding.textViewUserGreetings.text.toString()
@@ -197,6 +204,9 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
 
                 else -> {
                     hideLoader()
+                    binding.textViewLevel.text = String.format(
+                        "%s", "Subscription Pending"
+                    )
                     showErrorMessage(responseBody.message)
                 }
             }
@@ -211,11 +221,16 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
                             String.format("%s", "${it.earning}\nTotal Balance")
 
                         binding.textViewTotalSteps.text =
-                            String.format("%s", "${it.totalStep}\nTotal Steps")
+                            String.format("%s", "${it.totalStep}\nToday's Step")
+                        session.sessionStepCount = it.totalStep?.toFloat() ?: 0F
                         session.totalStepCountFromAPI = it.totalStep?.toInt() ?: 0
                         setTextDecoration()
                         totalBalance = it.earning?.toFloat()
                         totalWithDraw = it.totalWithdraw?.toFloat()
+
+                        val currentSteps = session.sessionStepCount.toInt()
+                        binding.roundSeekBar.progress = currentSteps.toLong()
+                        lastDisplayedSteps = currentSteps.toFloat()
                     }
                 }
 
@@ -247,9 +262,7 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
     }
 
     override fun createViewBinding(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        attachToRoot: Boolean
+        inflater: LayoutInflater, container: ViewGroup?, attachToRoot: Boolean
     ): HomeFragmentBinding {
         return HomeFragmentBinding.inflate(inflater, container, attachToRoot)
     }
@@ -257,20 +270,11 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
     @RequiresApi(Build.VERSION_CODES.O)
     override fun bindData() {
         fitnessDataResponseModel = FitnessDataResponseModel()
-
-        setUpData()
         setTextDecoration()
         checkAndResetDailySession()
         setClickListener()
         updateStepCountUI()
-
-        // Check if service is already running and connect to it
         checkAndConnectToExistingService()
-
-        // Check permissions after UI setup
-        /*handler.postDelayed({
-            checkPermissions()
-        }, 300)*/
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
@@ -295,7 +299,6 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
 
     private fun setUpData() = with(binding) {
         val currentSteps = session.sessionStepCount.toInt()
-        textViewLevel.text = String.format("%s", "Bronze Level")
         roundSeekBar.progress = currentSteps.toLong()
         lastDisplayedSteps = currentSteps.toFloat()
     }
@@ -304,11 +307,11 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
         TextDecorator.decorate(
             textViewTotalSteps, textViewTotalSteps.text.toString()
         ).setTextColor(
-            R.color.colorGray, "Total Steps"
+            R.color.colorGray, "Today's Step"
         ).setTypeface(
-            getFont(R.font.golos_regular, requireContext()), "Total Steps"
+            getFont(R.font.golos_regular, requireContext()), "Today's Step"
         ).setAbsoluteSize(
-            resources.getDimensionPixelSize(R.dimen._12ssp), "Total Steps"
+            resources.getDimensionPixelSize(R.dimen._12ssp), "Today's Step"
         ).build()
 
         TextDecorator.decorate(
@@ -416,7 +419,15 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
     @RequiresApi(Build.VERSION_CODES.O)
     private fun setClickListener() = with(binding) {
         imageViewPlayPause.setOnClickListener {
-            handlePlayPauseClick()
+            callGetUserDetailsAPI()
+            if (session.sessionStepCount.toInt().toString() == "200") {
+                val stepCountCompletedBottomSheet = StepCountCompletedBottomSheet()
+                stepCountCompletedBottomSheet.show(
+                    childFragmentManager, stepCountCompletedBottomSheet.tag
+                )
+            } else {
+                handlePlayPauseClick()
+            }
         }
 
         imageViewNotification.setOnClickListener {
@@ -488,9 +499,7 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
         if (!isServiceBound || stepTrackingService == null) {
             Log.w(TAG, "Service not ready")
             Toast.makeText(
-                requireContext(),
-                "Step tracking service is not ready",
-                Toast.LENGTH_SHORT
+                requireContext(), "Step tracking service is not ready", Toast.LENGTH_SHORT
             ).show()
             return
         }
@@ -498,9 +507,7 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
         if (!stepTrackingService!!.isReadyToStart()) {
             Log.w(TAG, "Service not ready to start - fitness not initialized")
             Toast.makeText(
-                requireContext(),
-                "Please wait for fitness initialization",
-                Toast.LENGTH_SHORT
+                requireContext(), "Please wait for fitness initialization", Toast.LENGTH_SHORT
             ).show()
             return
         }
@@ -511,8 +518,6 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
             Log.d(TAG, "Session started by user")
         } else {
             Log.w(TAG, "Failed to start session")
-            //Toast.makeText(requireContext(), "Failed to start step tracking", Toast.LENGTH_SHORT).show()
-            // If failed to start, stop the service
             stopAndDisconnectService()
         }
     }
@@ -666,17 +671,13 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
 
     override fun onPermissionsGranted(perms: List<String>) {
         Log.d(TAG, "Permissions granted: ${perms.joinToString()}")
-        checkGoogleFitPermission()/*handler.postDelayed({
-            checkGoogleFitPermission()
-        }, 300)*/
+        checkGoogleFitPermission()
     }
 
     override fun onPermissionsDenied(perms: List<String>) {
         Log.d(TAG, "Permissions denied: ${perms.joinToString()}")
         Toast.makeText(
-            requireContext(),
-            "Location permission is required for step tracking",
-            Toast.LENGTH_LONG
+            requireContext(), "Location permission is required for step tracking", Toast.LENGTH_LONG
         ).show()
     }
 

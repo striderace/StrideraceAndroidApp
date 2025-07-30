@@ -10,7 +10,9 @@ import com.walkearn.data.pojo.response.AdminBankDetailsResponse
 import com.walkearn.data.pojo.response.ForgotPasswordResponse
 import com.walkearn.data.pojo.response.GetKeysResponse
 import com.walkearn.data.pojo.response.GetSubscriptionListResponse
+import com.walkearn.data.pojo.response.ReferralLogListResponse
 import com.walkearn.data.pojo.response.TotalStepEarnResponse
+import com.walkearn.data.pojo.response.WithDrawListResponse
 import com.walkearn.data.response.FaqResponse
 import com.walkearn.data.response.OTPSuccessResponse
 import retrofit2.http.Body
@@ -80,6 +82,12 @@ interface AuthenticationService {
 
     @POST(URLFactory.Method.ADD_PAYMENT_OPTION)
     suspend fun addPaymentOption(@Body request: SignUpRequest): ResponseBody<Any>
+
+    @POST(URLFactory.Method.GET_WITHDRAW_LOG)
+    suspend fun getWithdrawLog(@Body request: SignUpRequest): ResponseBody<ArrayList<WithDrawListResponse>>
+
+    @POST(URLFactory.Method.GET_REFERRAL_LOG)
+    suspend fun getReferralLog(@Body request: SignUpRequest): ResponseBody<ArrayList<ReferralLogListResponse>>
 
     @POST(URLFactory.Method.GET_SUBSCRIPTION)
     suspend fun getSubscription(): ResponseBody<ArrayList<GetSubscriptionListResponse>>

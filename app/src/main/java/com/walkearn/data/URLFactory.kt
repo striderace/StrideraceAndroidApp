@@ -58,6 +58,8 @@ object URLFactory {
         const val DO_KYC = "${USER}do_kyc"
         const val SEND_WITHDRAW_REQUEST = "${USER}send_withdraw_request"
         const val ADD_PAYMENT_OPTION = "${USER}add_payment_option"
+        const val GET_WITHDRAW_LOG = "${USER}get_withdraw_log"
+        const val GET_REFERRAL_LOG = "${USER}get_referral_log"
         const val GET_SUBSCRIPTION = "${SUBSCRIPTION}get_subscription"
         const val ADD_SUBSCRIPTION = "${SUBSCRIPTION}add_subscription"
     }

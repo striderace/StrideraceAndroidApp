@@ -5,7 +5,7 @@
     android:id="@+id/constraintLayout"
     android:padding="@dimen/_14sdp"
     android:layout_width="match_parent"
-    android:background="@drawable/ic_bg_notifications"
+    android:background="@drawable/ic_bg_notification"
     android:layout_height="wrap_content"
     android:layout_marginTop="@dimen/_10sdp">
 

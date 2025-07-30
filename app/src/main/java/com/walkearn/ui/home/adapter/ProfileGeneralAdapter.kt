@@ -45,7 +45,7 @@ class ProfileGeneralAdapter :
             textViewTitle.text = item.title
             textViewDescription.text = item.message
             root.setOnClickListener {
-                onClickListener?.invoke(item)
+                onClickPositionListener?.invoke(item,adapterPosition)
             }
         }
     }

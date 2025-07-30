@@ -7,16 +7,24 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.os.bundleOf
+import androidx.core.widget.NestedScrollView
 import androidx.fragment.app.viewModels
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.walkearn.R
 import com.walkearn.data.URLFactory
+import com.walkearn.data.pojo.request.SignUpRequest
 import com.walkearn.databinding.WalletFragmentBinding
 import com.walkearn.ui.activity.IsolatedActivity
 import com.walkearn.ui.auth.viewmodel.LoginViewModel
 import com.walkearn.ui.base.BaseFragment
 import com.walkearn.ui.bottomsheet.SuccessBottomSheet
+import com.walkearn.ui.home.adapter.WithDrawRequestAdapter
+import com.walkearn.utils.EndlessRecyclerViewScrollListener
 import com.walkearn.utils.extension.currencyNumberFormatter
 import com.walkearn.utils.extension.getFont
+import com.walkearn.utils.extension.hide
+import com.walkearn.utils.extension.show
 import com.walkearn.utils.textdecorator.TextDecorator
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -24,6 +32,9 @@ import dagger.hilt.android.AndroidEntryPoint
 class WalletFragment : BaseFragment<WalletFragmentBinding>() {
 
     private val loginViewModel: LoginViewModel by viewModels()
+
+    private var page = 1
+    private var isLoading: Boolean = false
 
     companion object {
         const val TOTAL_EARNED_COIN = "totalEarnedCoins"
@@ -51,6 +62,10 @@ class WalletFragment : BaseFragment<WalletFragmentBinding>() {
         arguments?.getFloat(TOTAL_WITHDRAW)
     }
 
+    private val withDrawRequestAdapter by lazy {
+        WithDrawRequestAdapter()
+    }
+
     private var successMessage: String? = null
 
     private val withDrawSuccessResult =
@@ -67,6 +82,23 @@ class WalletFragment : BaseFragment<WalletFragmentBinding>() {
             }
         }
 
+    private val recyclerViewScrollListener by lazy {
+        object : EndlessRecyclerViewScrollListener(
+            binding.recyclerViewWithdrawCoins.layoutManager as LinearLayoutManager, page
+        ) {
+            override fun onLoadMore(
+                page: Int,
+                totalItemsCount: Int,
+                view: RecyclerView?,
+            ) {
+                if (!isLoading) {
+                    this@WalletFragment.page = page
+                    callWithDrawListAPI()
+                }
+            }
+        }
+    }
+
     override fun createViewBinding(
         inflater: LayoutInflater, container: ViewGroup?, attachToRoot: Boolean
     ): WalletFragmentBinding {
@@ -78,10 +110,28 @@ class WalletFragment : BaseFragment<WalletFragmentBinding>() {
         observeLiveData()
     }
 
-    override fun bindData() = with(binding) {
+    override fun bindData() {
+        callWithDrawListAPI()
+        setUpRecyclerView()
         setUpData()
         setTextDecoration()
         setClickListener()
+    }
+
+    private fun callWithDrawListAPI() {
+        loginViewModel.getWithDrawLog(
+            SignUpRequest(
+                page = this@WalletFragment.page.toString()
+            )
+        )
+    }
+
+    private fun setUpRecyclerView() = with(binding) {
+        recyclerViewWithdrawCoins.apply {
+            adapter = withDrawRequestAdapter
+            layoutManager = LinearLayoutManager(requireContext(), RecyclerView.VERTICAL, false)
+            addOnScrollListener(recyclerViewScrollListener)
+        }
     }
 
     private fun setClickListener() = with(binding) {
@@ -105,6 +155,12 @@ class WalletFragment : BaseFragment<WalletFragmentBinding>() {
                 successBottomSheet.show(childFragmentManager, successBottomSheet.tag)
             }
             //
+        }
+
+        textViewViewDetails.setOnClickListener {
+            navigator.loadActivity(
+                IsolatedActivity::class.java, EarningBifurcationFragment::class.java
+            ).start()
         }
     }
 
@@ -182,6 +238,37 @@ class WalletFragment : BaseFragment<WalletFragmentBinding>() {
                 else -> {
                     hideLoader()
                     showErrorMessage(responseBody.message)
+                }
+            }
+        })
+
+        loginViewModel.getWithDrawLogLiveData.observe(this, onChange = { responseBody ->
+            when (responseBody.responseCode) {
+                URLFactory.StatusCode.CODE_SUCCESS -> {
+                    hideLoader()
+                    isLoading = false
+                    responseBody.data?.let {
+                        binding.textViewNoDataFound.hide()
+                        withDrawRequestAdapter.setItems(it, page)
+                    }
+                }
+
+                URLFactory.StatusCode.CODE_NO_DATA -> {
+                    isLoading = true
+                    if (page == 1) {
+                        withDrawRequestAdapter.clearAllItem()
+                        binding.textViewNoDataFound.show()
+                        binding.textViewNoDataFound.text = responseBody.message
+                    }
+                }
+
+                else -> {
+                    hideLoader()
+                    if (page == 1) {
+                        withDrawRequestAdapter.clearAllItem()
+                        binding.textViewNoDataFound.show()
+                        binding.textViewNoDataFound.text = responseBody.message
+                    }
                 }
             }
         })

@@ -60,7 +60,7 @@
     <string name="label_we_ll_send_a_one_time_password_otp_to_your_registered_email_address">We’ll send a One-Time Password (OTP) to your registered email address.</string>
     <string name="btn_submit">Submit</string>
     <string name="label_otp_verification">OTP Verification</string>
-    <string name="label_we_ve_sent_a_6_digit_code_to_your_email_please_enter_it_below_to_verify_your_identity">We’ve sent a 6-digit code to your email. Please enter it below to verify your identity.</string>
+    <string name="label_we_ve_sent_a_6_digit_code_to_your_email_please_enter_it_below_to_verify_your_identity">We’ve sent a 4-digit code to your email. Please enter it below to verify your identity.</string>
     <string name="btn_verify">Verify</string>
     <string name="label_create_a_new_password">Create a New Password</string>
     <string name="label_set_a_strong_password_you_haven_t_used_before">Set a strong password you haven’t used before.</string>
@@ -91,8 +91,9 @@
     <string name="label_upgrade_to_earn_more_per_step">Upgrade to earn more per step!</string>
     <string name="label_rules">Rules</string>
     <string name="label_view_rules_and_earn_more">View rules and earn more</string>
-    <string name="label_invite_friends_to_join_and_earn_rewards_when_they_subscribe">Invite friends to join and earn rewards when they subscribe!</string>
+    <string name="label_invite_friends_to_join_and_earn_rewards_when_they_subscribe">Invite friends to join and earn rewards when they subscribe with your promocode!</string>
     <string name="label_refer_amp_earn">Refer &amp; Earn</string>
+    <string name="label_promocode">Your Promocode</string>
     <string name="label_walk_earn_and_win">Walk, Earn, and Win</string>
     <string name="label_your_steps_turn_into_real_rewards">Your steps turn into real rewards!</string>
     <string name="title_rules">Rules</string>
@@ -173,5 +174,14 @@
     <string name="label_faqs">FAQs</string>
     <string name="label_bkash">bKash</string>
     <string name="label_nagad">Nagad</string>
-
+    <string name="label_you_ve_completed_today_s_200_steps_task_you_can_begin_again_tomorrow_thank_you">You’ve completed today’s 200 Steps task. You can begin again tomorrow. Thank you!</string>
+    <string name="id_proof_front">ID Proof (Front)</string>
+    <string name="id_proof_back">ID Proof (Back)</string>
+    <string name="validation_please_upload_front_id_proof">Please upload front id proof</string>
+    <string name="validation_please_upload_back_id_proof">Please upload back id proof</string>
+    <string name="label_withdraw_requests">Withdraw Requests</string>
+    <string name="lable_credited">Credited</string>
+    <string name="label_rejected">Rejected</string>
+    <string name="label_view_earning_details">View Earning Details</string>
+    <string name="label_referral_history">Referral History</string>
 </resources>

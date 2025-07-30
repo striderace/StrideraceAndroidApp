@@ -5,12 +5,11 @@ import android.animation.AnimatorListenerAdapter
 import android.animation.ObjectAnimator
 import android.app.ProgressDialog
 import android.content.Context
+import android.content.res.Configuration
 import android.graphics.Color
-import android.graphics.Rect
 import android.os.Bundle
 import android.util.Log
 import android.view.Gravity
-import android.view.MotionEvent
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.FrameLayout
@@ -22,7 +21,6 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.widget.AppCompatEditText
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
 import com.google.android.gms.tasks.OnCompleteListener
@@ -76,8 +74,7 @@ abstract class BaseActivity : AppCompatActivity(), HasToolbar, Navigator {
         setContentView(view)
 
         FirebaseApp.initializeApp(this)
-        createFirebaseToken()
-        /*if (toolbar != null)
+        createFirebaseToken()/*if (toolbar != null)
             setSupportActionBar(toolbar)*/
 
         setUpAlertDialog()
@@ -393,8 +390,7 @@ abstract class BaseActivity : AppCompatActivity(), HasToolbar, Navigator {
             }
 
             val snackView = snackbar.view
-            val textView: TextView =
-                snackView.findViewById(R.id.snackbar_text)
+            val textView: TextView = snackView.findViewById(R.id.snackbar_text)
             textView.maxLines = 4
 
             val params = snackView.layoutParams as FrameLayout.LayoutParams
@@ -442,6 +438,14 @@ abstract class BaseActivity : AppCompatActivity(), HasToolbar, Navigator {
 
     override fun goBack() {
         onBackPressed()
+    }
+
+    override fun attachBaseContext(newBase: Context?) {
+        val newOverride = Configuration(newBase?.resources?.configuration)
+        newOverride.fontScale = 1.0f
+        applyOverrideConfiguration(newOverride)
+
+        super.attachBaseContext(newBase)
     }
 
     /*override fun dispatchTouchEvent(ev: MotionEvent): Boolean {

@@ -33,7 +33,7 @@
         android:id="@+id/layoutWallet"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_5sdp"
         app:backgroundColor="@android:color/transparent"
         app:cornerAll="@dimen/_16sdp"
         app:gradientStrokeColors="@array/rainbow_gradient"
@@ -59,47 +59,62 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="@dimen/_14sdp">
+            android:padding="@dimen/_10sdp">
 
             <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/imageViewStar"
-                android:layout_width="@dimen/_50sdp"
-                android:layout_height="@dimen/_50sdp"
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="@dimen/_30sdp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:srcCompat="@drawable/ic_star" />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/textViewTotalBalance"
-                style="@style/semiBold.26"
-                android:layout_width="wrap_content"
+                style="@style/semiBold.20"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_10sdp"
                 android:textColor="@color/colorLighterGreen"
                 app:layout_constrainedWidth="true"
-                app:layout_constraintBottom_toBottomOf="@id/imageViewStar"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHorizontal_bias="0"
                 app:layout_constraintStart_toEndOf="@id/imageViewStar"
                 app:layout_constraintTop_toTopOf="@id/imageViewStar"
                 tools:text="500\nTotal Balance" />
 
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/textViewViewDetails"
+                style="@style/semiBold.14.white"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:drawableEnd="@drawable/ic_right_arrow"
+                android:drawablePadding="@dimen/_10sdp"
+                android:gravity="center"
+                android:text="@string/label_view_earning_details"
+                android:textAlignment="center"
+                app:layout_constrainedWidth="true"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/textViewTotalBalance" />
+
             <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/imageViewLine"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_20sdp"
+                android:layout_marginTop="@dimen/_10sdp"
                 android:background="@drawable/image_wallet_line"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/imageViewStar" />
+                app:layout_constraintTop_toBottomOf="@id/textViewViewDetails" />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/textViewAvailableCoin"
-                style="@style/semiBold.16.white"
+                style="@style/semiBold.15.white"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_20sdp"
+                android:layout_marginTop="@dimen/_10sdp"
                 android:textAlignment="center"
                 app:layout_constrainedWidth="true"
                 app:layout_constraintEnd_toStartOf="@id/textViewWithdraw"
@@ -109,7 +124,7 @@
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/textViewWithdraw"
-                style="@style/semiBold.16.white"
+                style="@style/semiBold.15.white"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="600\nTotal Withdraw"
@@ -122,8 +137,12 @@
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/buttonRequestWithdraw"
                 style="@style/AppTheme.AppButtonGreen"
-                android:layout_marginTop="@dimen/_20sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:paddingVertical="@dimen/_12sdp"
                 android:text="@string/btn_request_withdrawal"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/textViewAvailableCoin" />
@@ -131,5 +150,45 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
     </com.walkearn.utils.roundedconstraint.RoundedConstraintLayout>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/textViewWithDrawRequest"
+        style="@style/semiBold.14.white"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_15sdp"
+        android:text="@string/label_withdraw_requests"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
+        app:layout_constraintStart_toStartOf="@id/guideLineStart"
+        app:layout_constraintTop_toBottomOf="@id/layoutWallet" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewWithdrawCoins"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginBottom="@dimen/_10sdp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
+        app:layout_constraintStart_toStartOf="@id/guideLineStart"
+        app:layout_constraintTop_toBottomOf="@id/textViewWithDrawRequest"
+        app:layout_constraintVertical_bias="0"
+        tools:itemCount="5"
+        tools:listitem="@layout/withdraw_coins_row_item" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/textViewNoDataFound"
+        style="@style/semiBold.12.white"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_20sdp"
+        android:gravity="center"
+        android:visibility="gone"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/textViewWithDrawRequest" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

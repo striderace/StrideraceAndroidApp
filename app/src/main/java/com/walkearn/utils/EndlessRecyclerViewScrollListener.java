@@ -1,4 +1,4 @@
-package com.walkearn.ui.base.adavancedrecyclerview;
+package com.walkearn.utils;
 
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -17,11 +17,10 @@ public abstract class EndlessRecyclerViewScrollListener extends RecyclerView.OnS
     // True if we are still waiting for the last set of data to load.
     private boolean loading = true;
     // Sets the starting page index
-    private int startingPageIndex = 1;
+    private final int startingPageIndex = 1;
     private int orientation = -1;
     //Flag that maintains if recyclerview uses reverse layout
     private boolean isReverse = false;
-    private int maxSize = 10;
 
     public RecyclerView.LayoutManager mLayoutManager;
 
@@ -32,14 +31,6 @@ public abstract class EndlessRecyclerViewScrollListener extends RecyclerView.OnS
 
     public int getCurrentPage() {
         return currentPage;
-    }
-
-    public void setLoading(boolean isLoading) {
-        loading = isLoading;
-    }
-
-    public boolean getLoading() {
-        return loading;
     }
 
     public EndlessRecyclerViewScrollListener setCurrentPage(int currentPage) {
@@ -93,8 +84,7 @@ public abstract class EndlessRecyclerViewScrollListener extends RecyclerView.OnS
     @Override
     public void onScrolled(RecyclerView view, int dx, int dy) {
 
-        if (orientation == OrientationHelper.HORIZONTAL)
-            dy = dx;
+        if (orientation == OrientationHelper.HORIZONTAL) dy = dx;
 
         //Check if user initiated the scrolling
         boolean isScrolling = isReverse ? dy < 0 : dy > 0;
@@ -126,10 +116,10 @@ public abstract class EndlessRecyclerViewScrollListener extends RecyclerView.OnS
             // If it’s still loading, we check to see if the dataset count has
             // changed, if so we conclude it has finished loading and update the current page
             // number and total item count.
-            /*if (loading && (totalItemCount > previousTotalItemCount)) {
+            if (loading && (totalItemCount > previousTotalItemCount)) {
                 loading = false;
                 previousTotalItemCount = totalItemCount;
-            }*/
+            }
 
             // If it isn’t currently loading, we check to see if we have breached
             // the visibleThreshold and need to reload more data.

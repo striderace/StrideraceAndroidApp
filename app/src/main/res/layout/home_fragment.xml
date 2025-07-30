@@ -199,7 +199,7 @@
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/textViewTotalSteps"
-                    style="@style/semiBold.24.white"
+                    style="@style/semiBold.20.white"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_10sdp"
@@ -233,7 +233,7 @@
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/textViewTotalBalance"
-                    style="@style/semiBold.24"
+                    style="@style/semiBold.20"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_10sdp"
@@ -312,7 +312,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginVertical="@dimen/_10sdp"
-                android:background="@drawable/ic_bg_notifications"
+                android:background="@drawable/ic_bg_notification"
                 android:padding="@dimen/_10sdp"
                 app:layout_constraintEnd_toEndOf="@id/guideLineEndIn"
                 app:layout_constraintStart_toStartOf="@id/guideLineStartIn"
@@ -371,7 +371,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginVertical="@dimen/_10sdp"
-                android:background="@drawable/ic_bg_notifications"
+                android:background="@drawable/ic_bg_notification"
                 android:padding="@dimen/_10sdp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="@id/guideLineEndIn"
@@ -394,7 +394,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_15sdp"
                     android:layout_marginEnd="@dimen/_5sdp"
-                    android:text="@string/label_refer_amp_earn"
+                    android:text="@string/label_promocode"
                     app:layout_constraintEnd_toStartOf="@id/imageViewRightArrowRefer"
                     app:layout_constraintStart_toEndOf="@id/imageViewReferEarn"
                     app:layout_constraintTop_toTopOf="@id/imageViewReferEarn"

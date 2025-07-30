@@ -419,8 +419,19 @@ class StepTrackingService : Service() {
     private fun restoreSessionState() {
         val savedDate = sharedPrefs.getString("last_session_date", "")
         val currentDate = getCurrentDate()
+        Log.d(TAG,"Saved Date: $savedDate & Current Date: $currentDate")
 
-        if (savedDate == currentDate) {
+        sessionActive = sharedPrefs.getBoolean("session_active", false)
+        val savedSteps = sharedPrefs.getFloat("session_step_count", 0f)
+        sessionStepsWhenStarted = sharedPrefs.getFloat("session_steps_when_started", 0f)
+        totalStepsFromSensors = sharedPrefs.getFloat("total_steps_from_sensors", 0f)
+
+        if (savedSteps > 0) {
+            session.sessionStepCount = savedSteps
+            //session.lastSessionDate = savedDate
+        }
+
+        /*if (savedDate == currentDate) {
             // Same day - restore saved state
             sessionActive = sharedPrefs.getBoolean("session_active", false)
             val savedSteps = sharedPrefs.getFloat("session_step_count", 0f)
@@ -446,6 +457,6 @@ class StepTrackingService : Service() {
             saveSessionState()
 
             Log.d(TAG, "New day detected - session reset")
-        }
+        }*/
     }
 }

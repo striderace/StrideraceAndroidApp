@@ -49,6 +49,8 @@ class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
     private var gson: Gson? = null
     private lateinit var mediaSelectHelper: MediaSelectHelper
     private var selectDocImage: String? = null
+    private var selectDocBack: String? = null
+    private var isFrontImage: Boolean = false
     private var signUpRequest = SignUpRequest()
 
     @Inject
@@ -111,6 +113,13 @@ class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
         }
 
         imageViewDocument.setOnClickListener {
+            isFrontImage = true
+            mediaSelectHelper.canSelectMultipleImages(false)
+            mediaSelectHelper.selectOptionsForImagePicker(true, cropType = CROP_SQUARE)
+        }
+
+        imageViewDocumentBack.setOnClickListener {
+            isFrontImage = false
             mediaSelectHelper.canSelectMultipleImages(false)
             mediaSelectHelper.selectOptionsForImagePicker(true, cropType = CROP_SQUARE)
         }
@@ -151,7 +160,11 @@ class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
                 .errorMessage(getString(R.string.validation_please_select_date_of_birth)).check()
 
             if (selectDocImage.isNullOrEmpty()) {
-                throw ApplicationException(getString(R.string.validation_please_upload_id_proof))
+                throw ApplicationException(getString(R.string.validation_please_upload_front_id_proof))
+            }
+
+            if (selectDocBack.isNullOrEmpty()) {
+                throw ApplicationException(getString(R.string.validation_please_upload_back_id_proof))
             }
 
             uploadKycDocument()
@@ -220,9 +233,15 @@ class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
         mediaSelectHelper.registerCallback(object : MediaSelector {
             override fun onImageUri(uri: Uri) {
                 uri.path?.let {
-                    selectDocImage = it
-                    imageViewAdd.hide()
-                    imageViewDocument.loadImageFromServerAny(it)
+                    if (isFrontImage) {
+                        selectDocImage = it
+                        imageViewAdd.hide()
+                        imageViewDocument.loadImageFromServerAny(it)
+                    } else {
+                        selectDocBack = it
+                        imageViewAddBack.hide()
+                        imageViewDocumentBack.loadImageFromServerAny(it)
+                    }
                 }
             }
         }, childFragmentManager)
@@ -236,6 +255,31 @@ class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
                 s3SingleTransferListener = object : S3SingleTransferListener {
                     override fun onCompleted(fileName: String) {
                         signUpRequest.uploadKycDoc = fileName
+                        uploadBackKycDocument()
+                    }
+
+                    override fun onError(id: Int, exception: Exception?) {
+                        hideLoader()
+                        showMessage("Failed to upload user image. Try again.")
+                    }
+
+                    override fun onProgress(progress: Int) {
+                        //
+                    }
+
+                })
+        } ?: run {
+            uploadBackKycDocument()
+        }
+    }
+
+    private fun uploadBackKycDocument() {
+        selectDocBack?.let {
+            s3Manager.uploadFile(file = File(it),
+                directory = "user",
+                s3SingleTransferListener = object : S3SingleTransferListener {
+                    override fun onCompleted(fileName: String) {
+                        signUpRequest.uploadDocTwo = fileName
                         callDoKycAPI()
                     }
 

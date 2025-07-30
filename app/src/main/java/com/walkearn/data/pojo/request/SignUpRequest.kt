@@ -64,6 +64,8 @@ data class SignUpRequest(
 
     @SerializedName("upload_doc") var uploadKycDoc: String? = null,
 
+    @SerializedName("upload_doc_two") var uploadDocTwo: String ?= null,
+
     @SerializedName("amount") var amount: String? = null,
 
     @SerializedName("referral_code") var referralCode: String? = null,
@@ -71,4 +73,6 @@ data class SignUpRequest(
     @SerializedName("nagad") var nagad: String? = null,
 
     @SerializedName("bkash") var bkash: String? = null,
+
+    @SerializedName("page") var page: String? = null,
 ) : Parcelable
