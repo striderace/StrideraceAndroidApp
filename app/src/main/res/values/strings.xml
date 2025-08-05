@@ -184,4 +184,6 @@
     <string name="label_rejected">Rejected</string>
     <string name="label_view_earning_details">View Earning Details</string>
     <string name="label_referral_history">Referral History</string>
+    <string name="label_your_subscriptions">Your Subscriptions</string>
+    <string name="label_view_my_subscriptions">View My Subscriptions</string>
 </resources>

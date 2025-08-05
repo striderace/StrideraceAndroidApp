@@ -290,7 +290,6 @@
                     android:layout_marginTop="@dimen/_2sdp"
                     android:layout_marginEnd="@dimen/_5sdp"
                     android:text="@string/label_upgrade_to_earn_more_per_step"
-                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toStartOf="@id/imageViewRightArrow"
                     app:layout_constraintStart_toEndOf="@id/imageViewLevel"
                     app:layout_constraintTop_toBottomOf="@id/textViewLevel"
@@ -307,6 +306,73 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
+            <com.walkearn.utils.roundedconstraint.RoundedConstraintLayout
+                android:id="@+id/layoutViewSubscription"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="@dimen/_10sdp"
+                app:backgroundColor="@android:color/transparent"
+                app:cornerAll="@dimen/_12sdp"
+                app:gradientStrokeColors="@array/rainbow_gradient"
+                app:gradientStrokeOrientation="TR_BL"
+                android:visibility="gone"
+                app:gradientStrokeType="LINEAR"
+                app:layout_constraintEnd_toEndOf="@id/guideLineEndIn"
+                app:layout_constraintStart_toStartOf="@id/guideLineStartIn"
+                app:layout_constraintTop_toBottomOf="@id/layoutLevel"
+                app:strokeLineWidth="1dp"
+                app:useGradientStroke="true">
+
+                <com.makeramen.roundedimageview.RoundedImageView
+                    android:id="@+id/imageViewBackLayer"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ok_bg_image"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:riv_corner_radius="@dimen/_12sdp" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="@dimen/_15sdp">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/textViewViewSubscriptions"
+                        style="@style/regular.14.white"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_16sdp"
+                        android:ellipsize="end"
+                        android:maxLines="2"
+                        android:text="@string/label_view_my_subscriptions"
+                        app:layout_constrainedWidth="true"
+                        app:layout_constraintEnd_toStartOf="@id/imageViweArrow"
+                        app:layout_constraintHorizontal_bias="0"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintVertical_chainStyle="spread_inside" />
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/imageViweArrow"
+                        style="@style/regular.12.black"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/_16sdp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:srcCompat="@drawable/ic_right_arrow"
+                        app:tint="#838884" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </com.walkearn.utils.roundedconstraint.RoundedConstraintLayout>
+
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/layoutRules"
                 android:layout_width="0dp"
@@ -316,7 +382,7 @@
                 android:padding="@dimen/_10sdp"
                 app:layout_constraintEnd_toEndOf="@id/guideLineEndIn"
                 app:layout_constraintStart_toStartOf="@id/guideLineStartIn"
-                app:layout_constraintTop_toBottomOf="@id/layoutLevel"
+                app:layout_constraintTop_toBottomOf="@id/layoutViewSubscription"
                 app:layout_constraintVertical_bias="0">
 
                 <androidx.appcompat.widget.AppCompatImageView

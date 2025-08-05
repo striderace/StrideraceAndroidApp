@@ -49,7 +49,7 @@ class RulesFragment : BaseFragment<NotificationFragmentBinding>() {
                     ),
                     RulesResponse(
                         title = "How to earn the coins?",
-                        message = "To begin earning, users must first purchase a subscription. Once the subscription is purchased and approved by the admin, users can start earning by walking."
+                        message = "To begin earning, users must first purchase a subscription. Once the subscription is purchased and approved by the admin, users can start earning by walking 200 steps daily. Once user completes the daily 200 steps, coins will be credited into the wallet."
                     ),
                     RulesResponse(
                         title = "How coins credit calculation works?",

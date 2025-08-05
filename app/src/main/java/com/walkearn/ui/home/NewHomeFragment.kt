@@ -6,6 +6,7 @@ import Permissions
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.animation.ValueAnimator
+import android.app.Activity
 import android.app.Activity.RESULT_OK
 import android.content.ComponentName
 import android.content.Context
@@ -37,9 +38,12 @@ import com.walkearn.ui.activity.IsolatedActivity
 import com.walkearn.ui.auth.fragment.SubscriptionFragment
 import com.walkearn.ui.auth.viewmodel.LoginViewModel
 import com.walkearn.ui.base.BaseFragment
+import com.walkearn.ui.bottomsheet.MySubscriptionsBottomSheet
 import com.walkearn.ui.bottomsheet.StepCountCompletedBottomSheet
 import com.walkearn.utils.extension.getFont
+import com.walkearn.utils.extension.hide
 import com.walkearn.utils.extension.loadImageFromServerAny
+import com.walkearn.utils.extension.show
 import com.walkearn.utils.textdecorator.TextDecorator
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
@@ -75,6 +79,15 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
     private var totalBalance: Float? = null
     private var totalWithDraw: Float? = null
     private var fitnessDataResponseModel: FitnessDataResponseModel? = null
+
+    private val subscriptionSuccessResult =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                result.data?.extras?.getString("subscriptionSuccess")?.let {
+                    showMessage(it)
+                }
+            }
+        }
 
     private val serviceConnection = object : ServiceConnection {
         override fun onServiceConnected(name: ComponentName?, service: IBinder?) {
@@ -134,11 +147,17 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
                         session.sessionStepCount = currentSteps
                         updateStepCountUISmooth()
 
-                        if (currentSteps >= sessionStepLimit) {
+                        Log.e("+++Current Steps: ",currentSteps.toString())
+                        Log.e("+++Session Steps: ",sessionStepLimit.toString())
+
+                        if (currentSteps == sessionStepLimit) {
                             // Stop session and service when limit reached
                             stepTrackingService?.stopSession()
                             stopAndDisconnectService()
                             binding.imageViewPlayPause.isSelected = false
+
+                            //callAddStepToAPI()
+
                             Toast.makeText(
                                 requireContext(),
                                 "Congratulations! You reached 200 steps!",
@@ -183,12 +202,14 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
                         session.userSession = it.token.toString()
                         binding.textViewUserGreetings.text =
                             String.format("Hello! %s", it.fullname?.split(" ")?.get(0) ?: "")
-                        binding.textViewLevel.text =
-                            it.subscriptionName.toString().ifEmpty {
-                                String.format(
-                                    "%s", "Subscription Pending"
-                                )
-                            }
+                        binding.textViewLevel.text = it.subscriptionName.toString().ifEmpty {
+                            String.format(
+                                "%s", "Subscription Pending"
+                            )
+                        }
+                        if (session.user?.subscriptionName.isNullOrEmpty()
+                                .not()
+                        ) binding.layoutViewSubscription.show() else binding.layoutViewSubscription.hide()
                         TextDecorator.decorate(
                             binding.textViewUserGreetings,
                             binding.textViewUserGreetings.text.toString()
@@ -255,7 +276,8 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
 
                 else -> {
                     hideLoader()
-                    showErrorMessage(responseBody.message)
+                    callGetTotalStepEarnAPI()
+                    //showErrorMessage(responseBody.message)
                 }
             }
         })
@@ -419,7 +441,7 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
     @RequiresApi(Build.VERSION_CODES.O)
     private fun setClickListener() = with(binding) {
         imageViewPlayPause.setOnClickListener {
-            callGetUserDetailsAPI()
+            //callGetUserDetailsAPI()
             if (session.sessionStepCount.toInt().toString() == "200") {
                 val stepCountCompletedBottomSheet = StepCountCompletedBottomSheet()
                 stepCountCompletedBottomSheet.show(
@@ -441,7 +463,7 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
                     SubscriptionFragment.createBundle(
                         isFromSignUp = false
                     )
-                ).start()
+                ).forResult(subscriptionSuccessResult).start()
         }
 
         layoutRules.setOnClickListener {
@@ -468,6 +490,11 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
             navigator.loadActivity(IsolatedActivity::class.java, ProfileFragment::class.java)
                 .start()
         }
+
+        layoutViewSubscription.setOnClickListener {
+            val mySubscriptionsBottomSheet = MySubscriptionsBottomSheet()
+            mySubscriptionsBottomSheet.show(childFragmentManager, mySubscriptionsBottomSheet.tag)
+        }
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
@@ -480,6 +507,7 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
             stopAndDisconnectService()
             binding.imageViewPlayPause.isSelected = false
             Log.d(TAG, "Session and service stopped by user")
+            Log.e("++++++Currently: ","Yes")
             callAddStepToAPI()
         } else {
             // Start service and session

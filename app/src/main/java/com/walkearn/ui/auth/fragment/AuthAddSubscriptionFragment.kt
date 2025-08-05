@@ -235,27 +235,31 @@ class AuthAddSubscriptionFragment : BaseFragment<AuthAddSubscriptionFragmentBind
 
     private fun uploadPaymentScreenShot() {
         showLoader()
-        paymentSuccessImage?.let {
-            s3Manager.uploadFile(file = File(it),
-                directory = "subscription",
-                s3SingleTransferListener = object : S3SingleTransferListener {
-                    override fun onCompleted(fileName: String) {
-                        signUpRequest.paymentSuccessImage = fileName
-                        callAddSubscriptionAPI()
-                    }
+        try {
+            paymentSuccessImage?.let {
+                s3Manager.uploadFile(file = File(it),
+                    directory = "subscription",
+                    s3SingleTransferListener = object : S3SingleTransferListener {
+                        override fun onCompleted(fileName: String) {
+                            signUpRequest.paymentSuccessImage = fileName
+                            callAddSubscriptionAPI()
+                        }
 
-                    override fun onError(id: Int, exception: Exception?) {
-                        hideLoader()
-                        showMessage("Failed to upload screenshot. Try again.")
-                    }
+                        override fun onError(id: Int, exception: Exception?) {
+                            hideLoader()
+                            showMessage("Failed to upload screenshot. Try again.")
+                        }
 
-                    override fun onProgress(progress: Int) {
-                        //
-                    }
+                        override fun onProgress(progress: Int) {
+                            //
+                        }
 
-                })
-        } ?: run {
-            callAddSubscriptionAPI()
+                    })
+            } ?: run {
+                callAddSubscriptionAPI()
+            }
+        } catch (e: Exception) {
+            //
         }
     }
 }
