@@ -134,7 +134,7 @@ abstract class BaseFragment<T : ViewBinding> : Fragment() {
             snackbar.setAction("OK") { snackbar.dismiss() }
             val snackView = snackbar.view
             val textView: TextView =
-                snackView.findViewById(R.id.snackbar_text)
+                snackView.findViewById(com.google.android.material.R.id.snackbar_text)
             textView.maxLines = 4
 
             val params = snackView.layoutParams as FrameLayout.LayoutParams
@@ -168,7 +168,7 @@ abstract class BaseFragment<T : ViewBinding> : Fragment() {
 
             val snackView = snackbar.view
             val textView: TextView =
-                snackView.findViewById(R.id.snackbar_text)
+                snackView.findViewById(com.google.android.material.R.id.snackbar_text)
             textView.maxLines = 4
 
             val params = snackView.layoutParams as FrameLayout.LayoutParams
@@ -197,7 +197,7 @@ abstract class BaseFragment<T : ViewBinding> : Fragment() {
             snackbar.setAction("OK") { snackbar.dismiss() }
             val snackView = snackbar.view
             val textView: TextView =
-                snackView.findViewById(R.id.snackbar_text)
+                snackView.findViewById(com.google.android.material.R.id.snackbar_text)
             textView.maxLines = 4
 
             val params = snackView.layoutParams as FrameLayout.LayoutParams

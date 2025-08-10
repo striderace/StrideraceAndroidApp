@@ -390,7 +390,7 @@ abstract class BaseActivity : AppCompatActivity(), HasToolbar, Navigator {
             }
 
             val snackView = snackbar.view
-            val textView: TextView = snackView.findViewById(R.id.snackbar_text)
+            val textView: TextView = snackView.findViewById(com.google.android.material.R.id.snackbar_text)
             textView.maxLines = 4
 
             val params = snackView.layoutParams as FrameLayout.LayoutParams
