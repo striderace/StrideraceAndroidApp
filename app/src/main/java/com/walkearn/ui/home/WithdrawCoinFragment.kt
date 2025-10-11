@@ -38,7 +38,7 @@ class WithdrawCoinFragment : BaseFragment<WithdrawCoinFragmentBinding>() {
     }
 
     override fun bindData() {
-        setUpData()
+        callGetAdminBankDetailsAPI()
         setTextDecoration()
         setClickListener()
     }
@@ -48,11 +48,16 @@ class WithdrawCoinFragment : BaseFragment<WithdrawCoinFragmentBinding>() {
             validator.submit(editTextCoin).checkEmpty()
                 .errorMessage(getString(R.string.validation_please_enter_withdraw_coin)).check()
 
-            if (editTextCoin.trimmedText.toFloat() > session.user?.earning.toString().toFloat() || editTextCoin.trimmedText.startsWith(
+            if (editTextCoin.trimmedText.toFloat() > session.user?.earning.toString()
+                    .toFloat() || editTextCoin.trimmedText.startsWith(
                     "0"
                 )
             ) {
                 throw ApplicationException(getString(R.string.validation_please_enter_valid_withdraw_coin))
+            }
+
+            if (editTextCoin.trimmedText.toFloat() < 50.0) {
+                throw ApplicationException("You can withdraw minimum BDT 50")
             }
 
             validator.submit(editTextBankName).checkEmpty()
@@ -76,12 +81,6 @@ class WithdrawCoinFragment : BaseFragment<WithdrawCoinFragmentBinding>() {
 
             callWithDrawRequestAPI()
 
-            /*val successBottomSheet = SuccessBottomSheet()
-            val bundle = Bundle()
-            bundle.putBoolean("isRequestSentForWithdraw", true)
-            successBottomSheet.arguments = bundle
-            successBottomSheet.show(childFragmentManager, successBottomSheet.tag)*/
-
 
         } catch (exception: ApplicationException) {
             showErrorMessage(exception.message)
@@ -96,18 +95,19 @@ class WithdrawCoinFragment : BaseFragment<WithdrawCoinFragmentBinding>() {
 
     private fun setUpData() = with(binding) {
         val isBankMissing = session.user?.bankName.isNullOrEmpty()
-        val isBkashMissing = session.user?.bkash.isNullOrEmpty()
-        val isNagadMissing = session.user?.nagad.isNullOrEmpty()
-        val isMobileWalletMissing = isBkashMissing && isNagadMissing
-        if (isBankMissing || isMobileWalletMissing) {
+        //val isBkashMissing = session.user?.bkash.isNullOrEmpty()
+        //val isNagadMissing = session.user?.nagad.isNullOrEmpty()
+        //val isMobileWalletMissing = isBkashMissing && isNagadMissing
+        if (isBankMissing) {
             layoutBankDetails.hide()
             buttonRequestWithdraw.hide()
             textViewAddBankDetailsMessage.show()
         } else {
-            layoutBankDetails.show()
+            layoutBankDetails.hide()
             buttonRequestWithdraw.show()
             textViewAddBankDetailsMessage.hide()
         }
+
         textViewTotalBalance.text =
             String.format("%s Total Available", session.user?.earning.currencyNumberFormatter())
         editTextCoin.setText(session.user?.earning.toString())
@@ -143,6 +143,11 @@ class WithdrawCoinFragment : BaseFragment<WithdrawCoinFragmentBinding>() {
         }
     }
 
+    private fun callGetAdminBankDetailsAPI() {
+        showLoader()
+        loginViewModel.getAdminBankDetails()
+    }
+
     private fun callWithDrawRequestAPI() = with(binding) {
         showLoader()
         loginViewModel.sendWithDrawRequest(
@@ -153,6 +158,25 @@ class WithdrawCoinFragment : BaseFragment<WithdrawCoinFragmentBinding>() {
     }
 
     private fun observeLiveData() {
+        loginViewModel.getAdminBankDetailsLiveData.observe(this, onChange = { responseBody ->
+            when (responseBody.responseCode) {
+                URLFactory.StatusCode.CODE_SUCCESS -> {
+                    hideLoader()
+                    responseBody.data?.let {
+                        if (it.todayPrice.toString().isEmpty().not()) binding.textViewCoins.text =
+                            it.todayPrice.currencyNumberFormatter() else binding.textViewCoins.text =
+                            String.format("%s", "BDT 0.0")
+                        setUpData()
+                    }
+                }
+
+                else -> {
+                    hideLoader()
+                    showErrorMessage(responseBody.message)
+                }
+            }
+        })
+
         loginViewModel.sendWithDrawRequestLiveData.observe(this, onChange = { responseBody ->
             when (responseBody.responseCode) {
                 URLFactory.StatusCode.CODE_SUCCESS -> {

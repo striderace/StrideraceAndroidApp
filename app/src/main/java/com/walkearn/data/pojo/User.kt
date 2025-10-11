@@ -35,4 +35,6 @@ data class User(
     @SerializedName("is_subscription") var isSubscription: String? = null,
     @SerializedName("is_kyc") var isKyc: String? = null,
     @SerializedName("subscription_name") var subscriptionName: String? = null,
+    @SerializedName("today_price") var todayPrice: Float? = null,
+    @SerializedName("national_id") var nationalId: String? = null
 )

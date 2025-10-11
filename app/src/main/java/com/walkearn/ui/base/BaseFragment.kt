@@ -115,6 +115,10 @@ abstract class BaseFragment<T : ViewBinding> : Fragment() {
         showErrorSnackBar(message)
     }
 
+    fun showErrorMessage(@StringRes stringId: Int) {
+        showErrorSnackBar(getString(stringId))
+    }
+
     fun showMessage(@StringRes stringId: Int) {
         showSnackBar(getString(stringId))
     }
@@ -221,18 +225,31 @@ abstract class BaseFragment<T : ViewBinding> : Fragment() {
     fun onError(throwable: Throwable) {
         try {
             when (throwable) {
-                is ServerException -> showMessage(throwable.message.toString())
-                is ConnectException -> showMessage(R.string.connection_exception)
+                is ServerException -> {
+                    hideLoader()
+                    showErrorMessage(throwable.message.toString())
+                }
+                is ConnectException -> {
+                    hideLoader()
+                    showErrorMessage(R.string.connection_exception)
+                }
                 is AuthenticationException -> {
                     logout()
                 }
 
                 is ApplicationException -> {
-                    showMessage(throwable.toString())
+                    hideLoader()
+                    showErrorMessage(throwable.toString())
                 }
 
-                is SocketTimeoutException -> showMessage(R.string.socket_time_out_exception)
-                else -> showMessage(getString(R.string.other_exception) + throwable.message)
+                is SocketTimeoutException -> {
+                    hideLoader()
+                    showErrorMessage(R.string.socket_time_out_exception)
+                }
+                else -> {
+                    hideLoader()
+                    showErrorMessage(getString(R.string.other_exception) + throwable.message)
+                }
             }
         } catch (e: Exception) {
             e.printStackTrace()

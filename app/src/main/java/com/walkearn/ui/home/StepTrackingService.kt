@@ -426,10 +426,19 @@ class StepTrackingService : Service() {
         sessionStepsWhenStarted = sharedPrefs.getFloat("session_steps_when_started", 0f)
         totalStepsFromSensors = sharedPrefs.getFloat("total_steps_from_sensors", 0f)
 
-        if (savedSteps > 0) {
+        if (session.sessionStepCount.toInt() <= 0) {
+            sessionActive = false
+            session.sessionStepCount = 0f
+            session.lastSessionDate = currentDate
+            sessionStepsWhenStarted = 0f
+            totalStepsFromSensors = 0f
+
+        }
+
+        /*if (savedSteps > 0) {
             session.sessionStepCount = savedSteps
             //session.lastSessionDate = savedDate
-        }
+        }*/
 
         /*if (savedDate == currentDate) {
             // Same day - restore saved state

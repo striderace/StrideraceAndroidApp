@@ -43,6 +43,86 @@
             android:layout_height="match_parent">
 
             <com.walkearn.utils.roundedconstraint.RoundedConstraintLayout
+                android:id="@+id/layoutCoins"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_16sdp"
+                app:backgroundColor="@android:color/transparent"
+                app:cornerAll="@dimen/_12sdp"
+                app:gradientStrokeColors="@array/rainbow_gradient"
+                app:gradientStrokeOrientation="TR_BL"
+                app:gradientStrokeType="LINEAR"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:strokeLineWidth="1dp"
+                app:useGradientStroke="true">
+
+                <com.makeramen.roundedimageview.RoundedImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ok_bg_image"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:riv_corner_radius="@dimen/_12sdp" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="@dimen/_10sdp"
+                    android:paddingVertical="@dimen/_12sdp">
+
+                    <com.makeramen.roundedimageview.RoundedImageView
+                        android:id="@+id/imageViewCoin"
+                        android:layout_width="@dimen/_40sdp"
+                        android:layout_height="@dimen/_40sdp"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/ic_star"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:riv_corner_radius="@dimen/_50sdp" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/textViewCoins"
+                        style="@style/semiBold.16"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_15sdp"
+                        android:ellipsize="end"
+                        android:maxLines="2"
+                        android:textColor="@color/colorPrimary"
+                        app:layout_constrainedWidth="true"
+                        app:layout_constraintBottom_toTopOf="@id/textViewTodayPrice"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0"
+                        app:layout_constraintStart_toEndOf="@id/imageViewCoin"
+                        app:layout_constraintTop_toTopOf="@id/imageViewCoin"
+                        app:layout_constraintVertical_chainStyle="spread_inside"
+                        tools:text="100.00" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/textViewTodayPrice"
+                        style="@style/regular.12"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/label_today_s_usdt_price"
+                        android:textColor="@color/whiteOpacity50"
+                        app:layout_constrainedWidth="true"
+                        app:layout_constraintBottom_toBottomOf="@id/imageViewCoin"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0"
+                        app:layout_constraintStart_toStartOf="@id/textViewCoins"
+                        app:layout_constraintTop_toBottomOf="@id/textViewCoins" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </com.walkearn.utils.roundedconstraint.RoundedConstraintLayout>
+
+            <com.walkearn.utils.roundedconstraint.RoundedConstraintLayout
                 android:id="@+id/layoutEnterCoin"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -54,7 +134,7 @@
                 app:gradientStrokeType="LINEAR"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/layoutCoins"
                 app:strokeLineWidth="1dp"
                 app:useGradientStroke="true">
 
@@ -133,7 +213,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_5sdp"
                         android:lineSpacingExtra="@dimen/_3sdp"
-                        android:text="You can withdraw minimum BDT 1"
+                        android:text="You can withdraw minimum BDT 50"
                         android:textColor="@color/whiteOpacity50"
                         app:layout_constrainedWidth="true"
                         app:layout_constraintEnd_toEndOf="parent"
@@ -148,12 +228,16 @@
                 android:id="@+id/layoutBankDetails"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_20sdp"
                 app:backgroundColor="@android:color/transparent"
                 app:cornerAll="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:layout_marginBottom="@dimen/_10sdp"
                 app:gradientStrokeColors="@array/rainbow_gradient"
                 app:gradientStrokeOrientation="TR_BL"
                 app:gradientStrokeType="LINEAR"
+                android:visibility="gone"
+                app:layout_constraintVertical_bias="0"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/layoutEnterCoin"
@@ -174,7 +258,6 @@
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:visibility="gone"
                     android:padding="@dimen/_14sdp">
 
                     <androidx.appcompat.widget.AppCompatTextView
@@ -263,10 +346,10 @@
                 style="@style/regular.12.white"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_10sdp"
                 android:text="Please add your bank details and bKash or Nagad details from the Profile section to proceed with the coin withdrawal."
                 android:textAlignment="center"
                 app:layout_constrainedWidth="true"
-                android:layout_marginHorizontal="@dimen/_10sdp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"

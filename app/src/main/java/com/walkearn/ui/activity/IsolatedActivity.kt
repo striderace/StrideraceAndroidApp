@@ -25,14 +25,11 @@ class IsolatedActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         if (savedInstanceState == null) {
 
             val page =
                 intent.getSerializableExtra(ActivityStarter.ACTIVITY_FIRST_PAGE) as Class<BaseFragment<*>>
-            load(page)
-                .setBundle(intent.extras!!)
-                .replace(false)
+            load(page).setBundle(intent.extras!!).replace(false)
         }
 
     }

@@ -1,12 +1,16 @@
 package com.walkearn.ui.activity
 
 import android.annotation.SuppressLint
+import android.app.AlertDialog
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.view.View
 import androidx.activity.viewModels
-import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.walkearn.data.URLFactory
 import com.walkearn.databinding.SplashActivityBinding
 import com.walkearn.ui.auth.viewmodel.LoginViewModel
@@ -30,15 +34,7 @@ class SplashActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        FirebaseCrashlytics.getInstance().log("App started")
-        FirebaseCrashlytics.getInstance().setCustomKey("UserID","WalkNEarn")
-        try {
-            // Your startup logic
-        } catch (e: Exception) {
-            Logger.logError("SplashStartupError", "Error during app start", e)
-        }
         observeLiveData()
-        callGetKeysAPI()
     }
 
     private fun callGetKeysAPI() {
@@ -52,13 +48,27 @@ class SplashActivity : BaseActivity() {
                     responseBody.data?.let {
                         appSession.s3Credentials = it.awsKeys
                         appSession.googleKeys = it.googleKeys
-                        Handler(Looper.getMainLooper()).postDelayed({
+                        /*Handler(Looper.getMainLooper()).postDelayed({
                             if (appSession.isLoggedIn == true) {
                                 loadActivity(HomeActivity::class.java).byFinishingAll().start()
                             } else {
                                 loadActivity(AuthActivity::class.java).byFinishingAll().start()
                             }
-                        }, 2000)
+                        }, 2000)*/
+                        val currentVersionCode = getCurrentAppVersionCode()
+                        val apiVersionCode = it.googleKeys?.versionCode ?: 1
+
+                        if (currentVersionCode < apiVersionCode) {
+                            showUpdateDialog()
+                        } else {
+                            Handler(Looper.getMainLooper()).postDelayed({
+                                if (appSession.isLoggedIn == true) {
+                                    loadActivity(HomeActivity::class.java).byFinishingAll().start()
+                                } else {
+                                    loadActivity(AuthActivity::class.java).byFinishingAll().start()
+                                }
+                            }, 2000)
+                        }
                     }
                 }
 
@@ -67,5 +77,38 @@ class SplashActivity : BaseActivity() {
                 }
             }
         })
+    }
+
+    private fun getCurrentAppVersionCode(): Int {
+        val packageManager = packageManager
+        val packageName = packageName
+        return try {
+            val packageInfo = packageManager.getPackageInfo(packageName, 0)
+            packageInfo.versionCode
+        } catch (e: PackageManager.NameNotFoundException) {
+            e.printStackTrace()
+            0
+        }
+    }
+
+    private fun showUpdateDialog() {
+        AlertDialog.Builder(this).setTitle("Update Required")
+            .setMessage("A new version of the app is available. Please update to the latest version.")
+            .setCancelable(false).setPositiveButton("Update") { dialog, _ ->
+                val intent = Intent(
+                    Intent.ACTION_VIEW,
+                    Uri.parse("https://globalbusinesspartnerss.com/#download")
+                )
+                startActivity(intent)
+                dialog.dismiss()
+            }.setNegativeButton("Cancel") { dialog, _ ->
+                dialog.dismiss()
+                finishAffinity()
+            }.show()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        callGetKeysAPI()
     }
 }

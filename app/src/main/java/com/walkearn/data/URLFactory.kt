@@ -4,15 +4,19 @@ import okhttp3.HttpUrl
 
 object URLFactory {
 
-    // server details
     private const val IS_LOCAL = true
-    private const val SCHEME = "http"
-    private val HOST = if (IS_LOCAL) "3.108.53.131" else "skkyn.com"
+    private const val SCHEME = "https"
+    private val HOST = if (IS_LOCAL) "admin.globalbusinesspartnerss.com" else "skkyn.com"
     private val API_PATH = if (IS_LOCAL) "api/v1/" else "websitedata/api/v2/"
     private val PORT = if (IS_LOCAL) 8088 else 8088
 
-    fun provideHttpUrl(): HttpUrl {
+    /*fun provideHttpUrl(): HttpUrl {
         return HttpUrl.Builder().scheme(SCHEME).host(HOST).port(PORT).addPathSegments(API_PATH)
+            .build()
+    }*/
+
+    fun provideHttpUrl(): HttpUrl {
+        return HttpUrl.Builder().scheme(SCHEME).host(HOST).addPathSegments(API_PATH)
             .build()
     }
 
@@ -27,10 +31,10 @@ object URLFactory {
     }
 
     object CMS {
-        const val TERMS_CONDITION = "http://3.108.53.131/walk_n_earn/home/terms_conditions"
-        const val FAQ = "http://3.108.53.131/walk_n_earn/home/help_faq"
-        const val ABOUT_US = "http://3.108.53.131/walk_n_earn/home/about_us"
-        const val PRIVACY_POLICY = "http://3.108.53.131/walk_n_earn/home/privacy_policy"
+        const val TERMS_CONDITION = "https://admin.globalbusinesspartnerss.com/home/terms_conditions"
+        const val FAQ = "http://admin.globalbusinesspartnerss.com/walk_n_earn/home/help_faq"
+        const val ABOUT_US = "https://admin.globalbusinesspartnerss.com/home/about_us"
+        const val PRIVACY_POLICY = "https://admin.globalbusinesspartnerss.com/home/privacy_policy"
     }
 
     object Method {
@@ -60,8 +64,10 @@ object URLFactory {
         const val ADD_PAYMENT_OPTION = "${USER}add_payment_option"
         const val GET_WITHDRAW_LOG = "${USER}get_withdraw_log"
         const val GET_REFERRAL_LOG = "${USER}get_referral_log"
+        const val GET_USER_SUBSCRIPTION_DETAILS = "${USER}get_user_sub"
         const val GET_SUBSCRIPTION = "${SUBSCRIPTION}get_subscription"
         const val ADD_SUBSCRIPTION = "${SUBSCRIPTION}add_subscription"
+        const val GET_USER_STEP_LIST = "${USER}get_user_step"
     }
 
 }

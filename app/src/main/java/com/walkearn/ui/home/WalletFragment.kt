@@ -5,9 +5,9 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.os.bundleOf
-import androidx.core.widget.NestedScrollView
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -141,18 +141,26 @@ class WalletFragment : BaseFragment<WalletFragmentBinding>() {
                     IsolatedActivity::class.java, WithdrawCoinFragment::class.java
                 ).forResult(withDrawSuccessResult).start()
             } else {
-                val successBottomSheet = SuccessBottomSheet {
-                    activity?.apply {
-                        val intent = Intent()
-                        intent.putExtra("withDrawSuccess", it)
-                        setResult(Activity.RESULT_OK, intent)
-                        finish()
+                if (session.user?.isKyc == "2") {
+                    Toast.makeText(
+                        requireContext(),
+                        "KYC Requested. Please wait for admin approval.",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                } else {
+                    val successBottomSheet = SuccessBottomSheet {
+                        activity?.apply {
+                            val intent = Intent()
+                            intent.putExtra("withDrawSuccess", it)
+                            setResult(Activity.RESULT_OK, intent)
+                            finish()
+                        }
                     }
+                    val bundle = Bundle()
+                    bundle.putBoolean("isForWithdraw", true)
+                    successBottomSheet.arguments = bundle
+                    successBottomSheet.show(childFragmentManager, successBottomSheet.tag)
                 }
-                val bundle = Bundle()
-                bundle.putBoolean("isForWithdraw", true)
-                successBottomSheet.arguments = bundle
-                successBottomSheet.show(childFragmentManager, successBottomSheet.tag)
             }
             //
         }

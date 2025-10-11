@@ -75,4 +75,8 @@ data class SignUpRequest(
     @SerializedName("bkash") var bkash: String? = null,
 
     @SerializedName("page") var page: String? = null,
+
+    @SerializedName("national_id") var nationalId: String? = null,
+
+    @SerializedName("selfie") var selfie: String? = null
 ) : Parcelable

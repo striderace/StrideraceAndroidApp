@@ -1,12 +1,21 @@
 package com.walkearn.ui.activity
 
+import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.view.View
+import android.widget.Toast
 import androidx.annotation.RequiresApi
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import com.google.android.play.core.appupdate.AppUpdateManager
+import com.google.android.play.core.install.model.ActivityResult
+import com.google.android.play.core.install.model.AppUpdateType
+import com.google.android.play.core.install.model.UpdateAvailability
 import com.khat.utils.PermissionUtilNew
 import com.walkearn.R
 import com.walkearn.databinding.AuthAcitivtyBinding
@@ -22,6 +31,11 @@ class AuthActivity : BaseActivity() {
 
     private lateinit var permissionUtil: PermissionUtilNew
 
+    companion object {
+        const val APP_UPDATE_CODE = 100
+    }
+
+    private var appUpdateManager: AppUpdateManager? = null
 
     override fun findFragmentPlaceHolder(): Int {
         return R.id.placeHolder
@@ -44,6 +58,7 @@ class AuthActivity : BaseActivity() {
         getNotificationPermission()
         setUpToolbar()
         load(AuthTutorialFragment::class.java).replace(false)
+        checkForUpdates()
     }
 
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
@@ -87,4 +102,44 @@ class AuthActivity : BaseActivity() {
         showToolbar(false)
     }
 
+    private fun checkForUpdates() {
+        appUpdateManager?.appUpdateInfo?.addOnSuccessListener { result ->
+            if (result.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE && result.isUpdateTypeAllowed(
+                    AppUpdateType.IMMEDIATE
+                )
+            ) {
+                appUpdateManager?.startUpdateFlowForResult(
+                    result, AppUpdateType.IMMEDIATE, this@AuthActivity, APP_UPDATE_CODE
+                )
+            }
+        }
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (requestCode == APP_UPDATE_CODE) {
+            when (resultCode) {
+                RESULT_OK -> {
+                    appUpdateManager?.completeUpdate()
+                }
+
+                Activity.RESULT_CANCELED -> {
+                    Toast.makeText(
+                        applicationContext,
+                        "Unable to update the app. Please try again",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+
+                ActivityResult.RESULT_IN_APP_UPDATE_FAILED -> {
+                    Toast.makeText(
+                        applicationContext,
+                        "Please update the application from PlayStore",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+        }
+        super.onActivityResult(requestCode, resultCode, data)
+    }
 }

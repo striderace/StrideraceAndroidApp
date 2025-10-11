@@ -1,6 +1,7 @@
 package com.walkearn.ui.home
 
 import android.app.Activity
+import android.app.DatePickerDialog
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -35,6 +36,8 @@ import com.walkearn.utils.extension.trimmedText
 import dagger.hilt.android.AndroidEntryPoint
 import java.io.File
 import java.nio.charset.Charset
+import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Locale
 import javax.inject.Inject
 
@@ -50,7 +53,9 @@ class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
     private lateinit var mediaSelectHelper: MediaSelectHelper
     private var selectDocImage: String? = null
     private var selectDocBack: String? = null
+    private var selectedLivePhoto: String? = null
     private var isFrontImage: Boolean = false
+    private var isLivePhoto: Boolean = false
     private var signUpRequest = SignUpRequest()
 
     @Inject
@@ -69,6 +74,22 @@ class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
                 }
             }
         }
+
+    private val cal = Calendar.getInstance()
+    private val dateSetListener = DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
+        cal.set(Calendar.YEAR, year)
+        cal.set(Calendar.MONTH, monthOfYear)
+        cal.set(Calendar.DAY_OF_MONTH, dayOfMonth)
+
+        val myFormat = "dd MMM yyyy"
+        val sdf = SimpleDateFormat(myFormat, Locale.US)
+        binding.editTextDateOfBirth.setText(sdf.format(cal.time))
+        binding.editTextDateOfBirth.setText(
+            Formatter.format(
+                sdf.format(cal.time), Formatter.DD_MMM_YYYY, Formatter.YYYY_MM_DD
+            )?.uppercase()
+        )
+    }
 
     override fun createViewBinding(
         inflater: LayoutInflater, container: ViewGroup?, attachToRoot: Boolean
@@ -112,20 +133,34 @@ class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
             validate()
         }
 
+        imageViewLivePhoto.setOnClickListener {
+            isLivePhoto = true
+            isFrontImage = false
+            mediaSelectHelper.openCameraPictureIntent(false, cropType = CROP_SQUARE)
+        }
+
         imageViewDocument.setOnClickListener {
             isFrontImage = true
+            isLivePhoto = false
             mediaSelectHelper.canSelectMultipleImages(false)
-            mediaSelectHelper.selectOptionsForImagePicker(true, cropType = CROP_SQUARE)
+            mediaSelectHelper.selectOptionsForImagePicker(false)
         }
 
         imageViewDocumentBack.setOnClickListener {
             isFrontImage = false
+            isLivePhoto = false
             mediaSelectHelper.canSelectMultipleImages(false)
-            mediaSelectHelper.selectOptionsForImagePicker(true, cropType = CROP_SQUARE)
+            mediaSelectHelper.selectOptionsForImagePicker(false)
         }
 
         editTextDateOfBirth.setOnClickListener {
-            DialogUtils.getDatePickerDialog(
+            val dialog = DatePickerDialog(requireContext(), dateSetListener,
+                cal.get(Calendar.YEAR),
+                cal.get(Calendar.MONTH),
+                cal.get(Calendar.DAY_OF_MONTH))
+            dialog.datePicker.maxDate = Calendar.getInstance().timeInMillis
+            dialog.show()
+            /*DialogUtils.getDatePickerDialog(
                 requireContext()
             ) { formattedDate, _ ->
                 editTextDateOfBirth.setText(
@@ -133,7 +168,7 @@ class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
                         formattedDate, Formatter.DD_MMM_YYYY, Formatter.YYYY_MM_DD
                     )?.uppercase()
                 )
-            }.show(childFragmentManager, "")
+            }.show(childFragmentManager, "")*/
         }
     }
 
@@ -159,6 +194,10 @@ class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
             validator.submit(editTextDateOfBirth).checkEmpty()
                 .errorMessage(getString(R.string.validation_please_select_date_of_birth)).check()
 
+            if (selectedLivePhoto.isNullOrEmpty()) {
+                throw ApplicationException(getString(R.string.validation_please_upload_live_photo))
+            }
+
             if (selectDocImage.isNullOrEmpty()) {
                 throw ApplicationException(getString(R.string.validation_please_upload_front_id_proof))
             }
@@ -167,8 +206,7 @@ class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
                 throw ApplicationException(getString(R.string.validation_please_upload_back_id_proof))
             }
 
-            uploadKycDocument()
-
+            uploadLivePhoto()
 
         } catch (exception: ApplicationException) {
             showErrorMessage(exception.message)
@@ -233,22 +271,57 @@ class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
         mediaSelectHelper.registerCallback(object : MediaSelector {
             override fun onImageUri(uri: Uri) {
                 uri.path?.let {
-                    if (isFrontImage) {
-                        selectDocImage = it
-                        imageViewAdd.hide()
-                        imageViewDocument.loadImageFromServerAny(it)
-                    } else {
-                        selectDocBack = it
-                        imageViewAddBack.hide()
-                        imageViewDocumentBack.loadImageFromServerAny(it)
+                    when {
+                        isLivePhoto -> {
+                            selectedLivePhoto = it
+                            imageViewAddLivePhoto.hide()
+                            imageViewLivePhoto.loadImageFromServerAny(it)
+                        }
+
+                        isFrontImage -> {
+                            selectDocImage = it
+                            imageViewAdd.hide()
+                            imageViewDocument.loadImageFromServerAny(it)
+                        }
+
+                        else -> {
+                            selectDocBack = it
+                            imageViewAddBack.hide()
+                            imageViewDocumentBack.loadImageFromServerAny(it)
+                        }
                     }
                 }
             }
         }, childFragmentManager)
     }
 
-    private fun uploadKycDocument() {
+    private fun uploadLivePhoto() {
         showLoader()
+        selectedLivePhoto?.let {
+            s3Manager.uploadFile(file = File(it),
+                directory = "user",
+                s3SingleTransferListener = object : S3SingleTransferListener {
+                    override fun onCompleted(fileName: String) {
+                        signUpRequest.selfie = fileName
+                        uploadKycDocument()
+                    }
+
+                    override fun onError(id: Int, exception: Exception?) {
+                        hideLoader()
+                        showMessage("Failed to upload user image. Try again.")
+                    }
+
+                    override fun onProgress(progress: Int) {
+                        //
+                    }
+
+                })
+        } ?: run {
+            uploadKycDocument()
+        }
+    }
+
+    private fun uploadKycDocument() {
         selectDocImage?.let {
             s3Manager.uploadFile(file = File(it),
                 directory = "user",

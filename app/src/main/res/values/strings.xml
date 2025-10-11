@@ -186,4 +186,10 @@
     <string name="label_referral_history">Referral History</string>
     <string name="label_your_subscriptions">Your Subscriptions</string>
     <string name="label_view_my_subscriptions">View My Subscriptions</string>
+    <string name="label_national_id">National ID Number</string>
+    <string name="validation_please_enter_national_id_number">Please enter national id number</string>
+    <string name="label_upload_live_photo">Upload Live Photo</string>
+    <string name="validation_please_upload_live_photo">Please upload live photo</string>
+    <string name="label_today_s_usdt_price">Today\'s USDT Price</string>
+    <string name="label_subscription_history">Subscription History</string>
 </resources>

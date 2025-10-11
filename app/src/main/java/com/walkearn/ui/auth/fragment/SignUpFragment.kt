@@ -164,6 +164,10 @@ class SignUpFragment : BaseFragment<AuthFragmentSignupBinding>() {
                 .errorMessage(getString(R.string.validation_please_enter_valid_mobile_number))
                 .check()
 
+            validator.submit(editTextNationalId).checkEmpty()
+                .errorMessage(getString(R.string.validation_please_enter_national_id_number))
+                .check()
+
             validator.submit(editTextPassword).checkEmpty()
                 .errorMessage(getString(R.string.validation_please_enter_password)).check()
 
@@ -279,6 +283,7 @@ class SignUpFragment : BaseFragment<AuthFragmentSignupBinding>() {
         signUpRequest.email = editTextEmail.trimmedText
         signUpRequest.countryCode = editTextCountryCode.trimmedText
         signUpRequest.phone = editTextMobile.trimmedText
+        signUpRequest.nationalId = editTextNationalId.trimmedText
         signUpRequest.password = editTextConfirmPassword.trimmedText
         signUpRequest.referralCode = editTextReferralCode.trimmedText
         signUpRequest.deviceType = "A"

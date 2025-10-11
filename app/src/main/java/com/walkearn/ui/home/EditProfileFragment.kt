@@ -88,6 +88,7 @@ class EditProfileFragment : BaseFragment<EditProfileFragmentBinding>() {
         editTextEmail.setText(session.user?.email)
         editTextCountryCode.setText(session.user?.countryCode)
         editTextMobile.setText(session.user?.phone)
+        editTextNationalId.setText(session.user?.nationalId)
     }
 
     private fun setUpCountryCode() = with(binding) {
@@ -110,7 +111,7 @@ class EditProfileFragment : BaseFragment<EditProfileFragmentBinding>() {
 
         imageViewEdit.setOnClickListener {
             mediaSelectHelper.canSelectMultipleImages(false)
-            mediaSelectHelper.selectOptionsForImagePicker(true, cropType = CROP_SQUARE)
+            mediaSelectHelper.selectOptionsForImagePicker(false)
         }
 
         buttonUpdate.setOnClickListener {
@@ -133,6 +134,10 @@ class EditProfileFragment : BaseFragment<EditProfileFragmentBinding>() {
                 .errorMessage(getString(R.string.validation_please_enter_mobile_number))
                 .checkMinDigits(8)
                 .errorMessage(getString(R.string.validation_please_enter_valid_mobile_number))
+                .check()
+
+            validator.submit(editTextNationalId).checkEmpty()
+                .errorMessage(getString(R.string.validation_please_enter_national_id_number))
                 .check()
 
             uploadUserImage()
@@ -239,6 +244,7 @@ class EditProfileFragment : BaseFragment<EditProfileFragmentBinding>() {
         signUpRequest.countryCode = editTextCountryCode.trimmedText
         signUpRequest.phone = editTextMobile.trimmedText
         signUpRequest.email = editTextEmail.trimmedText
+        signUpRequest.nationalId = editTextNationalId.trimmedText
         loginViewModel.editProfile(signUpRequest)
     }
 

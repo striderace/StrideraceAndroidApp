@@ -19,6 +19,7 @@ import com.rktech.s3manager.interfaces.S3SingleTransferListener
 import com.walkearn.R
 import com.walkearn.data.URLFactory
 import com.walkearn.data.pojo.request.SignUpRequest
+import com.walkearn.data.pojo.response.AdminBankDetailsResponse
 import com.walkearn.data.pojo.response.GetSubscriptionListResponse
 import com.walkearn.databinding.AuthAddSubscriptionFragmentBinding
 import com.walkearn.ui.activity.IsolatedActivity
@@ -27,6 +28,7 @@ import com.walkearn.ui.base.BaseFragment
 import com.walkearn.utils.extension.currencyNumberFormatter
 import com.walkearn.utils.extension.hide
 import com.walkearn.utils.extension.loadImageFromServerAny
+import com.walkearn.utils.extension.show
 import com.walkearn.utils.extension.trimmedText
 import com.walkearn.utils.textdecorator.TextDecorator
 import dagger.hilt.android.AndroidEntryPoint
@@ -85,6 +87,75 @@ class AuthAddSubscriptionFragment : BaseFragment<AuthAddSubscriptionFragmentBind
         )
     }
 
+    private fun setUpAPIData(it: AdminBankDetailsResponse) = with(binding) {
+        if (it.todayPrice.toString().isEmpty().not()) textViewCoins.text =
+            it.todayPrice.currencyNumberFormatter() else textViewCoins.text =
+            String.format("%s", "BDT 0.0")
+
+        if (it.accountNumber.isNullOrEmpty() || it.bankName.isNullOrEmpty() || it.ibanNumber.isNullOrEmpty()) {
+            textViewBankDetails.hide()
+            textViewBankName.hide()
+            textViewAccountNumber.hide()
+            textViewIFSC.hide()
+        } else {
+            textViewBankDetails.show()
+            textViewBankName.show()
+            textViewAccountNumber.show()
+            textViewIFSC.show()
+            textViewBankName.text = String.format("Bank Name: %s", it.bankName)
+            textViewAccountNumber.text = String.format("Account Number: %s", it.accountNumber)
+            textViewIFSC.text = String.format("SWIFT Code: %s", it.ibanNumber)
+        }
+
+        if (it.bkash.isNullOrEmpty()) {
+            textViewBkashDetails.hide()
+            textViewBkashOrNagad.hide()
+        } else {
+            textViewBkashDetails.show()
+            textViewBkashOrNagad.show()
+            textViewBkashDetails.text = it.bkash.toString()
+        }
+
+        if (it.nagad.isNullOrEmpty()) {
+            textViewNagad.hide()
+            textViewNagadDetails.hide()
+        } else {
+            textViewNagad.show()
+            textViewNagadDetails.show()
+            textViewNagadDetails.text = it.nagad.toString()
+        }
+
+        if (it.usdt.isNullOrEmpty()) {
+            textViewUSDT.hide()
+        } else {
+            textViewUSDT.show()
+            textViewUSDT.text = String.format("USDT (TRC 20):\n%s", it.usdt)
+            TextDecorator.decorate(
+                textViewUSDT, textViewUSDT.trimmedText
+            ).setTextColor(R.color.white, "USDT (TRC 20):").build()
+        }
+
+        if (it.btc.isNullOrEmpty()) {
+            textViewBTC.hide()
+        } else {
+            textViewBTC.show()
+            textViewBTC.text = String.format("BTC:\n%s", it.btc)
+            TextDecorator.decorate(
+                textViewBTC, textViewBTC.trimmedText
+            ).setTextColor(R.color.white, "BTC:").build()
+        }
+
+        if (it.eth.isNullOrEmpty()) {
+            textViewETH.hide()
+        } else {
+            textViewETH.show()
+            textViewETH.text = String.format("ETH:\n%s", it.eth)
+            TextDecorator.decorate(
+                textViewETH, textViewETH.trimmedText
+            ).setTextColor(R.color.white, "ETH:").build()
+        }
+    }
+
     private fun setClickListener() = with(binding) {
         buttonSubmit.setOnClickListener {
             if (paymentSuccessImage.isNullOrEmpty()) {
@@ -96,7 +167,7 @@ class AuthAddSubscriptionFragment : BaseFragment<AuthAddSubscriptionFragmentBind
 
         imageViewDocument.setOnClickListener {
             mediaSelectHelper.canSelectMultipleImages(false)
-            mediaSelectHelper.selectOptionsForImagePicker(true)
+            mediaSelectHelper.selectOptionsForImagePicker(false)
         }
 
         textViewBkashDetails.setOnClickListener {
@@ -179,24 +250,7 @@ class AuthAddSubscriptionFragment : BaseFragment<AuthAddSubscriptionFragmentBind
                 URLFactory.StatusCode.CODE_SUCCESS -> {
                     hideLoader()
                     responseBody.data?.let {
-                        binding.textViewBankName.text = String.format("Bank Name: %s", it.bankName)
-                        binding.textViewAccountNumber.text =
-                            String.format("Account Number: %s", it.accountNumber)
-                        binding.textViewIFSC.text = String.format("SWIFT Code: %s", it.ibanNumber)
-                        binding.textViewBkashDetails.text = it.bkash.toString()
-                        binding.textViewNagadDetails.text = it.nagad.toString()
-                        binding.textViewUSDT.text = String.format("USDT (TRC 20 Only):\n%s", it.usdt)
-                        binding.textViewBTC.text = String.format("BTC:\n%s", it.btc)
-                        binding.textViewETH.text = String.format("ETH:\n%s", it.eth)
-
-                        TextDecorator.decorate(
-                            binding.textViewUSDT,
-                            binding.textViewUSDT.trimmedText
-                        ).setTextColor(R.color.white, "USDT (TRC 20 Only):").build()
-                        TextDecorator.decorate(binding.textViewBTC, binding.textViewBTC.trimmedText)
-                            .setTextColor(R.color.white, "BTC:").build()
-                        TextDecorator.decorate(binding.textViewETH, binding.textViewETH.trimmedText)
-                            .setTextColor(R.color.white, "ETH:").build()
+                        setUpAPIData(it)
                     }
                 }
 

@@ -9,6 +9,8 @@ import com.walkearn.data.pojo.response.AdminBankDetailsResponse
 import com.walkearn.data.pojo.response.ForgotPasswordResponse
 import com.walkearn.data.pojo.response.GetKeysResponse
 import com.walkearn.data.pojo.response.GetSubscriptionListResponse
+import com.walkearn.data.pojo.response.GetUserStepsHistoryResponse
+import com.walkearn.data.pojo.response.GetUserSubscriptionDetailsResponse
 import com.walkearn.data.pojo.response.ReferralLogListResponse
 import com.walkearn.data.pojo.response.TotalStepEarnResponse
 import com.walkearn.data.pojo.response.WithDrawListResponse
@@ -40,7 +42,9 @@ interface UserRepository {
     suspend fun addPaymentOption(request: SignUpRequest): DataWrapper<Any>
     suspend fun getWithdrawLog(request: SignUpRequest): DataWrapper<ArrayList<WithDrawListResponse>>
     suspend fun getReferralLog(request: SignUpRequest): DataWrapper<ArrayList<ReferralLogListResponse>>
+    suspend fun getUserSubDetails(request: SignUpRequest): DataWrapper<ArrayList<GetUserSubscriptionDetailsResponse>>
     suspend fun getSubscription(): DataWrapper<ArrayList<GetSubscriptionListResponse>>
     suspend fun addSubscription(request: SignUpRequest): DataWrapper<Any>
+    suspend fun getUserStep(request: SignUpRequest): DataWrapper<ArrayList<GetUserStepsHistoryResponse>>
 
 }

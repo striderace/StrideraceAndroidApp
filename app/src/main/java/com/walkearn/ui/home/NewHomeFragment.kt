@@ -266,12 +266,15 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
             when (responseBody.responseCode) {
                 URLFactory.StatusCode.CODE_SUCCESS -> {
                     callGetTotalStepEarnAPI()
-                    // Reset session steps after successful API call
                     if (session.sessionStepCount >= sessionStepLimit) {
                         session.sessionStepCount = 0f
                         session.lastSessionDate = getCurrentDate()
                         updateStepCountUI()
                     }
+                }
+
+                URLFactory.StatusCode.CODE_NO_DATA -> {
+                    showMessage(responseBody.message)
                 }
 
                 else -> {
@@ -492,8 +495,8 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
         }
 
         layoutViewSubscription.setOnClickListener {
-            val mySubscriptionsBottomSheet = MySubscriptionsBottomSheet()
-            mySubscriptionsBottomSheet.show(childFragmentManager, mySubscriptionsBottomSheet.tag)
+            navigator.loadActivity(IsolatedActivity::class.java, MySubscriptionsBottomSheet::class.java)
+                .start()
         }
     }
 

@@ -135,6 +135,41 @@
                 app:layout_constraintTop_toBottomOf="@id/editTextAddress" />
 
             <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/textViewUploadLivePhoto"
+                style="@style/golosRegular14White"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:gravity="start"
+                app:layout_constraintHorizontal_bias="0"
+                android:text="@string/label_upload_live_photo"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/editTextDateOfBirth" />
+
+            <com.makeramen.roundedimageview.RoundedImageView
+                android:id="@+id/imageViewLivePhoto"
+                android:layout_width="0dp"
+                android:layout_height="100dp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:background="@drawable/bg_edittext"
+                android:scaleType="centerCrop"
+                app:layout_constraintEnd_toEndOf="@id/textViewUploadLivePhoto"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/textViewUploadLivePhoto"
+                app:riv_corner_radius="@dimen/_5sdp" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/imageViewAddLivePhoto"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintBottom_toBottomOf="@id/imageViewLivePhoto"
+                app:layout_constraintEnd_toEndOf="@id/imageViewLivePhoto"
+                app:layout_constraintStart_toStartOf="@id/imageViewLivePhoto"
+                app:layout_constraintTop_toTopOf="@id/imageViewLivePhoto"
+                app:srcCompat="@drawable/ic_add" />
+
+            <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/textViewUploadDocument"
                 style="@style/golosRegular14White"
                 android:layout_width="0dp"
@@ -144,20 +179,20 @@
                 android:text="@string/label_upload_document"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/editTextDateOfBirth" />
+                app:layout_constraintTop_toBottomOf="@id/imageViewLivePhoto" />
 
             <com.makeramen.roundedimageview.RoundedImageView
                 android:id="@+id/imageViewDocument"
                 android:layout_width="0dp"
                 android:layout_height="100dp"
                 android:layout_marginTop="@dimen/_10sdp"
-                android:scaleType="centerCrop"
-                app:riv_corner_radius="@dimen/_5sdp"
                 android:layout_marginEnd="@dimen/_5sdp"
                 android:background="@drawable/bg_edittext"
+                android:scaleType="centerCrop"
                 app:layout_constraintEnd_toStartOf="@id/imageViewDocumentBack"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/textViewUploadDocument" />
+                app:layout_constraintTop_toBottomOf="@id/textViewUploadDocument"
+                app:riv_corner_radius="@dimen/_5sdp" />
 
             <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/imageViewAdd"
@@ -173,14 +208,14 @@
                 android:id="@+id/imageViewDocumentBack"
                 android:layout_width="0dp"
                 android:layout_height="100dp"
-                android:layout_marginTop="@dimen/_10sdp"
-                android:scaleType="centerCrop"
-                app:riv_corner_radius="@dimen/_5sdp"
                 android:layout_marginStart="@dimen/_5sdp"
+                android:layout_marginTop="@dimen/_10sdp"
                 android:background="@drawable/bg_edittext"
-                app:layout_constraintStart_toEndOf="@id/imageViewDocument"
+                android:scaleType="centerCrop"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/textViewUploadDocument" />
+                app:layout_constraintStart_toEndOf="@id/imageViewDocument"
+                app:layout_constraintTop_toBottomOf="@id/textViewUploadDocument"
+                app:riv_corner_radius="@dimen/_5sdp" />
 
             <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/imageViewAddBack"

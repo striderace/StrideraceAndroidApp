@@ -1,22 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.walkearn.utils.roundedconstraint.RoundedConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
     xmlns:tools="http://schemas.android.com/tools"
-    app:backgroundColor="@null"
-    app:cornerLeftTop="@dimen/_15sdp"
-    app:cornerRightTop="@dimen/_15sdp">
-
-    <androidx.appcompat.widget.AppCompatImageView
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:scaleType="centerCrop"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/image_bg_bottomsheet" />
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/home_bg">
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideLineStart"
@@ -32,55 +20,54 @@
         android:orientation="vertical"
         app:layout_constraintGuide_percent="0.95" />
 
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/textViewSuccess"
-        style="@style/golosSemiBold18White"
+    <com.walkearn.utils.toolbar.CustomToolbar
+        android:id="@+id/customToolbar"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/_15sdp"
-        android:gravity="center"
-        android:text="@string/label_your_subscriptions"
-        app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
-        app:layout_constraintStart_toStartOf="@id/guideLineStart"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:showBackButton="false" />
 
     <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/textViewDetails"
-        style="@style/medium.14.white"
+        android:id="@+id/textViewWithDrawRequest"
+        style="@style/semiBold.14.white"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/_15sdp"
-        android:gravity="center"
-        tools:text="Advance, Basic, Gold+"
+        android:layout_marginTop="@dimen/_20sdp"
+        android:text="@string/label_subscription_history"
+        app:layout_constrainedWidth="true"
         app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
         app:layout_constraintStart_toStartOf="@id/guideLineStart"
-        app:layout_constraintTop_toBottomOf="@id/textViewSuccess" />
+        app:layout_constraintTop_toBottomOf="@id/customToolbar" />
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/buttonBackToLogin"
-        style="@style/AppTheme.AppButtonGreen"
-        android:layout_marginTop="@dimen/_15sdp"
-        android:text="@string/btn_ok"
-        app:layout_goneMarginBottom="@dimen/_15sdp"
-        app:layout_constraintBottom_toTopOf="@id/buttonCancel"
-        app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
-        app:layout_constraintStart_toStartOf="@id/guideLineStart"
-        app:layout_constraintTop_toBottomOf="@id/textViewDetails"
-        app:layout_constraintVertical_bias="0" />
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/buttonCancel"
-        style="@style/AppTheme.AppButtonGreen"
-        android:text="@string/btn_cancel"
-        android:textColor="@color/white"
-        android:visibility="gone"
-        android:backgroundTint="@android:color/transparent"
-        android:fontFamily="@font/golos_regular"
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewSubscriptionHistory"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginBottom="@dimen/_10sdp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
         app:layout_constraintStart_toStartOf="@id/guideLineStart"
-        app:layout_constraintTop_toBottomOf="@id/buttonBackToLogin"
-        app:layout_constraintVertical_bias="0" />
+        app:layout_constraintTop_toBottomOf="@id/textViewWithDrawRequest"
+        app:layout_constraintVertical_bias="0"
+        tools:itemCount="5"
+        tools:listitem="@layout/referral_log_row_item" />
 
-</com.walkearn.utils.roundedconstraint.RoundedConstraintLayout>
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/textViewNoDataFound"
+        style="@style/semiBold.12.white"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_20sdp"
+        android:visibility="gone"
+        app:layout_constrainedWidth="true"
+        android:gravity="center"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/textViewWithDrawRequest" />
 
+
+</androidx.constraintlayout.widget.ConstraintLayout>

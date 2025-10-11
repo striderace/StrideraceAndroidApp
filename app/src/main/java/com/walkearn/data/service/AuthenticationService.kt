@@ -10,6 +10,8 @@ import com.walkearn.data.pojo.response.AdminBankDetailsResponse
 import com.walkearn.data.pojo.response.ForgotPasswordResponse
 import com.walkearn.data.pojo.response.GetKeysResponse
 import com.walkearn.data.pojo.response.GetSubscriptionListResponse
+import com.walkearn.data.pojo.response.GetUserStepsHistoryResponse
+import com.walkearn.data.pojo.response.GetUserSubscriptionDetailsResponse
 import com.walkearn.data.pojo.response.ReferralLogListResponse
 import com.walkearn.data.pojo.response.TotalStepEarnResponse
 import com.walkearn.data.pojo.response.WithDrawListResponse
@@ -89,9 +91,15 @@ interface AuthenticationService {
     @POST(URLFactory.Method.GET_REFERRAL_LOG)
     suspend fun getReferralLog(@Body request: SignUpRequest): ResponseBody<ArrayList<ReferralLogListResponse>>
 
+    @POST(URLFactory.Method.GET_USER_SUBSCRIPTION_DETAILS)
+    suspend fun getUserSubDetails(@Body request: SignUpRequest): ResponseBody<ArrayList<GetUserSubscriptionDetailsResponse>>
+
     @POST(URLFactory.Method.GET_SUBSCRIPTION)
     suspend fun getSubscription(): ResponseBody<ArrayList<GetSubscriptionListResponse>>
 
     @POST(URLFactory.Method.ADD_SUBSCRIPTION)
     suspend fun addSubscription(@Body request: SignUpRequest): ResponseBody<Any>
+
+    @POST(URLFactory.Method.GET_USER_STEP_LIST)
+    suspend fun getUserStep(@Body request: SignUpRequest): ResponseBody<ArrayList<GetUserStepsHistoryResponse>>
 }

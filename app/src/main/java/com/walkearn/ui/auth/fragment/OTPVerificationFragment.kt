@@ -151,7 +151,8 @@ class OTPVerificationFragment : BaseFragment<AuthOtpVerificationFragmentBinding>
                 password = getSignUpRequest?.password,
                 deviceType = getSignUpRequest?.deviceType,
                 deviceId = getSignUpRequest?.deviceId,
-                referralCode = getSignUpRequest?.referralCode
+                referralCode = getSignUpRequest?.referralCode,
+                nationalId = getSignUpRequest?.nationalId
             )
         )
     }

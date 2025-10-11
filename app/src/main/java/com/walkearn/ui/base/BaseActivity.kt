@@ -22,6 +22,9 @@ import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.FragmentActivity
 import com.google.android.gms.tasks.OnCompleteListener
 import com.google.android.material.snackbar.Snackbar
@@ -73,8 +76,17 @@ abstract class BaseActivity : AppCompatActivity(), HasToolbar, Navigator {
 
         setContentView(view)
 
+        /*WindowCompat.setDecorFitsSystemWindows(window, false)
+        ViewCompat.setOnApplyWindowInsetsListener(view) { view, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            view.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }*/
+
         FirebaseApp.initializeApp(this)
-        createFirebaseToken()/*if (toolbar != null)
+        createFirebaseToken()
+
+        /*if (toolbar != null)
             setSupportActionBar(toolbar)*/
 
         setUpAlertDialog()

@@ -9,6 +9,8 @@ import com.walkearn.data.pojo.response.AdminBankDetailsResponse
 import com.walkearn.data.pojo.response.ForgotPasswordResponse
 import com.walkearn.data.pojo.response.GetKeysResponse
 import com.walkearn.data.pojo.response.GetSubscriptionListResponse
+import com.walkearn.data.pojo.response.GetUserStepsHistoryResponse
+import com.walkearn.data.pojo.response.GetUserSubscriptionDetailsResponse
 import com.walkearn.data.pojo.response.ReferralLogListResponse
 import com.walkearn.data.pojo.response.TotalStepEarnResponse
 import com.walkearn.data.pojo.response.WithDrawListResponse
@@ -209,6 +211,14 @@ class LoginViewModel @Inject constructor(private val userRepository: UserReposit
         }
     }
 
+    val getUserSubDetailsLiveData = APILiveData<ArrayList<GetUserSubscriptionDetailsResponse>>()
+    fun getUserSubDetails(request: SignUpRequest) {
+        viewModelScope.launch {
+            val result = userRepository.getUserSubDetails(request)
+            getUserSubDetailsLiveData.value = result
+        }
+    }
+
     val getSubscriptionLiveData = APILiveData<ArrayList<GetSubscriptionListResponse>>()
     fun getSubscription() {
         viewModelScope.launch {
@@ -222,6 +232,14 @@ class LoginViewModel @Inject constructor(private val userRepository: UserReposit
         viewModelScope.launch {
             val result = userRepository.addSubscription(request)
             addSubscriptionLiveData.value = result
+        }
+    }
+
+    val getUserStepsLiveData = APILiveData<ArrayList<GetUserStepsHistoryResponse>>()
+    fun getUserStep(request: SignUpRequest) {
+        viewModelScope.launch {
+            val result = userRepository.getUserStep(request)
+            getUserStepsLiveData.value = result
         }
     }
 }

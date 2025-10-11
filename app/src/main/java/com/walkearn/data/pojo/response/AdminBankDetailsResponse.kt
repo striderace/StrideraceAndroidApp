@@ -13,5 +13,6 @@ data class AdminBankDetailsResponse(
     @SerializedName("usdt") var usdt: String? = null,
     @SerializedName("btc") var btc: String? = null,
     @SerializedName("eth") var eth: String? = null,
+    @SerializedName("today_price") var todayPrice: Float? = null,
 
 )

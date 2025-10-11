@@ -168,6 +168,7 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
             adapter = profileSettingsAdapter
             profileSettingsAdapter.setItems(
                 arrayListOf(
+                    ProfileGeneralData(title = "Steps History"),
                     ProfileGeneralData(title = "Change Password"),
                     ProfileGeneralData(title = "Rate App"),
                     ProfileGeneralData(title = "Share App"),
@@ -257,6 +258,12 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
 
         profileSettingsAdapter.setOnItemClickListener {
             when (it.title) {
+                "Steps History" -> {
+                    navigator.loadActivity(
+                        IsolatedActivity::class.java, UserStepsHistoryFragment::class.java
+                    ).start()
+                }
+
                 "Change Password" -> {
                     navigator.loadActivity(
                         IsolatedActivity::class.java, ChangePasswordFragment::class.java
@@ -290,7 +297,7 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
                 }
 
                 "Live Chat on Telegram" -> {
-                    val username = "GDP_support_center"
+                    val username = "GBP_support_center"
                     val telegramIntent = Intent(Intent.ACTION_VIEW).apply {
                         data = Uri.parse("https://t.me/$username")
                         setPackage("org.telegram.messenger")
