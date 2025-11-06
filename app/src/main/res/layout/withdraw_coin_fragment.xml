@@ -213,7 +213,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_5sdp"
                         android:lineSpacingExtra="@dimen/_3sdp"
-                        android:text="You can withdraw minimum BDT 50"
+                        android:text="You can withdraw minimum BDT 20"
                         android:textColor="@color/whiteOpacity50"
                         app:layout_constrainedWidth="true"
                         app:layout_constraintEnd_toEndOf="parent"

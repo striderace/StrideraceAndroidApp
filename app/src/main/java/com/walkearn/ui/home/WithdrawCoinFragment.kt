@@ -56,8 +56,8 @@ class WithdrawCoinFragment : BaseFragment<WithdrawCoinFragmentBinding>() {
                 throw ApplicationException(getString(R.string.validation_please_enter_valid_withdraw_coin))
             }
 
-            if (editTextCoin.trimmedText.toFloat() < 50.0) {
-                throw ApplicationException("You can withdraw minimum BDT 50")
+            if (editTextCoin.trimmedText.toFloat() < 20.0) {
+                throw ApplicationException("You can withdraw minimum BDT 20")
             }
 
             validator.submit(editTextBankName).checkEmpty()
