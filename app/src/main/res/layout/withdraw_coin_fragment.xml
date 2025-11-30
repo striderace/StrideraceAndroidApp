@@ -174,7 +174,7 @@
                         android:drawableStart="@drawable/ic_small_star"
                         android:drawablePadding="@dimen/_5sdp"
                         android:gravity="center_vertical"
-                        android:textColor="@color/colorLighterGreen"
+                        android:textColor="@color/colorPrimary"
                         app:layout_constrainedWidth="true"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintHorizontal_bias="0"

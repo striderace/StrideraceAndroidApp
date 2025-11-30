@@ -111,9 +111,13 @@ class SuccessBottomSheet(onKycSuccess: (message: String) -> Unit) :
                     navigator.loadActivity(
                         IsolatedActivity::class.java, VerifyIdentityFragment::class.java
                     ).forResult(kycSuccessResult).start()
+                    dismiss()
                 }
 
                 bundle.getBoolean("isFromProfileKyc") -> {
+                    navigator.loadActivity(
+                        IsolatedActivity::class.java, VerifyIdentityFragment::class.java
+                    ).forResult(kycSuccessResult).start()
                     dismiss()
                 }
 
@@ -127,19 +131,23 @@ class SuccessBottomSheet(onKycSuccess: (message: String) -> Unit) :
                 bundle.getBoolean("isSignUp") -> {
                     session.isLoggedIn = true
                     navigator.loadActivity(HomeActivity::class.java).byFinishingAll().start()
+                    dismiss()
                 }
 
                 bundle.getBoolean("isForLogout") -> {
                     callLogoutAPI()
+                    dismiss()
                 }
 
                 bundle.getBoolean("isForDeleteAccount") -> {
                     callDeleteAccountAPI()
+                    dismiss()
                 }
 
                 else -> {
                     navigator.loadActivity(AuthActivity::class.java, LoginFragment::class.java)
                         .byFinishingAll().start()
+                    dismiss()
                 }
             }
         }
