@@ -26,7 +26,7 @@
         android:layout_height="@dimen/_37sdp"
         android:layout_marginTop="@dimen/_15sdp"
         android:scaleType="centerCrop"
-        android:src="@drawable/image_app_logo"
+        android:src="@drawable/user_dummy"
         app:layout_constraintEnd_toStartOf="@id/imageViewCenterTitle"
         app:layout_constraintHorizontal_chainStyle="spread_inside"
         app:layout_constraintStart_toStartOf="@id/guideLineStart"
@@ -35,8 +35,8 @@
 
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/imageViewCenterTitle"
-        android:layout_width="@dimen/_112sdp"
-        android:layout_height="@dimen/_34sdp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         app:layout_constraintBottom_toBottomOf="@id/imageViewUserIcon"
         app:layout_constraintEnd_toStartOf="@id/imageViewNotification"
         app:layout_constraintStart_toEndOf="@id/imageViewUserIcon"

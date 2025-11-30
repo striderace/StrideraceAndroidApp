@@ -26,13 +26,13 @@
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/imageViewLogo"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
             android:layout_marginTop="@dimen/_25sdp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/tutorial_logo" />
+            app:srcCompat="@drawable/image_app_logo" />
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/textViewLoginTitle"

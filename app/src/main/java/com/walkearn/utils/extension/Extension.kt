@@ -310,7 +310,7 @@ fun AppCompatEditText.setEmojiText(str: String) {
 
 fun ImageView?.loadImageFromServerAny(path: Any?) {
     this?.context?.let {
-        Glide.with(it).load(path).placeholder(R.drawable.tutorial_logo).into(this)
+        Glide.with(it).load(path).placeholder(R.drawable.image_app_logo).into(this)
     }
 }
 

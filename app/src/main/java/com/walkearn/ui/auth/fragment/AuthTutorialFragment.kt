@@ -103,21 +103,21 @@ class AuthTutorialFragment : BaseFragment<AuthTutorialFragmentBinding>() {
         tutorialContentList.clear()
         tutorialContentList.add(
             TutorialContent(
-                image = R.drawable.tutorial_logo,
+                image = R.drawable.image_app_logo,
                 tutorialTextTitle = "Track Your Steps, Earn\nRewards",
                 tutorialTextDetails = "Start walking and watch your steps turn\ninto silver coins every day."
             )
         )
         tutorialContentList.add(
             TutorialContent(
-                image = R.drawable.tutorial_logo,
+                image = R.drawable.image_app_logo,
                 tutorialTextTitle = "Track Your History &\nCash Out",
                 tutorialTextDetails = "Start walking and watch your steps turn\ninto silver coins every day."
             )
         )
         tutorialContentList.add(
             TutorialContent(
-                image = R.drawable.tutorial_logo,
+                image = R.drawable.image_app_logo,
                 tutorialTextTitle = "Walk More, Earn\nMore",
                 tutorialTextDetails = "Start walking and watch your steps turn\ninto silver coins every day."
             )
