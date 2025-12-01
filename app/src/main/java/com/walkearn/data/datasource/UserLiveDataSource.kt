@@ -17,6 +17,7 @@ import com.walkearn.data.pojo.response.WithDrawListResponse
 import com.walkearn.data.repository.UserRepository
 import com.walkearn.data.response.FaqResponse
 import com.walkearn.data.response.OTPSuccessResponse
+import com.walkearn.data.response.PushNotificationResponse
 import com.walkearn.data.service.AuthenticationService
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -31,6 +32,10 @@ class UserLiveDataSource @Inject constructor(private val authenticationService: 
 
     override suspend fun getFaq(): DataWrapper<ArrayList<FaqResponse>> {
         return execute { authenticationService.getFaq() }
+    }
+
+    override suspend fun getNotification(request: SignUpRequest): DataWrapper<ArrayList<PushNotificationResponse>> {
+        return execute { authenticationService.getNotification(request) }
     }
 
     override suspend fun login(request: LoginRequest): DataWrapper<User> {

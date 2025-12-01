@@ -48,9 +48,9 @@
         android:layout_width="wrap_content"
         android:layout_height="0dp"
         android:paddingHorizontal="@dimen/_5sdp"
-        android:visibility="invisible"
+        android:layout_marginEnd="@dimen/_7sdp"
         app:layout_constraintBottom_toBottomOf="@id/imageViewUserIcon"
-        app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/imageViewCenterTitle"
         app:layout_constraintTop_toTopOf="@id/imageViewUserIcon"
         app:srcCompat="@drawable/ic_notification" />

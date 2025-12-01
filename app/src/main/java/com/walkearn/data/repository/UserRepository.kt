@@ -16,11 +16,13 @@ import com.walkearn.data.pojo.response.TotalStepEarnResponse
 import com.walkearn.data.pojo.response.WithDrawListResponse
 import com.walkearn.data.response.FaqResponse
 import com.walkearn.data.response.OTPSuccessResponse
+import com.walkearn.data.response.PushNotificationResponse
 
 interface UserRepository {
 
     suspend fun getKeysList(): DataWrapper<GetKeysResponse>
     suspend fun getFaq(): DataWrapper<ArrayList<FaqResponse>>
+    suspend fun getNotification(request: SignUpRequest): DataWrapper<ArrayList<PushNotificationResponse>>
     suspend fun login(request: LoginRequest): DataWrapper<User>
     suspend fun signUp(request: SignUpRequest): DataWrapper<User>
     suspend fun checkDuplication(request: SignUpRequest): DataWrapper<Any>

@@ -53,7 +53,7 @@
         app:layout_constraintTop_toBottomOf="@id/textViewWithDrawRequest"
         app:layout_constraintVertical_bias="0"
         tools:itemCount="5"
-        tools:listitem="@layout/referral_log_row_item" />
+        tools:listitem="@layout/get_subscription_list_item" />
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/textViewNoDataFound"

@@ -43,6 +43,8 @@ object URLFactory {
         const val SUBSCRIPTION = "subscription/"
         const val GET_KEYS_LIST = "${GENERAL}get_keys_list"
         const val GET_FAQ = "${GENERAL}get_faq"
+
+        const val GET_NOTIFICATION_LIST = "${GENERAL}notification_list"
         const val LOGIN = "${USER}login"
         const val SIGN_UP = "${USER}signup"
         const val CHECK_DUPLICATION = "${USER}check_duplication"

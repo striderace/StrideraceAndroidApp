@@ -5,6 +5,7 @@ import com.walkearn.data.response.PushNotificationResponse
 import com.walkearn.databinding.ItemRowNotificationBinding
 import com.walkearn.ui.base.adavancedrecyclerview.AdvanceRecycleViewAdapter
 import com.walkearn.ui.base.adavancedrecyclerview.BaseHolder
+import com.walkearn.utils.Formatter
 import com.walkearn.utils.extension.toBinding
 
 class NotificationsAdapter :
@@ -15,8 +16,17 @@ class NotificationsAdapter :
     ) : BaseHolder<PushNotificationResponse>(binding.root) {
 
         override fun bind(item: PushNotificationResponse) = with(binding) {
-            textViewTitle.text = item.title
+            textViewTitle.text = when (item.notificationType.toString()) {
+                "Admin_notification" -> "Admin"
+                "Request_reject" -> "Request Rejected"
+                "Request_accepted" -> "Request Accepted"
+                "Subscription_inactive" -> "Subscription Cancelled"
+                else -> "Admin"
+            }
             textViewSubTitle.text = item.message
+            textViewDateTime.text = Formatter.format(
+                item.insertdate, Formatter.YYYY_MM_DD_HH_MM_SS, Formatter.DD_MMM_YYYY_hh_mm_aa, true
+            )
             root.setOnClickListener {
                 onClickListener?.invoke(item)
             }

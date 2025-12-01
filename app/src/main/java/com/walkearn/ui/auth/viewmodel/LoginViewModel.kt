@@ -17,6 +17,7 @@ import com.walkearn.data.pojo.response.WithDrawListResponse
 import com.walkearn.data.repository.UserRepository
 import com.walkearn.data.response.FaqResponse
 import com.walkearn.data.response.OTPSuccessResponse
+import com.walkearn.data.response.PushNotificationResponse
 import com.walkearn.ui.base.APILiveData
 import com.walkearn.ui.base.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -40,6 +41,14 @@ class LoginViewModel @Inject constructor(private val userRepository: UserReposit
         viewModelScope.launch {
             val result = userRepository.getFaq()
             getFaqLiveData.value = result
+        }
+    }
+
+    val getNotificationLiveData = APILiveData<ArrayList<PushNotificationResponse>>()
+    fun getNotification(request: SignUpRequest) {
+        viewModelScope.launch {
+            val result = userRepository.getNotification(request)
+            getNotificationLiveData.value = result
         }
     }
 

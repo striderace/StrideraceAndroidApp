@@ -17,6 +17,7 @@ import com.walkearn.data.pojo.response.TotalStepEarnResponse
 import com.walkearn.data.pojo.response.WithDrawListResponse
 import com.walkearn.data.response.FaqResponse
 import com.walkearn.data.response.OTPSuccessResponse
+import com.walkearn.data.response.PushNotificationResponse
 import retrofit2.http.Body
 import retrofit2.http.POST
 
@@ -27,6 +28,9 @@ interface AuthenticationService {
 
     @POST(URLFactory.Method.GET_FAQ)
     suspend fun getFaq(): ResponseBody<ArrayList<FaqResponse>>
+
+    @POST(URLFactory.Method.GET_NOTIFICATION_LIST)
+    suspend fun getNotification(@Body request: SignUpRequest): ResponseBody<ArrayList<PushNotificationResponse>>
 
     @POST(URLFactory.Method.LOGIN)
     suspend fun login(@Body request: LoginRequest): ResponseBody<User>
