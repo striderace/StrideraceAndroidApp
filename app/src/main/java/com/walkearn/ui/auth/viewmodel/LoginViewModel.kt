@@ -16,6 +16,7 @@ import com.walkearn.data.pojo.response.TotalStepEarnResponse
 import com.walkearn.data.pojo.response.WithDrawListResponse
 import com.walkearn.data.repository.UserRepository
 import com.walkearn.data.response.FaqResponse
+import com.walkearn.data.response.GetSubByAmountResponse
 import com.walkearn.data.response.OTPSuccessResponse
 import com.walkearn.data.response.PushNotificationResponse
 import com.walkearn.ui.base.APILiveData
@@ -249,6 +250,14 @@ class LoginViewModel @Inject constructor(private val userRepository: UserReposit
         viewModelScope.launch {
             val result = userRepository.getUserStep(request)
             getUserStepsLiveData.value = result
+        }
+    }
+
+    val getSubByAmountLiveData = APILiveData<GetSubByAmountResponse>()
+    fun getSubByAmount(request: SignUpRequest) {
+        viewModelScope.launch {
+            val result = userRepository.getSubByAmount(request)
+            getSubByAmountLiveData.value = result
         }
     }
 }

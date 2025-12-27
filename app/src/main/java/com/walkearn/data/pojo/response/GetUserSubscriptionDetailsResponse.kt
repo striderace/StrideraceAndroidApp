@@ -15,6 +15,7 @@ data class GetUserSubscriptionDetailsResponse(
     @SerializedName("bal") var bal: String? = null,
     @SerializedName("insertdate") var insertdate: String? = null,
     @SerializedName("updatetime") var updatetime: String? = null,
-    @SerializedName("sub_name") var subName: String? = null
+    @SerializedName("sub_name") var subName: String? = null,
+    @SerializedName("is_free") var isFree: String ?= null
 
 )

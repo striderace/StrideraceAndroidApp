@@ -11,8 +11,8 @@ import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.walkearn.R
 import com.walkearn.data.URLFactory
+import com.walkearn.data.pojo.request.SignUpRequest
 import com.walkearn.data.pojo.response.GetSubscriptionListResponse
 import com.walkearn.data.response.HowItWorksResponse
 import com.walkearn.databinding.AuthSubscriptionFragmentBinding
@@ -24,6 +24,7 @@ import com.walkearn.ui.base.BaseFragment
 import com.walkearn.ui.bottomsheet.SuccessBottomSheet
 import com.walkearn.utils.extension.hide
 import com.walkearn.utils.extension.show
+import com.walkearn.utils.extension.trimmedText
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -78,7 +79,6 @@ class SubscriptionFragment : BaseFragment<AuthSubscriptionFragmentBinding>() {
     }
 
     override fun bindData() {
-        getSubscriptionList()
         setUpRecyclerView()
         setUpData()
         setUpClickListener()
@@ -90,27 +90,24 @@ class SubscriptionFragment : BaseFragment<AuthSubscriptionFragmentBinding>() {
         }
 
         buttonSubscribeNow.setOnClickListener {
-            if (subscriptionTypeAdapter.items?.any { it.isSelected } == false) {
-                showErrorMessage(getString(R.string.validation_please_select_subscription_type))
-            } else {
-                if (getIsFromSignUp == true) {
-                    val successBottomSheet = SuccessBottomSheet{}
-                    val bundle = Bundle()
-                    bundle.putBoolean("isSignUp", true)
-                    successBottomSheet.arguments = bundle
-                    successBottomSheet.show(childFragmentManager, successBottomSheet.tag)
-                } else {
-                    navigator.loadActivity(
-                        IsolatedActivity::class.java, AuthAddSubscriptionFragment::class.java
-                    ).forResult(subscriptionSuccessResult).addBundle(
-                        AuthAddSubscriptionFragment.createBundle(subscriptionListResponse = subscriptionTypeResponse)
-                    ).start()
+            val priceText = editTextPrice.trimmedText
+            when {
+                priceText.isEmpty() -> {
+                    showErrorMessage("Please enter subscription amount")
+                }
+
+                priceText.toInt() !in 5000..500000 -> {
+                    showErrorMessage("Please enter subscription amount in between 5000 to 500000")
+                }
+
+                else -> {
+                    callAddSubscriptionAmount(priceText)
                 }
             }
         }
 
         textViewSkip.setOnClickListener {
-            val successBottomSheet = SuccessBottomSheet{}
+            val successBottomSheet = SuccessBottomSheet {}
             val bundle = Bundle()
             bundle.putBoolean("isSignUp", true)
             successBottomSheet.arguments = bundle
@@ -164,21 +161,39 @@ class SubscriptionFragment : BaseFragment<AuthSubscriptionFragmentBinding>() {
         subscriptionFeatureAdapter.setItems(howItWorksResponseList, 1)
     }
 
-    private fun getSubscriptionList() {
+    private fun callAddSubscriptionAmount(price: String) {
         showLoader()
-        loginViewModel.getSubscription()
+        loginViewModel.getSubByAmount(
+            SignUpRequest(
+                amount = price
+            )
+        )
     }
 
     private fun observeLiveData() {
-        loginViewModel.getSubscriptionLiveData.observe(this, onChange = { responseBody ->
+        loginViewModel.getSubByAmountLiveData.observe(this, onChange = { responseBody ->
             when (responseBody.responseCode) {
                 URLFactory.StatusCode.CODE_SUCCESS -> {
-                    responseBody.data?.let {
+                    responseBody.data?.let { res ->
                         hideLoader()
-                        subscriptionTypeAdapter.setItems(it, 1)
-                        subscriptionTypeAdapter.items?.first()?.isSelected = true
-                        subscriptionTypeResponse =
-                            subscriptionTypeAdapter.items?.first() ?: subscriptionTypeResponse
+                        if (getIsFromSignUp == true) {
+                            val successBottomSheet = SuccessBottomSheet {}
+                            val bundle = Bundle()
+                            bundle.putBoolean("isSignUp", true)
+                            successBottomSheet.arguments = bundle
+                            successBottomSheet.show(childFragmentManager, successBottomSheet.tag)
+                        } else {
+                            navigator.loadActivity(
+                                IsolatedActivity::class.java,
+                                AuthAddSubscriptionFragment::class.java
+                            ).forResult(subscriptionSuccessResult).addBundle(
+                                AuthAddSubscriptionFragment.createBundle(
+                                    subscriptionListResponse = subscriptionTypeResponse,
+                                    subAmount = binding.editTextPrice.trimmedText,
+                                    subId = res.id.toString()
+                                )
+                            ).start()
+                        }
                     }
                 }
 

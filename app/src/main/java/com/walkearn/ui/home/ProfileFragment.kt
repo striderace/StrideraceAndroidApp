@@ -297,7 +297,7 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
                 }
 
                 "Live Chat on Telegram" -> {
-                    val username = "GBP_support_center"
+                    val username = "Striderace_support_center"
                     val telegramIntent = Intent(Intent.ACTION_VIEW).apply {
                         data = Uri.parse("https://t.me/$username")
                         setPackage("org.telegram.messenger")

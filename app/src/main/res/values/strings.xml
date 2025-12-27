@@ -192,4 +192,8 @@
     <string name="validation_please_upload_live_photo">Please upload live photo</string>
     <string name="label_today_s_usdt_price">Today\'s USDT Price</string>
     <string name="label_subscription_history">Subscription History</string>
+    <string name="hint_select_plan_type">Select Plan Type</string>
+    <string name="validation_please_select_at_least_one_option">Please select at least one option</string>
+    <string name="hint_enter_your_price">Enter Your Price</string>
+    <string name="label_earning_history">Earning History</string>
 </resources>

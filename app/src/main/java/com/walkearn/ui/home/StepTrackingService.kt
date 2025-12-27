@@ -74,7 +74,7 @@ class StepTrackingService : Service(), SensorEventListener {
 
         val notification: Notification =
             NotificationCompat.Builder(this, channelId).setContentTitle("Step Tracking Active")
-                .setContentText("GBP is counting your steps...")
+                .setContentText("Striderace is counting your steps...")
                 .setSmallIcon(R.drawable.ic_center_foot_step).build()
 
         startForeground(1, notification)

@@ -83,4 +83,8 @@
         <attr name="gradientStrokeCenterY" format="float" />
         <attr name="gradientStrokeRadius" format="dimension" />
     </declare-styleable>
+
+    <declare-styleable name="MaxHeightRecyclerView">
+        <attr name="maxCustomHeight" format="dimension" />
+    </declare-styleable>
 </resources>

@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/image_home_bg">
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/imageViewBack"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:padding="@dimen/_10sdp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/ic_back" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/textViewToolbarTitle"
+        style="@style/semiBold.16.white"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:text="@string/label_add_subscription"
+        android:textAlignment="center"
+        app:layout_constraintBottom_toBottomOf="@id/imageViewBack"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/imageViewBack" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/imageViewBack">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideLineStart"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.05" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideLineEnd"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.95" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/imageViewSubscription"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
+                app:layout_constraintStart_toStartOf="@id/guideLineStart"
+                app:layout_constraintTop_toTopOf="parent"
+                app:srcCompat="@drawable/ic_crown" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/textViewSubscriptionTitle"
+                style="@style/golosSemiBold22White"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:gravity="center"
+                android:text="@string/label_subscription_levels"
+                app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
+                app:layout_constraintStart_toStartOf="@id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@id/imageViewSubscription" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/textViewDetails"
+                style="@style/golosRegular14WhiteOpacity52"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:gravity="center"
+                android:text="@string/label_choose_your_subscription_level_based_on_the_amount_you_subscribe"
+                app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
+                app:layout_constraintStart_toStartOf="@id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@id/textViewSubscriptionTitle" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/textViewReturnAmount"
+                style="@style/regular.12.primary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:gravity="center"
+                android:text="@string/label_higher_amounts_better_returns"
+                app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
+                app:layout_constraintStart_toStartOf="@id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@id/textViewDetails" />
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/editTextPlanType"
+                style="@style/editTextBackground"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:hint="@string/hint_select_plan_type"
+                android:imeOptions="actionNext"
+                android:focusable="false"
+                android:longClickable="false"
+                android:cursorVisible="false"
+                android:drawablePadding="@dimen/_10sdp"
+                android:drawableEnd="@drawable/ic_down_arrow"
+                android:inputType="textEmailAddress"
+                app:layout_constraintEnd_toEndOf="@+id/guideLineEnd"
+                app:layout_constraintStart_toStartOf="@+id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@+id/textViewReturnAmount" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/textViewTotalEarning"
+                style="@style/golosRegular14WhiteOpacity52"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:gravity="center"
+                android:textColor="@color/white"
+                tools:text="You will earn BDT 50 Daily"
+                app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
+                app:layout_constraintStart_toStartOf="@id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@id/editTextPlanType" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerViewSubscriptionType"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:orientation="vertical"
+                android:visibility="gone"
+                android:paddingHorizontal="@dimen/_10sdp"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/textViewTotalEarning"
+                app:spanCount="2"
+                tools:itemCount="5"
+                tools:listitem="@layout/custom_subscription_row_item" />
+
+            <View
+                android:id="@+id/dividerOne"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_1sdp"
+                android:background="@drawable/gradient_horizontal_line"
+                app:layout_constraintBottom_toBottomOf="@id/textViewHowitWorks"
+                app:layout_constraintEnd_toStartOf="@id/textViewHowitWorks"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/textViewHowitWorks" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/textViewHowitWorks"
+                style="@style/semiBold.16.white"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_7sdp"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:text="@string/label_feature"
+                app:layout_constraintEnd_toStartOf="@id/dividerTwo"
+                app:layout_constraintStart_toEndOf="@id/dividerOne"
+                app:layout_constraintTop_toBottomOf="@id/recyclerViewSubscriptionType" />
+
+            <View
+                android:id="@+id/dividerTwo"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_1sdp"
+                android:background="@drawable/gradient_horizontal_line_2"
+                app:layout_constraintBottom_toBottomOf="@id/textViewHowitWorks"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/textViewHowitWorks"
+                app:layout_constraintTop_toTopOf="@id/textViewHowitWorks" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerView"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:orientation="vertical"
+                android:paddingHorizontal="@dimen/_15sdp"
+                android:paddingBottom="@dimen/_10sdp"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/textViewHowitWorks"
+                tools:itemCount="5"
+                tools:listitem="@layout/item_row_how_it_works" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/buttonSubscribeNow"
+                style="@style/AppTheme.AppButtonGreen"
+                android:layout_marginVertical="@dimen/_15sdp"
+                android:text="@string/btn_subscribe_now"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
+                app:layout_constraintStart_toStartOf="@id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@id/recyclerView"
+                app:layout_constraintVertical_bias="1" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

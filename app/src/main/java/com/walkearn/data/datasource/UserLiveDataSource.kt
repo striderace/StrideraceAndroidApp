@@ -16,6 +16,7 @@ import com.walkearn.data.pojo.response.TotalStepEarnResponse
 import com.walkearn.data.pojo.response.WithDrawListResponse
 import com.walkearn.data.repository.UserRepository
 import com.walkearn.data.response.FaqResponse
+import com.walkearn.data.response.GetSubByAmountResponse
 import com.walkearn.data.response.OTPSuccessResponse
 import com.walkearn.data.response.PushNotificationResponse
 import com.walkearn.data.service.AuthenticationService
@@ -136,5 +137,9 @@ class UserLiveDataSource @Inject constructor(private val authenticationService: 
 
     override suspend fun getUserStep(request: SignUpRequest): DataWrapper<ArrayList<GetUserStepsHistoryResponse>> {
         return execute { authenticationService.getUserStep(request) }
+    }
+
+    override suspend fun getSubByAmount(request: SignUpRequest): DataWrapper<GetSubByAmountResponse> {
+        return execute { authenticationService.getSubByAmount(request) }
     }
 }

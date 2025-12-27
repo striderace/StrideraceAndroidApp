@@ -59,6 +59,7 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:visibility="gone"
             android:padding="@dimen/_14sdp">
 
             <androidx.appcompat.widget.AppCompatTextView
@@ -96,8 +97,8 @@
         style="@style/semiBold.14.white"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/_20sdp"
-        android:text="@string/label_referral_history"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:text="@string/label_earning_history"
         app:layout_constrainedWidth="true"
         app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
         app:layout_constraintStart_toStartOf="@id/guideLineStart"

@@ -114,20 +114,63 @@
                 app:layout_constraintStart_toStartOf="@id/guideLineStart"
                 app:layout_constraintTop_toBottomOf="@id/textViewDetails" />
 
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/editTextPlanType"
+                style="@style/editTextBackground"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:hint="@string/hint_select_plan_type"
+                android:imeOptions="actionNext"
+                android:focusable="false"
+                android:longClickable="false"
+                android:visibility="gone"
+                android:cursorVisible="false"
+                android:drawablePadding="@dimen/_10sdp"
+                android:drawableEnd="@drawable/ic_down_arrow"
+                android:inputType="textEmailAddress"
+                app:layout_constraintEnd_toEndOf="@+id/guideLineEnd"
+                app:layout_constraintStart_toStartOf="@+id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@+id/textViewReturnAmount" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/textViewTotalEarning"
+                style="@style/golosRegular14WhiteOpacity52"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:visibility="gone"
+                tools:text="You will earn BDT 50 Daily"
+                app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
+                app:layout_constraintStart_toStartOf="@id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@id/editTextPlanType" />
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/editTextPrice"
+                style="@style/editTextBackground"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:hint="@string/hint_enter_your_price"
+                android:imeOptions="actionDone"
+                android:inputType="number"
+                app:layout_constraintEnd_toEndOf="@+id/guideLineEnd"
+                app:layout_constraintStart_toStartOf="@+id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@+id/textViewTotalEarning" />
+
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerViewSubscriptionType"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_10sdp"
                 android:orientation="vertical"
+                android:visibility="gone"
                 android:paddingHorizontal="@dimen/_10sdp"
-                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/textViewReturnAmount"
+                app:layout_constraintTop_toBottomOf="@id/editTextPrice"
                 app:spanCount="2"
                 tools:itemCount="5"
-                tools:listitem="@layout/auth_subscription_package_row_item" />
+                tools:listitem="@layout/custom_subscription_row_item" />
 
             <View
                 android:id="@+id/dividerOne"
@@ -145,7 +188,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/_7sdp"
-                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_marginTop="@dimen/_20sdp"
                 android:gravity="center"
                 android:includeFontPadding="false"
                 android:text="@string/label_feature"
@@ -175,7 +218,7 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/textViewHowitWorks"
-                tools:itemCount="5"
+                tools:itemCount="1"
                 tools:listitem="@layout/item_row_how_it_works" />
 
             <com.google.android.material.button.MaterialButton

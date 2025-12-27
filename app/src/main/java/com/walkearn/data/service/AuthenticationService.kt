@@ -16,6 +16,7 @@ import com.walkearn.data.pojo.response.ReferralLogListResponse
 import com.walkearn.data.pojo.response.TotalStepEarnResponse
 import com.walkearn.data.pojo.response.WithDrawListResponse
 import com.walkearn.data.response.FaqResponse
+import com.walkearn.data.response.GetSubByAmountResponse
 import com.walkearn.data.response.OTPSuccessResponse
 import com.walkearn.data.response.PushNotificationResponse
 import retrofit2.http.Body
@@ -106,4 +107,7 @@ interface AuthenticationService {
 
     @POST(URLFactory.Method.GET_USER_STEP_LIST)
     suspend fun getUserStep(@Body request: SignUpRequest): ResponseBody<ArrayList<GetUserStepsHistoryResponse>>
+
+    @POST(URLFactory.Method.GET_SUB_BY_AMOUNT)
+    suspend fun getSubByAmount(@Body request: SignUpRequest): ResponseBody<GetSubByAmountResponse>
 }

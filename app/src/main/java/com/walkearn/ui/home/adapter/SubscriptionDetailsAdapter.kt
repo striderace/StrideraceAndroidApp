@@ -18,10 +18,15 @@ class SubscriptionDetailsAdapter :
 
         override fun bind(item: GetUserSubscriptionDetailsResponse) = with(binding) {
             textViewReferTo.text = item.subName?.uppercase()
-            textViewCoins.text = item.bal?.toFloat().currencyNumberFormatter()
             textViewPercentage.text =
                 String.format("Validity: %s", item.startDate + " to " + item.endDate)
             textViewDate.text = item.status.toString()
+
+            if (item.isFree == "1") {
+                textViewCoins.text = String.format("%s", "Free")
+            } else {
+                textViewCoins.text = item.bal?.toFloat().currencyNumberFormatter()
+            }
 
             if (adapterPosition == items?.size!! - 1) {
                 viewDivider.hide()

@@ -15,6 +15,7 @@ import com.walkearn.data.pojo.response.ReferralLogListResponse
 import com.walkearn.data.pojo.response.TotalStepEarnResponse
 import com.walkearn.data.pojo.response.WithDrawListResponse
 import com.walkearn.data.response.FaqResponse
+import com.walkearn.data.response.GetSubByAmountResponse
 import com.walkearn.data.response.OTPSuccessResponse
 import com.walkearn.data.response.PushNotificationResponse
 
@@ -48,5 +49,6 @@ interface UserRepository {
     suspend fun getSubscription(): DataWrapper<ArrayList<GetSubscriptionListResponse>>
     suspend fun addSubscription(request: SignUpRequest): DataWrapper<Any>
     suspend fun getUserStep(request: SignUpRequest): DataWrapper<ArrayList<GetUserStepsHistoryResponse>>
+    suspend fun getSubByAmount(request: SignUpRequest): DataWrapper<GetSubByAmountResponse>
 
 }

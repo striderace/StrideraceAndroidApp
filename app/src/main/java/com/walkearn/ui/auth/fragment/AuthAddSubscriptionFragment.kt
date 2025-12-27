@@ -47,9 +47,12 @@ class AuthAddSubscriptionFragment : BaseFragment<AuthAddSubscriptionFragmentBind
 
     companion object {
         const val SUBSCRIPTION_DATA = "subscriptionData"
+        const val SUB_AMOUNT = "subAmount"
 
-        fun createBundle(subscriptionListResponse: GetSubscriptionListResponse) = bundleOf(
-            SUBSCRIPTION_DATA to subscriptionListResponse
+        const val SUB_ID = "subId"
+
+        fun createBundle(subscriptionListResponse: GetSubscriptionListResponse, subAmount: String ?= null, subId: String ?= null) = bundleOf(
+            SUBSCRIPTION_DATA to subscriptionListResponse, SUB_AMOUNT to subAmount, SUB_ID to subId
         )
     }
 
@@ -59,6 +62,14 @@ class AuthAddSubscriptionFragment : BaseFragment<AuthAddSubscriptionFragmentBind
 
     private val getSubscriptionListResponse by lazy {
         arguments?.getParcelable<GetSubscriptionListResponse>(SUBSCRIPTION_DATA)
+    }
+
+    private val getSubAmount by lazy {
+        arguments?.getString(SUB_AMOUNT)
+    }
+
+    private val getSubId by lazy {
+        arguments?.getString(SUB_ID)
     }
 
     override fun createViewBinding(
@@ -219,7 +230,8 @@ class AuthAddSubscriptionFragment : BaseFragment<AuthAddSubscriptionFragmentBind
     }
 
     private fun callAddSubscriptionAPI() {
-        signUpRequest.subscriptionId = getSubscriptionListResponse?.id.toString()
+        signUpRequest.amount = getSubAmount.toString()
+        signUpRequest.subscriptionId = getSubId.toString()
         loginViewModel.addSubscription(signUpRequest)
     }
 

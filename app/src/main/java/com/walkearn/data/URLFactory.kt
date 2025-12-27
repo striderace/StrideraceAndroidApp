@@ -70,6 +70,8 @@ object URLFactory {
         const val GET_SUBSCRIPTION = "${SUBSCRIPTION}get_subscription"
         const val ADD_SUBSCRIPTION = "${SUBSCRIPTION}add_subscription"
         const val GET_USER_STEP_LIST = "${USER}get_user_step"
+
+        const val GET_SUB_BY_AMOUNT = "${USER}get_sub_by_amount"
     }
 
 }
