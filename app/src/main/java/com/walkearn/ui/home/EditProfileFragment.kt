@@ -27,7 +27,7 @@ import com.walkearn.ui.auth.viewmodel.LoginViewModel
 import com.walkearn.ui.base.BaseFragment
 import com.walkearn.ui.manager.ActivityStarter
 import com.walkearn.utils.countrycode.fragment.CountryCodeFragment
-import com.walkearn.utils.extension.loadImageFromServerAny
+import com.walkearn.utils.extension.loadImageFromServerAnyProfile
 import com.walkearn.utils.extension.trimmedText
 import dagger.hilt.android.AndroidEntryPoint
 import java.io.File
@@ -83,7 +83,7 @@ class EditProfileFragment : BaseFragment<EditProfileFragmentBinding>() {
     }
 
     private fun setUpData() = with(binding) {
-        imageViewUserProfile.loadImageFromServerAny(session.user?.profileImage)
+        imageViewUserProfile.loadImageFromServerAnyProfile(session.user?.profileImage)
         editTextFullName.setText(session.user?.fullname)
         editTextEmail.setText(session.user?.email)
         editTextCountryCode.setText(session.user?.countryCode)
@@ -206,7 +206,7 @@ class EditProfileFragment : BaseFragment<EditProfileFragmentBinding>() {
             override fun onImageUri(uri: Uri) {
                 uri.path?.let {
                     userImage = it
-                    imageViewUserProfile.loadImageFromServerAny(it)
+                    imageViewUserProfile.loadImageFromServerAnyProfile(it)
                 }
             }
         }, childFragmentManager)

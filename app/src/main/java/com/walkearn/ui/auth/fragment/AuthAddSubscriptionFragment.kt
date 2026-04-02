@@ -48,11 +48,22 @@ class AuthAddSubscriptionFragment : BaseFragment<AuthAddSubscriptionFragmentBind
     companion object {
         const val SUBSCRIPTION_DATA = "subscriptionData"
         const val SUB_AMOUNT = "subAmount"
-
         const val SUB_ID = "subId"
+        const val SUB_NAME = "subName"
+        const val SUB_PER = "subPer"
 
-        fun createBundle(subscriptionListResponse: GetSubscriptionListResponse, subAmount: String ?= null, subId: String ?= null) = bundleOf(
-            SUBSCRIPTION_DATA to subscriptionListResponse, SUB_AMOUNT to subAmount, SUB_ID to subId
+        fun createBundle(
+            subscriptionListResponse: GetSubscriptionListResponse,
+            subAmount: String? = null,
+            subId: String? = null,
+            subName: String? = null,
+            subPer: String? = null
+        ) = bundleOf(
+            SUBSCRIPTION_DATA to subscriptionListResponse,
+            SUB_AMOUNT to subAmount,
+            SUB_ID to subId,
+            SUB_NAME to subName,
+            SUB_PER to subPer
         )
     }
 
@@ -70,6 +81,14 @@ class AuthAddSubscriptionFragment : BaseFragment<AuthAddSubscriptionFragmentBind
 
     private val getSubId by lazy {
         arguments?.getString(SUB_ID)
+    }
+
+    private val getSubName by lazy {
+        arguments?.getString(SUB_NAME)
+    }
+
+    private val getSubPer by lazy {
+        arguments?.getString(SUB_PER)
     }
 
     override fun createViewBinding(
@@ -96,6 +115,9 @@ class AuthAddSubscriptionFragment : BaseFragment<AuthAddSubscriptionFragmentBind
             R.string.label_please_make_a_payment_of_s_to_the_account_provided_below_and_upload_the_payment_screenshot_your_subscription_will_begin_once_the_payment_is_approved_by_the_admin,
             getSubscriptionListResponse?.price.currencyNumberFormatter()
         )
+        textViewSubscriptionName.text = String.format("Name: %s", getSubName)
+        textViewSubscriptionPrice.text = String.format("Amount: %s", getSubAmount)
+        textViewSubscriptionPercentage.text = String.format("Return Percentage: %s", "$getSubPer%")
     }
 
     private fun setUpAPIData(it: AdminBankDetailsResponse) = with(binding) {
@@ -303,7 +325,8 @@ class AuthAddSubscriptionFragment : BaseFragment<AuthAddSubscriptionFragmentBind
         showLoader()
         try {
             paymentSuccessImage?.let {
-                s3Manager.uploadFile(file = File(it),
+                s3Manager.uploadFile(
+                    file = File(it),
                     directory = "subscription",
                     s3SingleTransferListener = object : S3SingleTransferListener {
                         override fun onCompleted(fileName: String) {

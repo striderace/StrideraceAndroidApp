@@ -40,7 +40,7 @@ import com.walkearn.ui.bottomsheet.MySubscriptionsBottomSheet
 import com.walkearn.ui.bottomsheet.StepCountCompletedBottomSheet
 import com.walkearn.utils.extension.getFont
 import com.walkearn.utils.extension.hide
-import com.walkearn.utils.extension.loadImageFromServerAny
+import com.walkearn.utils.extension.loadImageFromServerAnyProfile
 import com.walkearn.utils.extension.show
 import com.walkearn.utils.textdecorator.TextDecorator
 import dagger.hilt.android.AndroidEntryPoint
@@ -290,8 +290,7 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
 
         layoutViewSubscription.setOnClickListener {
             navigator.loadActivity(
-                IsolatedActivity::class.java,
-                MySubscriptionsBottomSheet::class.java
+                IsolatedActivity::class.java, MySubscriptionsBottomSheet::class.java
             ).start()
         }
     }
@@ -304,10 +303,9 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
             stopAndDisconnectService()
             binding.imageViewPlayPause.isSelected = false
             Log.d(TAG, "Session and service stopped by user")
-            Log.e("++++++Currently: ","Yes")
+            Log.e("++++++Currently: ", "Yes")
             //callAddStepToAPI()
-        }
-        else {
+        } else {
             if (!isServiceBound) {
                 connectToService()
                 // Wait for service connection before starting session
@@ -556,7 +554,7 @@ class NewHomeFragment : BaseFragment<HomeFragmentBinding>(), PermissionManager.P
                         ).setTypeface(
                             getFont(R.font.golos_regular, requireContext()), "Hello!"
                         ).build()
-                        binding.imageViewUserIcon.loadImageFromServerAny(it.profileImage)
+                        binding.imageViewUserIcon.loadImageFromServerAnyProfile(it.profileImage)
                         callGetTotalStepEarnAPI()
                     }
                 }

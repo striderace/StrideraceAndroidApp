@@ -43,12 +43,27 @@
             android:layout_height="match_parent">
 
             <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/textViewKYCReject"
+                style="@style/regular.12"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:lineSpacingExtra="@dimen/_3sdp"
+                android:text="@string/label_please_complete_the_kyc_process_to_verify_your_identity_before_making_withdrawals"
+                android:textColor="@color/red"
+                android:visibility="gone"
+                app:layout_constrainedWidth="true"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/textViewTitle"
                 style="@style/regular.12"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/_15sdp"
-                android:layout_marginTop="@dimen/_5sdp"
+                android:layout_marginTop="@dimen/_10sdp"
                 android:lineSpacingExtra="@dimen/_3sdp"
                 android:text="@string/label_please_complete_the_kyc_process_to_verify_your_identity_before_making_withdrawals"
                 android:textAlignment="center"
@@ -57,7 +72,8 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHorizontal_bias="0"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                app:layout_constraintTop_toBottomOf="@id/textViewKYCReject"
+                app:layout_goneMarginTop="@dimen/_5sdp" />
 
             <androidx.appcompat.widget.AppCompatEditText
                 android:id="@+id/editTextFullName"
@@ -141,9 +157,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_15sdp"
                 android:gravity="start"
-                app:layout_constraintHorizontal_bias="0"
                 android:text="@string/label_upload_live_photo"
                 app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/editTextDateOfBirth" />
 

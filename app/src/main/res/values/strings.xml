@@ -196,4 +196,5 @@
     <string name="validation_please_select_at_least_one_option">Please select at least one option</string>
     <string name="hint_enter_your_price">Enter Your Price</string>
     <string name="label_earning_history">Earning History</string>
+    <string name="label_subscription_details">Subscription Details</string>
 </resources>

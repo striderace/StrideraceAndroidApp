@@ -5,8 +5,11 @@ import okhttp3.HttpUrl
 object URLFactory {
 
     private const val IS_LOCAL = true
-    private const val SCHEME = "https"
-    private val HOST = if (IS_LOCAL) "admin.globalbusinesspartnerss.com" else "skkyn.com"
+    //private const val SCHEME = "https"
+    //http://striderace.com:8088/api/v1/general/get_keys_list
+    private const val SCHEME = "http"
+    //private val HOST = if (IS_LOCAL) "admin.globalbusinesspartnerss.com" else "skkyn.com"
+    private val HOST = if (IS_LOCAL) "striderace.com" else "skkyn.com"
     private val API_PATH = if (IS_LOCAL) "api/v1/" else "websitedata/api/v2/"
     private val PORT = if (IS_LOCAL) 8088 else 8088
 
@@ -16,7 +19,7 @@ object URLFactory {
     }*/
 
     fun provideHttpUrl(): HttpUrl {
-        return HttpUrl.Builder().scheme(SCHEME).host(HOST).addPathSegments(API_PATH)
+        return HttpUrl.Builder().scheme(SCHEME).host(HOST).port(PORT).addPathSegments(API_PATH)
             .build()
     }
 
@@ -31,10 +34,10 @@ object URLFactory {
     }
 
     object CMS {
-        const val TERMS_CONDITION = "https://admin.globalbusinesspartnerss.com/home/terms_conditions"
-        const val FAQ = "http://admin.globalbusinesspartnerss.com/walk_n_earn/home/help_faq"
-        const val ABOUT_US = "https://admin.globalbusinesspartnerss.com/home/about_us"
-        const val PRIVACY_POLICY = "https://admin.globalbusinesspartnerss.com/home/privacy_policy"
+        const val TERMS_CONDITION = "http://striderace.com/striderace/home/terms_conditions"
+        const val FAQ = "http://striderace.com:8088/api/v1/general/get_faq"
+        const val ABOUT_US = "http://striderace.com/striderace/home/about_us"
+        const val PRIVACY_POLICY = "http://striderace.com/striderace/home/privacy_policy"
     }
 
     object Method {

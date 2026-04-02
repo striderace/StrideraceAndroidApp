@@ -1,5 +1,6 @@
 package com.walkearn.ui.home.adapter
 
+import android.view.View
 import android.view.ViewGroup
 import com.walkearn.data.pojo.response.ReferralLogListResponse
 import com.walkearn.databinding.ReferralLogRowItemBinding
@@ -19,7 +20,11 @@ class ReferralLogAdapter :
         override fun bind(item: ReferralLogListResponse) = with(binding) {
             textViewReferTo.text = item.referralName.toString()
             textViewCoins.text = item.amount?.toFloat().currencyNumberFormatter()
-            textViewPercentage.text = String.format("%s", item.per + "% of Subscription")
+            if (item.per.isNullOrEmpty()) {
+                textViewPercentage.visibility = View.INVISIBLE
+            } else {
+                textViewPercentage.text = String.format("%s", item.per + "% of Subscription")
+            }
             textViewDate.text = Formatter.format(
                 item.insertdate.toString(),
                 Formatter.YYYY_MM_DD_HH_MM_SS,

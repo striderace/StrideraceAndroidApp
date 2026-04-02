@@ -23,7 +23,7 @@ import com.walkearn.ui.bottomsheet.SuccessBottomSheet
 import com.walkearn.ui.home.adapter.ProfileGeneralAdapter
 import com.walkearn.ui.home.adapter.ProfileSettingsAdapter
 import com.walkearn.utils.extension.currencyNumberFormatter
-import com.walkearn.utils.extension.loadImageFromServerAny
+import com.walkearn.utils.extension.loadImageFromServerAnyProfile
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -152,7 +152,25 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
                     ),
                     ProfileGeneralData(
                         icon = if (session.user?.isKyc == "1") R.drawable.image_confirmed else R.drawable.ic_pending,
-                        title = if (session.user?.isKyc == "1") "KYC" else if (session.user?.isKyc == "2") "KYC Requested" else "KYC Pending",
+                        title = when (session.user?.isKyc) {
+                            "1" -> {
+                                "KYC"
+                            }
+
+                            "2" -> {
+                                "KYC Requested"
+                            }
+
+                            else -> {
+                                if (session.user?.isKyc == "0" && session.user?.kycFailed.isNullOrEmpty()
+                                        .not()
+                                ) {
+                                    "KYC Failed"
+                                } else {
+                                    "KYC Pending"
+                                }
+                            }
+                        },
                         message = "Required for secure withdrawals."
                     ),
                     ProfileGeneralData(
@@ -233,15 +251,35 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
                 }
 
                 1 -> {
-                    if (session.user?.isKyc == "0") {
-                        navigator.loadActivity(
-                            IsolatedActivity::class.java, VerifyIdentityFragment::class.java
-                        ).forResult(kycSuccessResult).start()
-                    } else {
-                        if (session.user?.isKyc == "2") {
+                    when (session.user?.isKyc) {
+                        "0" -> {
+                            if (session.user?.kycFailed.toString().isEmpty()) {
+                                navigator.loadActivity(
+                                    IsolatedActivity::class.java, VerifyIdentityFragment::class.java
+                                ).forResult(kycSuccessResult).start()
+                            } else {
+                                navigator.loadActivity(
+                                    IsolatedActivity::class.java, VerifyIdentityFragment::class.java
+                                ).addBundle(
+                                    VerifyIdentityFragment.createBundle(
+                                        kycFailed = session.user?.kycFailed.toString()
+                                    )
+                                ).forResult(kycSuccessResult).start()
+                            }
+                        }
+
+                        "2" -> {
                             Toast.makeText(
                                 requireContext(),
                                 "KYC Requested. Please wait for admin approval.",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+
+                        "3" -> {
+                            Toast.makeText(
+                                requireContext(),
+                                session.user?.kycFailed.toString(),
                                 Toast.LENGTH_SHORT
                             ).show()
                         }
@@ -388,7 +426,7 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
     override fun onResume() {
         super.onResume()
         binding.textViewUserName.text = session.user?.fullname
-        binding.imageViewUserProfile.loadImageFromServerAny(session.user?.profileImage)
+        binding.imageViewUserProfile.loadImageFromServerAnyProfile(session.user?.profileImage)
     }
 
     private fun observeLiveData() {
@@ -397,6 +435,7 @@ class ProfileFragment : BaseFragment<ProfileFragmentBinding>() {
                 URLFactory.StatusCode.CODE_SUCCESS -> {
                     responseBody.data?.let {
                         session.user = it
+                        setAdapter()
                     }
                 }
 

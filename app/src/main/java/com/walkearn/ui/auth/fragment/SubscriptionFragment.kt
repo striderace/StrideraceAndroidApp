@@ -190,7 +190,9 @@ class SubscriptionFragment : BaseFragment<AuthSubscriptionFragmentBinding>() {
                                 AuthAddSubscriptionFragment.createBundle(
                                     subscriptionListResponse = subscriptionTypeResponse,
                                     subAmount = binding.editTextPrice.trimmedText,
-                                    subId = res.id.toString()
+                                    subId = res.id.toString(),
+                                    subName = res.name.toString(),
+                                    subPer = res.percentage.toString()
                                 )
                             ).start()
                         }

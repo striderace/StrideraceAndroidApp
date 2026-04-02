@@ -15,6 +15,7 @@ import com.walkearn.data.URLFactory
 import com.walkearn.databinding.SplashActivityBinding
 import com.walkearn.ui.auth.viewmodel.LoginViewModel
 import com.walkearn.ui.base.BaseActivity
+import androidx.core.net.toUri
 
 @SuppressLint("CustomSplashScreen")
 class SplashActivity : BaseActivity() {
@@ -97,7 +98,7 @@ class SplashActivity : BaseActivity() {
             .setCancelable(false).setPositiveButton("Update") { dialog, _ ->
                 val intent = Intent(
                     Intent.ACTION_VIEW,
-                    Uri.parse("https://globalbusinesspartnerss.com/#download")
+                    "https://striderace.com/".toUri()
                 )
                 startActivity(intent)
                 dialog.dismiss()

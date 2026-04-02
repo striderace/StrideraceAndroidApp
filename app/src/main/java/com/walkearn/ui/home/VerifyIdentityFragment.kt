@@ -10,6 +10,7 @@ import android.telephony.TelephonyManager
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.os.bundleOf
 import androidx.fragment.app.viewModels
 import com.google.gson.Gson
 import com.nishith.photopicker.fileselector.MediaSelectHelper
@@ -27,11 +28,11 @@ import com.walkearn.ui.activity.IsolatedActivity
 import com.walkearn.ui.auth.viewmodel.LoginViewModel
 import com.walkearn.ui.base.BaseFragment
 import com.walkearn.ui.manager.ActivityStarter
-import com.walkearn.utils.DialogUtils
 import com.walkearn.utils.Formatter
 import com.walkearn.utils.countrycode.fragment.CountryCodeFragment
 import com.walkearn.utils.extension.hide
 import com.walkearn.utils.extension.loadImageFromServerAny
+import com.walkearn.utils.extension.show
 import com.walkearn.utils.extension.trimmedText
 import dagger.hilt.android.AndroidEntryPoint
 import java.io.File
@@ -61,6 +62,16 @@ class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
     @Inject
     lateinit var s3Manager: S3Manager
 
+    companion object {
+        const val IS_KYC_FAILED = "isKycFailed"
+
+        fun createBundle(kycFailed: String) = bundleOf(IS_KYC_FAILED to kycFailed)
+    }
+
+    private val getIsKycFailed by lazy {
+        arguments?.getString(IS_KYC_FAILED)
+    }
+
     private val getContent =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             when (result.resultCode) {
@@ -76,20 +87,21 @@ class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
         }
 
     private val cal = Calendar.getInstance()
-    private val dateSetListener = DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
-        cal.set(Calendar.YEAR, year)
-        cal.set(Calendar.MONTH, monthOfYear)
-        cal.set(Calendar.DAY_OF_MONTH, dayOfMonth)
+    private val dateSetListener =
+        DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
+            cal.set(Calendar.YEAR, year)
+            cal.set(Calendar.MONTH, monthOfYear)
+            cal.set(Calendar.DAY_OF_MONTH, dayOfMonth)
 
-        val myFormat = "dd MMM yyyy"
-        val sdf = SimpleDateFormat(myFormat, Locale.US)
-        binding.editTextDateOfBirth.setText(sdf.format(cal.time))
-        binding.editTextDateOfBirth.setText(
-            Formatter.format(
-                sdf.format(cal.time), Formatter.DD_MMM_YYYY, Formatter.YYYY_MM_DD
-            )?.uppercase()
-        )
-    }
+            val myFormat = "dd MMM yyyy"
+            val sdf = SimpleDateFormat(myFormat, Locale.US)
+            binding.editTextDateOfBirth.setText(sdf.format(cal.time))
+            binding.editTextDateOfBirth.setText(
+                Formatter.format(
+                    sdf.format(cal.time), Formatter.DD_MMM_YYYY, Formatter.YYYY_MM_DD
+                )?.uppercase()
+            )
+        }
 
     override fun createViewBinding(
         inflater: LayoutInflater, container: ViewGroup?, attachToRoot: Boolean
@@ -105,9 +117,19 @@ class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
     }
 
     override fun bindData() {
+        setUpData()
         setUpCountryCode()
         setClickListener()
         setImagePicker()
+    }
+
+    private fun setUpData() = with(binding) {
+        if (getIsKycFailed.toString().isEmpty()) {
+            textViewKYCReject.hide()
+        } else {
+            textViewKYCReject.show()
+            textViewKYCReject.text = String.format("KYC Failed: %s",getIsKycFailed.toString())
+        }
     }
 
     private fun setUpCountryCode() = with(binding) {
@@ -154,13 +176,15 @@ class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
         }
 
         editTextDateOfBirth.setOnClickListener {
-            val dialog = DatePickerDialog(requireContext(), dateSetListener,
+            val dialog = DatePickerDialog(
+                requireContext(),
+                dateSetListener,
                 cal.get(Calendar.YEAR),
                 cal.get(Calendar.MONTH),
-                cal.get(Calendar.DAY_OF_MONTH))
+                cal.get(Calendar.DAY_OF_MONTH)
+            )
             dialog.datePicker.maxDate = Calendar.getInstance().timeInMillis
-            dialog.show()
-            /*DialogUtils.getDatePickerDialog(
+            dialog.show()/*DialogUtils.getDatePickerDialog(
                 requireContext()
             ) { formattedDate, _ ->
                 editTextDateOfBirth.setText(
@@ -298,7 +322,8 @@ class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
     private fun uploadLivePhoto() {
         showLoader()
         selectedLivePhoto?.let {
-            s3Manager.uploadFile(file = File(it),
+            s3Manager.uploadFile(
+                file = File(it),
                 directory = "user",
                 s3SingleTransferListener = object : S3SingleTransferListener {
                     override fun onCompleted(fileName: String) {
@@ -323,7 +348,8 @@ class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
 
     private fun uploadKycDocument() {
         selectDocImage?.let {
-            s3Manager.uploadFile(file = File(it),
+            s3Manager.uploadFile(
+                file = File(it),
                 directory = "user",
                 s3SingleTransferListener = object : S3SingleTransferListener {
                     override fun onCompleted(fileName: String) {
@@ -348,7 +374,8 @@ class VerifyIdentityFragment : BaseFragment<VerifyIdentityFragmentBinding>() {
 
     private fun uploadBackKycDocument() {
         selectDocBack?.let {
-            s3Manager.uploadFile(file = File(it),
+            s3Manager.uploadFile(
+                file = File(it),
                 directory = "user",
                 s3SingleTransferListener = object : S3SingleTransferListener {
                     override fun onCompleted(fileName: String) {

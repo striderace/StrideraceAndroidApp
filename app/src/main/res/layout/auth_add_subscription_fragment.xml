@@ -145,6 +145,50 @@
                 app:layout_constraintTop_toBottomOf="@id/layoutCoins" />
 
             <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/textViewSubscriptionDetails"
+                style="@style/golosRegular14White"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:text="@string/label_subscription_details"
+                app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
+                app:layout_constraintStart_toStartOf="@id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@id/textViewDetails" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/textViewSubscriptionName"
+                style="@style/golosRegular14WhiteOpacity52"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
+                app:layout_constraintStart_toStartOf="@id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@id/textViewSubscriptionDetails"
+                tools:text="Bank Name: BOB" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/textViewSubscriptionPrice"
+                style="@style/golosRegular14WhiteOpacity52"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
+                app:layout_constraintStart_toStartOf="@id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@id/textViewSubscriptionName"
+                tools:text="Bank Name: BOB" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/textViewSubscriptionPercentage"
+                style="@style/golosRegular14WhiteOpacity52"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
+                app:layout_constraintStart_toStartOf="@id/guideLineStart"
+                app:layout_constraintTop_toBottomOf="@id/textViewSubscriptionPrice"
+                tools:text="Bank Name: BOB" />
+
+            <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/textViewBankDetails"
                 style="@style/golosRegular14White"
                 android:layout_width="0dp"
@@ -153,7 +197,7 @@
                 android:text="@string/label_bank_details"
                 app:layout_constraintEnd_toEndOf="@id/guideLineEnd"
                 app:layout_constraintStart_toStartOf="@id/guideLineStart"
-                app:layout_constraintTop_toBottomOf="@id/textViewDetails" />
+                app:layout_constraintTop_toBottomOf="@id/textViewSubscriptionPercentage" />
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/textViewBankName"

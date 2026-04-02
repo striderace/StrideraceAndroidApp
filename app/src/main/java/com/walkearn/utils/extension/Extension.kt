@@ -314,6 +314,12 @@ fun ImageView?.loadImageFromServerAny(path: Any?) {
     }
 }
 
+fun ImageView?.loadImageFromServerAnyProfile(path: Any?) {
+    this?.context?.let {
+        Glide.with(it).load(path).placeholder(R.drawable.user_dummy).into(this)
+    }
+}
+
 fun Activity.changeStatusBarColor(color: Int, isLight: Boolean) {
     window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
     window.statusBarColor = color

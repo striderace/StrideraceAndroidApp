@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:tools="http://schemas.android.com/tools"
     android:background="@drawable/image_home_bg"
     android:fillViewport="true">
 
@@ -66,9 +67,38 @@
             android:imeOptions="actionNext"
             android:inputType="textEmailAddress"
             android:maxLength="100"
+            android:visibility="gone"
             app:layout_constraintEnd_toEndOf="@+id/guideLineEnd"
             app:layout_constraintStart_toStartOf="@+id/guideLineStart"
             app:layout_constraintTop_toBottomOf="@+id/textViewDetails" />
+
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/editTextCountryCode"
+            style="@style/editTextBackground"
+            android:layout_width="wrap_content"
+            android:layout_marginTop="@dimen/_15sdp"
+            android:cursorVisible="false"
+            android:focusable="false"
+            android:hint="@string/hint_code"
+            android:imeOptions="actionNext"
+            android:inputType="number"
+            app:layout_constraintEnd_toStartOf="@id/editTextMobile"
+            app:layout_constraintStart_toStartOf="@+id/guideLineStart"
+            app:layout_constraintTop_toBottomOf="@+id/textViewDetails"
+            tools:text="+91" />
+
+        <androidx.appcompat.widget.AppCompatEditText
+            android:id="@+id/editTextMobile"
+            style="@style/editTextBackground"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_15sdp"
+            android:hint="@string/hint_mobile_number"
+            android:imeOptions="actionNext"
+            android:inputType="number"
+            android:maxLength="11"
+            app:layout_constraintEnd_toEndOf="@+id/guideLineEnd"
+            app:layout_constraintStart_toEndOf="@id/editTextCountryCode"
+            app:layout_constraintTop_toBottomOf="@+id/editTextEmail" />
 
         <androidx.appcompat.widget.AppCompatEditText
             android:id="@+id/editTextPassword"
@@ -80,7 +110,7 @@
             android:maxLength="10"
             app:layout_constraintEnd_toEndOf="@+id/guideLineEnd"
             app:layout_constraintStart_toStartOf="@+id/guideLineStart"
-            app:layout_constraintTop_toBottomOf="@+id/editTextEmail" />
+            app:layout_constraintTop_toBottomOf="@+id/editTextMobile" />
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/imageViewPassword"

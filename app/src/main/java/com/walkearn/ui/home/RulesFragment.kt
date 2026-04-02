@@ -2,6 +2,8 @@ package com.walkearn.ui.home
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.walkearn.R
 import com.walkearn.data.response.PushNotificationResponse
 import com.walkearn.data.response.RulesResponse
@@ -33,6 +35,7 @@ class RulesFragment : BaseFragment<NotificationFragmentBinding>() {
     private fun setAdapter() = with(binding) {
         recyclerView.apply {
             adapter = rulesAdapter
+            layoutManager = LinearLayoutManager(requireContext(), RecyclerView.VERTICAL,false)
             rulesAdapter.setItems(
                 arrayListOf(
                     RulesResponse(

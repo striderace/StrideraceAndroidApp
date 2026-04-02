@@ -45,7 +45,6 @@
         android:ellipsize="end"
         android:textColor="@color/whiteOpacity50"
         android:includeFontPadding="false"
-        android:maxLines="2"
         app:layout_constrainedWidth="true"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0"

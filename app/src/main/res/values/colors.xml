@@ -5,6 +5,7 @@
     <color name="colorAccent">#0059FF</color>
     <color name="black">#000000</color>
     <color name="white">#FFFFFF</color>
+    <color name="red">#ED0606</color>
     <color name="whiteOpacity5">#0DFFFFFF</color>
     <color name="whiteOpacity50">#80FFFFFF</color>
     <color name="whiteOpacity20">#33FFFFFF</color>
